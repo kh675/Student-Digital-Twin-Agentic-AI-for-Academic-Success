@@ -1,0 +1,62 @@
+const SOFT_SKILL_TASKS = {
+  phase_1: [
+    {
+      title: "Create a weekly learning plan with clear study hours and task priorities.",
+      type: "softSkill",
+      skillLamp: "Time Management",
+      resources: [
+        { title: "MindTools Time Management", url: "https://www.mindtools.com/pages/article/newHTE_00.htm", type: "Guide" },
+        { title: "Todoist Productivity Methods", url: "https://todoist.com/productivity-methods", type: "Guide" },
+        { title: "Todoist Time Blocking", url: "https://todoist.com/productivity-methods/time-blocking", type: "Guide" }
+      ]
+    }
+  ],
+  phase_2: [
+    {
+      title: "Practice solving one technical problem by breaking it into smaller clear steps.",
+      type: "softSkill",
+      skillLamp: "Problem Solving",
+      resources: [
+        { title: "BBC Computational Thinking", url: "https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1", type: "Guide" },
+        { title: "Khan Academy Algorithms", url: "https://www.khanacademy.org/computing/computer-science/algorithms", type: "Course" },
+        { title: "HackerRank Algorithms", url: "https://www.hackerrank.com/domains/algorithms", type: "Practice" }
+      ]
+    }
+  ],
+  phase_3: [
+    {
+      title: "Explain one completed technical task in simple words as if presenting it to a teammate.",
+      type: "softSkill",
+      skillLamp: "Communication",
+      resources: [
+        { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+        { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+        { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+      ]
+    }
+  ],
+  phase_4: [
+    {
+      title: "Manage a small project plan by defining tasks, deadlines, and progress checkpoints.",
+      type: "softSkill",
+      skillLamp: "Project Management Basics",
+      resources: [
+        { title: "Atlassian Project Management", url: "https://www.atlassian.com/agile/project-management", type: "Guide" },
+        { title: "GitHub Projects", url: "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects", type: "Documentation" },
+        { title: "Trello Guide", url: "https://trello.com/guide", type: "Tool" }
+      ]
+    }
+  ],
+  phase_5: [
+    {
+      title: "Practice presenting yourself and your projects confidently for interviews or portfolio reviews.",
+      type: "softSkill",
+      skillLamp: "Presentation Skills",
+      resources: [
+        { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+        { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+        { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+      ]
+    }
+  ]
+};

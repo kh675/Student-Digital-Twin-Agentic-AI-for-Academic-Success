@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "My Digital Twin";
+}
+
+<section class="panel">
+    <h1>My Digital Twin</h1>
+    <p>Your saved Digital Twin is available from the main page.</p>
+    <a class="btn btn-primary" asp-action="MyDigitalTwin">Open My Digital Twin</a>
+</section>
+
+<style>
+    .panel {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 1.25rem;
+        color: var(--text);
+    }
+
+    .panel h1 {
+        margin: 0 0 .5rem;
+        font-weight: 950;
+        letter-spacing: 0;
+    }
+
+    .panel p {
+        color: var(--muted);
+    }
+</style>

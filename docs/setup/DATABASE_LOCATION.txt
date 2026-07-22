@@ -1,0 +1,41 @@
+STUDENT DIGITAL TWIN DATABASE
+=============================
+
+Database engine:
+PostgreSQL 16 portable
+
+Physical storage folder:
+<project-root>\.postgres\data
+
+Important note:
+PostgreSQL is NOT stored as one readable .db file like SQLite.
+The folder above contains PostgreSQL internal data files.
+Do not edit or delete files inside .postgres\data manually.
+
+Database name:
+student_digital_twin_db
+
+Database URL used by the app:
+postgresql://postgres:***@127.0.0.1:5432/student_digital_twin_db
+
+PostgreSQL user:
+postgres
+
+PostgreSQL password:
+Stored in .env / POSTGRES_PASSWORD. Do not commit or share it.
+
+Main tables:
+users
+student_inputs
+student_results
+password_reset_tokens
+email_verification_codes
+
+To start PostgreSQL:
+powershell -ExecutionPolicy Bypass -File .\scripts\setup_portable_postgres.ps1
+
+To open the database console:
+.\OPEN_STUDENT_DIGITAL_TWIN_DB.bat
+
+To list tables manually:
+.\.postgres\pgsql\bin\psql.exe -h 127.0.0.1 -p 5432 -U postgres -d student_digital_twin_db -c "\dt"

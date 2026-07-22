@@ -1,0 +1,464 @@
+const FRONTEND_DEVELOPER_ROLE_TASKS = {
+  "Frontend Developer": {
+    phase_1: [
+      {
+        title: "Build a simple HTML page with correct semantic structure such as header, main, section, and footer.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a personal profile section using headings, paragraphs, images, and links.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Style a simple webpage using CSS colors, spacing, fonts, borders, and backgrounds.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create a simple card layout using CSS box model, padding, margin, and border radius.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Build a navigation bar using HTML lists and CSS styling.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a responsive landing page section using Flexbox.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Use CSS Grid to create a simple gallery or project cards layout.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Add basic JavaScript to change text, colors, or visibility when clicking a button.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build and publish a simple personal portfolio homepage using HTML, CSS, and basic JavaScript.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Practice JavaScript variables, data types, conditions, loops, and functions through small exercises.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Use arrays and objects to store and display dynamic content on a webpage.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a dynamic list of cards using JavaScript arrays and DOM manipulation.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create an interactive form with JavaScript validation and clear error messages.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Add event listeners for clicks, inputs, submit actions, and keyboard events.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a responsive webpage using media queries for mobile, tablet, and desktop.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Use Chrome DevTools to inspect layout, debug JavaScript errors, and test responsive screens.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a to-do list app with add, delete, complete, and filter features.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Save simple user data using localStorage and restore it after page refresh.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Set up a React project using Vite and understand the project folder structure.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create reusable React components for buttons, cards, headers, and sections.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Use props to pass data between React components.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Use useState to manage simple interactive UI state.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Render lists in React using map and unique keys.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Build a React form with controlled inputs and simple validation.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Add basic routing between pages using React Router.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Style a React project using CSS modules, plain CSS, or a utility framework.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Build a React mini project such as a product list, notes app, or simple dashboard.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Use Fetch API or Axios to load data from an external API.",
+        type: "role",
+        skillLamp: "API Integration",
+        resources: [
+          { title: "MDN Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", type: "Documentation" },
+          { title: "JavaScript.info Fetch", url: "https://javascript.info/fetch", type: "Guide" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Display API data in React using cards, lists, tables, or dashboard sections.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Handle loading, error, and empty states in a frontend application.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create reusable frontend services or helper functions for API calls.",
+        type: "role",
+        skillLamp: "API Integration",
+        resources: [
+          { title: "MDN Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", type: "Documentation" },
+          { title: "JavaScript.info Fetch", url: "https://javascript.info/fetch", type: "Guide" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a search and filter feature for a list of items.",
+        type: "role",
+        skillLamp: "Frontend Development",
+        resources: [
+          { title: "MDN Learn Web Development", url: "https://developer.mozilla.org/en-US/docs/Learn", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" },
+          { title: "Frontend Mentor Challenges", url: "https://www.frontendmentor.io/challenges", type: "Practice" }
+        ]
+      },
+      {
+        title: "Improve accessibility using semantic HTML, labels, alt text, keyboard focus, and contrast.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Optimize frontend performance by reducing large images, unused code, and unnecessary re-renders.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Deploy a React project using Netlify, Vercel, or GitHub Pages.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a complete frontend project with API data, responsive design, routing, and clean UI states.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Clean and refactor frontend project code by removing repetition and improving file organization.",
+        type: "role",
+        skillLamp: "Clean Code",
+        resources: [
+          { title: "freeCodeCamp Clean Code", url: "https://www.freecodecamp.org/news/clean-coding-for-beginners/", type: "Guide" },
+          { title: "Refactoring Guru Code Smells", url: "https://refactoring.guru/refactoring/smells", type: "Guide" },
+          { title: "Google Engineering Practices", url: "https://google.github.io/eng-practices/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write clear README files for frontend projects with setup steps, features, screenshots, and live links.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build or finalize a personal portfolio website that presents projects professionally.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Add project case studies explaining the problem, tools, features, challenges, and final result.",
+        type: "role",
+        skillLamp: "Frontend Development",
+        resources: [
+          { title: "MDN Learn Web Development", url: "https://developer.mozilla.org/en-US/docs/Learn", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" },
+          { title: "Frontend Mentor Challenges", url: "https://www.frontendmentor.io/challenges", type: "Practice" }
+        ]
+      },
+      {
+        title: "Practice common frontend interview questions about HTML, CSS, JavaScript, React, APIs, and accessibility.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve frontend coding challenges focused on layout, components, JavaScript logic, and UI behavior.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Review and improve all deployed frontend projects on mobile, tablet, and desktop screens.",
+        type: "role",
+        skillLamp: "Deployment Basics",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "Netlify Deploys", url: "https://docs.netlify.com/site-deploys/overview/", type: "Documentation" },
+          { title: "Render Deploys", url: "https://render.com/docs/deploys", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a final frontend project demo with live link, GitHub link, screenshots, and short explanation.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready frontend portfolio with at least three strong projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

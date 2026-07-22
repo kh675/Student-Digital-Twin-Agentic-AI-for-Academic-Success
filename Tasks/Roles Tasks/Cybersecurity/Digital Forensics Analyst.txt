@@ -1,0 +1,464 @@
+const DIGITAL_FORENSICS_ANALYST_ROLE_TASKS = {
+  "Digital Forensics Analyst": {
+    phase_1: [
+      {
+        title: "Understand the role of a Digital Forensics Analyst and how forensic work helps investigate incidents, preserve evidence, and support reports.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Learn forensic principles such as evidence preservation, chain of custody, integrity, documentation, and legal awareness.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Set up a safe digital forensics learning lab using virtual machines, sample evidence files, and read-only investigation habits.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Understand common evidence sources such as disk images, memory captures, logs, browser history, files, emails, and metadata.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn basic file system concepts such as files, folders, partitions, timestamps, deleted files, and file metadata.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice command-line basics for navigating files, checking hashes, viewing directories, and organizing investigation notes.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn hashing basics and use hashes to verify file integrity during an investigation.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for forensics notes, sample case reports, screenshots, timelines, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple digital forensics notes project explaining evidence sources, hashing, chain of custody, and investigation workflow.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Understand forensic imaging basics and why analysts work on copies instead of original evidence.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Use Autopsy or a similar tool to open a sample disk image and inspect files, folders, deleted items, and metadata.",
+        type: "role",
+        skillLamp: "Disk Analysis Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" }
+        ]
+      },
+      {
+        title: "Analyze file metadata such as created time, modified time, accessed time, file owner, size, and file type.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Recover or review deleted files in a safe sample image and document what was found.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a simple timeline using file timestamps, user activity, logs, and important events.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Review browser artifacts such as history, downloads, cookies, cached files, and saved site activity in a sample case.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review basic Windows artifacts such as event logs, recent files, recycle bin, user folders, and startup entries.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a basic forensic case project using a sample image, artifact review, hashes, timeline, and findings notes.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Document the forensic case with case objective, evidence source, tools used, key artifacts, timeline, findings, and limitations.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand memory forensics basics and how memory can reveal processes, connections, loaded modules, and suspicious activity.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Use a memory analysis tool on a safe sample memory image to list processes and identify unusual activity.",
+        type: "role",
+        skillLamp: "Memory Analysis Basics",
+        resources: [
+          { title: "Volatility Docs", url: "https://volatility3.readthedocs.io/en/latest/", type: "Documentation" },
+          { title: "Volatility Foundation", url: "https://volatilityfoundation.org/", type: "Tool" },
+          { title: "SANS Memory Forensics", url: "https://www.sans.org/blog/memory-forensics-cheat-sheet/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Analyze network connections from memory or logs and document suspicious IP addresses, ports, and processes.",
+        type: "role",
+        skillLamp: "Memory Analysis Basics",
+        resources: [
+          { title: "Volatility Docs", url: "https://volatility3.readthedocs.io/en/latest/", type: "Documentation" },
+          { title: "Volatility Foundation", url: "https://volatilityfoundation.org/", type: "Tool" },
+          { title: "SANS Memory Forensics", url: "https://www.sans.org/blog/memory-forensics-cheat-sheet/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand malware triage basics such as suspicious files, hashes, strings, behavior notes, and safe sandbox awareness.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Use strings and metadata to inspect a suspicious sample safely without executing it.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Map suspicious behavior to MITRE ATT&CK techniques when possible.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create an incident timeline that combines disk artifacts, memory artifacts, logs, and analyst observations.",
+        type: "role",
+        skillLamp: "Disk Analysis Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build an intermediate forensic investigation project using disk artifacts, memory artifacts, timeline, and MITRE mapping.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Write professional investigation documentation with evidence, tools, artifacts, timeline, suspicious findings, and next steps.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a realistic digital forensics scenario with case objective, evidence sources, suspected activity, and investigation questions.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a forensic investigation plan with evidence handling, tools, questions, artifact types, and reporting structure.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Collect and organize evidence notes including hashes, file paths, timestamps, screenshots, and analyst comments.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Analyze user activity by reviewing documents, browser artifacts, login events, file access, and timeline evidence.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Analyze possible data exfiltration indicators such as archive files, USB activity, browser uploads, emails, or unusual file movement.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a forensic report with executive summary, evidence reviewed, timeline, findings, impact, and limitations.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Present forensic findings to a non-technical audience using simple language, timeline visuals, evidence summary, and clear conclusions.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real digital forensics project with case scenario, evidence review, timeline, artifact analysis, report, and presentation.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the forensic project with sanitized evidence notes, screenshots, timeline, report, references, and README file.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor forensic project files by organizing evidence notes, screenshots, timelines, reports, hashes, references, and case folders.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Write professional forensic documentation with case objective, evidence sources, methods, timeline, findings, and limitations.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a Digital Forensics Analyst portfolio section with case reports, timelines, artifact analysis, screenshots, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a forensic case study explaining the incident question, evidence, methods, key artifacts, timeline, and conclusion.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Practice Digital Forensics Analyst interview questions about evidence handling, timelines, disk artifacts, memory artifacts, logs, and reporting.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve digital forensics practice cases involving disk images, memory images, logs, browser artifacts, and timeline reconstruction.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Review all forensic projects for clear evidence, accurate timelines, correct tool usage, safe wording, and professional formatting.",
+        type: "role",
+        skillLamp: "Digital Forensics Basics",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Prepare a final Digital Forensics Analyst demo showing case objective, evidence, tools, timeline, artifacts, findings, and conclusion.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Digital Forensics Analyst portfolio with at least three strong forensic case projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

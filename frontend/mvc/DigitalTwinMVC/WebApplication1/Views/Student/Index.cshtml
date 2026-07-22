@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Login or Register";
+}
+
+<section class="entry-gate">
+    <div class="entry-panel">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <p class="entry-kicker">Student Digital Twin</p>
+        <h1>Login or Register</h1>
+        <div class="entry-actions" aria-label="Authentication actions">
+            <a asp-controller="Auth" asp-action="Login" class="btn btn-primary btn-lg px-5">Login</a>
+            <a asp-controller="Auth" asp-action="Register" class="btn btn-outline-primary btn-lg px-5">Register</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .entry-gate {
+        min-height: calc(100vh - 240px);
+        display: grid;
+        place-items: center;
+        padding: clamp(2rem, 6vw, 5rem) 1rem;
+    }
+
+    .entry-panel {
+        width: min(620px, 100%);
+        text-align: center;
+        padding: clamp(1.5rem, 4vw, 2.4rem);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 22px 52px rgba(13, 30, 80, 0.10);
+    }
+
+    .entry-kicker {
+        margin: 0 0 .35rem;
+        color: var(--primary);
+        font-weight: 850;
+        text-transform: uppercase;
+        font-size: .78rem;
+    }
+
+    .entry-panel h1 {
+        margin: 0 0 1.35rem;
+        color: var(--text);
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        letter-spacing: 0;
+    }
+
+    .entry-actions {
+        display: flex;
+        justify-content: center;
+        gap: .75rem;
+        flex-wrap: wrap;
+    }
+</style>

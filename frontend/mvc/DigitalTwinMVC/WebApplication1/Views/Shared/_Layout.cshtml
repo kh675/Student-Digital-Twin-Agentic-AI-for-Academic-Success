@@ -1,0 +1,904 @@
+﻿<!DOCTYPE html>
+@using System.Text
+@using System.Text.Json
+@{
+    var isLoggedIn = !string.IsNullOrWhiteSpace(Context.Request.Cookies["dt_token"]);
+    var displayName = Context.Request.Cookies["dt_user_name"] ?? Context.Request.Cookies["dt_user_email"] ?? "Signed in";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var hideFooter = ViewData["HideFooter"] as bool? == true;
+    var hideGlobalAvatar = ViewData["HideGlobalAvatar"] as bool? == true;
+    var fullBleedAuth = ViewData["FullBleedAuth"] as bool? == true;
+    var bodyClass = fullBleedAuth ? "auth-fullscreen" : "";
+    var avatarProfileJson = "";
+    if (Model is JsonElement avatarProfileElement && avatarProfileElement.ValueKind == JsonValueKind.Object)
+    {
+        avatarProfileJson = DigitalTwinMVC.ProfileJsonSlimmer.ToBase64(avatarProfileElement);
+    }
+    string NavState(string controller, string action) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase)
+            ? "active"
+            : "";
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Digital Twin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/digital-twin-avatar/digitalTwinAvatar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --bg: #f4f7ff;
+            --surface: #ffffff;
+            --text: #152238;
+            --muted: #5f6f86;
+            --primary: #2a6df4;
+            --border: #d7e3ff;
+            --surface-soft: #eef4ff;
+        }
+
+        html[data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #13203a;
+            --text: #e2ecff;
+            --muted: #9fb4d8;
+            --primary: #74abff;
+            --border: #2e446d;
+            --surface-soft: #1a2948;
+            color-scheme: dark;
+        }
+
+        body {
+            min-height: 100vh;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--primary) 12%, var(--bg)) 0%, transparent 34%),
+                linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, #000 12%) 100%);
+            color: var(--text);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            padding: 0.7rem clamp(0.75rem, 2vw, 1.35rem) 0;
+        }
+
+        .app-navbar {
+            background:
+                linear-gradient(135deg, color-mix(in srgb, #071327 82%, var(--primary) 18%), color-mix(in srgb, var(--surface) 82%, #071327 18%)) !important;
+            border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+            border-radius: 14px;
+            box-shadow: 0 14px 34px rgba(10, 28, 70, 0.16), 0 0 0 1px rgba(255,255,255,0.03) inset;
+            padding: 0.72rem 0.85rem;
+            backdrop-filter: blur(12px);
+        }
+
+        html[data-theme="light"] .app-navbar {
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--surface) 82%, var(--primary) 18%), color-mix(in srgb, var(--surface-soft) 88%, #ffffff 12%)) !important;
+            box-shadow: 0 14px 34px rgba(42, 109, 244, 0.11), 0 0 0 1px rgba(255,255,255,0.65) inset;
+        }
+
+        .app-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            color: var(--text) !important;
+            font-size: 1.08rem;
+            font-weight: 850;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+            border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+            color: var(--primary);
+            box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 18%, transparent);
+        }
+
+        .navbar .nav-link,
+        .navbar .navbar-brand {
+            color: var(--text) !important;
+        }
+
+        .app-nav {
+            align-items: center;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-left: clamp(0.8rem, 2vw, 1.4rem);
+        }
+
+        .navbar .nav-link {
+            border-radius: 10px;
+            padding: 0.52rem 0.82rem !important;
+            transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+            color: var(--muted) !important;
+            font-weight: 750;
+            border: 1px solid transparent;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            background: color-mix(in srgb, var(--primary) 15%, var(--surface));
+            border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+            color: var(--text) !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--surface-soft) 76%, transparent);
+            padding: 0.4rem 0.58rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.18rem color-mix(in srgb, var(--primary) 18%, transparent);
+        }
+
+        .navbar-toggler-icon {
+            filter: contrast(1.2);
+        }
+
+        html[data-theme="dark"] .navbar-toggler-icon {
+            filter: invert(1) opacity(0.78);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .user-chip {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--muted) !important;
+            background: color-mix(in srgb, var(--surface-soft) 70%, transparent);
+            border: 1px solid color-mix(in srgb, var(--border) 82%, var(--primary));
+            border-radius: 999px;
+            padding: 0.42rem 0.72rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            border: 1px solid color-mix(in srgb, #ef4444 48%, var(--border));
+            background: color-mix(in srgb, #ef4444 7%, transparent);
+            color: color-mix(in srgb, #ef4444 88%, var(--text)) !important;
+            border-radius: 999px;
+            padding: 0.44rem 0.78rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .logout-btn:hover {
+            background: color-mix(in srgb, #ef4444 15%, var(--surface));
+            border-color: color-mix(in srgb, #ef4444 72%, var(--border));
+            color: var(--text) !important;
+        }
+
+        .my-twin-avatar-link {
+            display: inline-grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 2px solid color-mix(in srgb, var(--primary) 45%, var(--surface));
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--surface-soft);
+            box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 18%, transparent);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+
+        .my-twin-avatar-link:hover {
+            transform: translateY(-1px);
+            border-color: var(--primary);
+            box-shadow: 0 14px 28px color-mix(in srgb, var(--primary) 24%, transparent);
+        }
+
+        .my-twin-avatar-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .theme-toggle-btn {
+            border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+            background: color-mix(in srgb, var(--primary) 10%, var(--surface-soft));
+            color: var(--text);
+            border-radius: 999px;
+            padding: 0.44rem 0.78rem;
+            font-weight: 800;
+            line-height: 1.1;
+            box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 10%, transparent);
+        }
+
+        .theme-toggle-btn:hover {
+            background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+            border-color: color-mix(in srgb, var(--primary) 48%, var(--border));
+        }
+
+        .app-shell {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
+            box-shadow: 0 22px 50px rgba(13, 30, 80, 0.08);
+            margin-top: 1rem;
+            margin-bottom: 1.25rem;
+            padding-top: 1rem;
+            flex: 1 0 auto;
+        }
+
+        .global-skills-avatar-panel {
+            margin: 0 0 1rem;
+            border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
+            box-shadow: 0 18px 42px color-mix(in srgb, var(--primary) 10%, transparent);
+            overflow: hidden;
+        }
+
+        .global-skills-avatar-panel .dt-avatar-widget {
+            --dt-avatar-min-height: 500px;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .footer-glass {
+            margin: 0 clamp(0.75rem, 2vw, 1.35rem) 0.85rem;
+            border-radius: 14px;
+            border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+            border-top-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+            background:
+                linear-gradient(135deg, color-mix(in srgb, #071327 78%, var(--primary) 22%), color-mix(in srgb, var(--surface) 84%, #071327 16%));
+            box-shadow: 0 10px 26px rgba(10, 28, 70, 0.10);
+            flex-shrink: 0;
+        }
+
+        html[data-theme="light"] .footer-glass {
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--surface) 84%, var(--primary) 16%), color-mix(in srgb, var(--surface-soft) 92%, #ffffff 8%));
+        }
+
+        .footer-glass {
+            color: var(--muted) !important;
+        }
+
+        .footer-glass .container {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            border: 1px solid var(--border) !important;
+            border-radius: 14px;
+            color: var(--text);
+        }
+
+        .auth-card .form-label {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .auth-card .form-control {
+            background: var(--surface-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            min-height: 46px;
+        }
+
+        .auth-card .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--primary) 18%, transparent);
+        }
+
+        .google-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .google-btn:hover {
+            color: var(--text);
+            background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+            border-color: var(--primary);
+        }
+
+        .auth-links a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .no-print {
+            background-color: var(--bg) !important;
+            color: var(--text) !important;
+        }
+
+        [data-theme="dark"] .card,
+        [data-theme="dark"] .bg-white,
+        [data-theme="dark"] .table-light,
+        [data-theme="dark"] .card-header,
+        [data-theme="dark"] .card-footer,
+        [data-theme="dark"] .input-group-text {
+            background-color: var(--surface) !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .bg-light,
+        [data-theme="dark"] .form-control,
+        [data-theme="dark"] .form-select,
+        [data-theme="dark"] textarea {
+            background-color: var(--surface-soft) !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .text-muted,
+        [data-theme="dark"] .text-secondary,
+        [data-theme="dark"] .text-dark,
+        [data-theme="dark"] .small.text-muted {
+            color: var(--muted) !important;
+        }
+
+        [data-theme="dark"] .table > :not(caption) > * > * {
+            color: var(--text) !important;
+            background-color: var(--surface) !important;
+            border-bottom-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .btn-outline-secondary,
+        [data-theme="dark"] .btn-outline-danger,
+        [data-theme="dark"] .btn-outline-dark,
+        [data-theme="dark"] .btn-outline-primary {
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .form-control::placeholder,
+        [data-theme="dark"] textarea::placeholder {
+            color: color-mix(in srgb, var(--muted) 88%, #ffffff 12%) !important;
+        }
+
+        [data-theme="dark"] select option,
+        [data-theme="dark"] select optgroup {
+            background-color: var(--surface) !important;
+            color: var(--text) !important;
+        }
+
+        [data-theme="dark"] .badge.bg-white,
+        [data-theme="dark"] .badge.text-dark,
+        [data-theme="dark"] .badge.bg-light {
+            background: var(--surface-soft) !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .alert-warning,
+        [data-theme="dark"] .alert-danger,
+        [data-theme="dark"] .alert-success {
+            background: var(--surface-soft) !important;
+            color: var(--text) !important;
+            border-color: var(--border) !important;
+        }
+
+        [data-theme="dark"] .table-hover > tbody > tr:hover > * {
+            background-color: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+            color: var(--text) !important;
+        }
+
+        [data-theme="dark"] .ratio {
+            background: var(--surface) !important;
+        }
+
+        @@media (max-width: 767.98px) {
+            .site-header {
+                padding-top: 0.55rem;
+            }
+
+            .app-navbar {
+                padding: 0.65rem;
+            }
+
+            .navbar-collapse {
+                padding-top: 0.75rem;
+            }
+
+            .app-nav {
+                margin-left: 0;
+                gap: 0.35rem;
+            }
+
+            .navbar .nav-link {
+                width: auto;
+            }
+
+            .header-actions {
+                align-items: stretch;
+                justify-content: flex-start;
+                margin-top: 0.75rem;
+            }
+
+            .user-chip {
+                max-width: 100%;
+            }
+
+            .theme-toggle-btn,
+            .logout-btn,
+            .header-actions .btn {
+                min-height: 38px;
+            }
+        }
+    </style>
+</head>
+<body class="@bodyClass">
+    <header class="site-header">
+        <nav class="navbar app-navbar navbar-expand-md navbar-toggleable-md mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand app-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">✦</span>
+                    <span>Digital Twin</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-md-inline-flex justify-content-between">
+                    <ul class="navbar-nav app-nav flex-grow-1">
+                        @if (isLoggedIn)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @NavState("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @NavState("Student", "Skills")" asp-area="" asp-controller="Student" asp-action="Skills">Skills</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @NavState("Student", "Roadmap")" asp-area="" asp-controller="Student" asp-action="Roadmap">Roadmap</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @NavState("Student", "MyDigitalTwin")" asp-area="" asp-controller="Student" asp-action="MyDigitalTwin">My Digital Twin</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @NavState("Student", "Guide")" asp-area="" asp-controller="Student" asp-action="Guide">Digital Twin Guide</a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="header-actions">
+                        @if (isLoggedIn)
+                        {
+                            <a class="my-twin-avatar-link" asp-controller="Student" asp-action="MyDigitalTwin" title="My Digital Twin" aria-label="Open My Digital Twin">
+                                <img src="@Url.Action("MyDigitalTwinPhoto", "Student")" alt="My Digital Twin" />
+                            </a>
+                            <span class="user-chip">@displayName</span>
+                            <form asp-controller="Auth" asp-action="Logout" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="logout-btn">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-primary btn-sm" asp-controller="Auth" asp-action="Login">Login</a>
+                            <a class="btn btn-primary btn-sm" asp-controller="Auth" asp-action="Register">Register</a>
+                        }
+                        <button class="theme-toggle-btn" id="themeToggleBtn" type="button">🌙 Dark</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container app-shell">
+        @if (isLoggedIn && !hideGlobalAvatar)
+        {
+            <section class="global-skills-avatar-panel" aria-label="Skills Avatar Panel">
+                <div id="globalSkillsAvatar" data-profile="@avatarProfileJson"></div>
+            </section>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (isLoggedIn && !hideGlobalAvatar)
+    {
+        <script type="module">
+            import { DigitalTwinAvatar } from "/digital-twin-avatar/digitalTwinAvatar.js?v=empty-until-avatar-confirmed-20260510";
+
+            const OFFICIAL_FALLBACK_MODELS = {
+                male: "/digital-twin-avatar/models/male-fallback.glb",
+                female: "/digital-twin-avatar/models/female-fallback.glb"
+            };
+
+            const host = document.getElementById("globalSkillsAvatar");
+            let activeProfile = readEmbeddedProfile(host);
+            let instance = null;
+            if (host && activeProfile) {
+                mountGlobalAvatar(activeProfile);
+            }
+
+            if (!activeProfile) {
+                fetch("/Student/GlobalAvatarProfile", { credentials: "same-origin", cache: "no-store" })
+                    .then(response => response.ok ? response.json() : null)
+                    .then(profile => {
+                        if (!profile) return;
+                        activeProfile = profile;
+                        mountGlobalAvatar(activeProfile);
+                    })
+                    .catch(() => {});
+            }
+
+            window.addEventListener("dt-roadmap-progress-change", event => {
+                if (!instance || !activeProfile) return;
+                instance.update(buildAvatarData(activeProfile, event.detail || {}));
+                updateGlobalProgressDom(event.detail || {});
+            });
+
+            window.addEventListener("storage", event => {
+                if (event.key && event.key.startsWith("dt-roadmap-direct-")) {
+                    if (!instance || !activeProfile) return;
+                    instance.update(buildAvatarData(activeProfile));
+                    try { updateGlobalProgressDom(JSON.parse(event.newValue || "{}")); } catch {}
+                }
+            });
+
+            function mountGlobalAvatar(profile) {
+                if (!host) return;
+                if (instance) {
+                    instance.update(buildAvatarData(profile));
+                } else {
+                    instance = DigitalTwinAvatar.mount(host, buildAvatarData(profile));
+                }
+                updateGlobalProgressDom(readStoredProgress(profile.student_id || profile.input_summary?.student_id || "current"));
+            }
+
+            function readEmbeddedProfile(host) {
+                if (!host?.dataset?.profile) {
+                    return null;
+                }
+
+                try {
+                    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(host.dataset.profile), c => c.charCodeAt(0))));
+                } catch {
+                    return null;
+                }
+            }
+
+            function buildAvatarData(root, progressOverride = {}) {
+                const input = root.input_summary || {};
+                const twin = root.digital_twin || {};
+                const roadmap = twin.roadmap || {};
+                const studentId = root.student_id || input.student_id || twin.student_id || "current";
+                const stored = readStoredProgress(studentId);
+                const progress = {
+                    ...(root.progress || {}),
+                    ...(twin.roadmap_progress || {}),
+                    ...stored,
+                    ...progressOverride
+                };
+
+                return {
+                    profile: {
+                        name: input.full_name || twin.student_name || "Student",
+                        department: input.department || "Not provided",
+                        careerGoal: selectedCareerPath(input, twin, roadmap),
+                        direction: selectedDirectionRole(input, twin),
+                        gpa: Number(input.gpa || 0)
+                    },
+                    readiness: {
+                        overall: Number(progress.overall_progress ?? root.overall_progress ?? 0)
+                    },
+                    appearance: twin.avatar_payload?.appearance || input.appearance || {},
+                    meshyAvatar: selectMeshyAvatar(root, input, twin),
+                    skills: buildSkillStates(input, twin, roadmap, progress)
+                };
+            }
+
+            function selectMeshyAvatar(root, input, twin) {
+                const savedAvatar = firstObject(
+                    root.meshy_avatar,
+                    root.avatar_payload?.meshy_avatar,
+                    root.avatar_data?.meshy_avatar,
+                    twin.meshy_avatar,
+                    twin.avatar_payload?.meshy_avatar,
+                    twin.avatar_data?.meshy_avatar,
+                    input.meshy_avatar,
+                    input.avatar_payload?.meshy_avatar,
+                    input.avatar_data?.meshy_avatar
+                );
+
+                if (savedAvatar && hasAvatarModelUrl(savedAvatar)) {
+                    return withLocalFallback(savedAvatar, input, twin);
+                }
+
+                return officialFallbackAvatar(input, twin);
+            }
+
+            function hasAvatarModelUrl(avatar) {
+                return Boolean(
+                    avatar.modelUrl
+                    || avatar.model_url
+                    || avatar.url
+                    || avatar.model_urls?.glb
+                    || avatar.modelUrls?.glb
+                    || avatar.fallbackModelUrl
+                    || avatar.fallback_model_url
+                    || avatar.fallback_model_urls?.glb
+                    || avatar.fallbackModelUrls?.glb
+                );
+            }
+
+            function officialFallbackAvatar(input, twin) {
+                const fallbackUrl = officialFallbackModelUrl(input, twin);
+                return {
+                    provider: "meshy",
+                    status: "fallback",
+                    model_url: fallbackUrl,
+                    modelUrl: fallbackUrl,
+                    fallback_model_url: fallbackUrl,
+                    fallbackModelUrl: fallbackUrl,
+                    fallback_provider: "bundled-glb",
+                    fallback_reason: "Meshy avatar model is not available yet."
+                };
+            }
+
+            function withLocalFallback(avatar, input, twin) {
+                const modelUrl = avatar.modelUrl || avatar.model_url || avatar.url || avatar.model_urls?.glb || avatar.modelUrls?.glb || "";
+                const preferredModelUrl = isLocalCachedAvatarOverride(avatar.task_id || avatar.taskId)
+                    ? ""
+                    : preferWebModelUrl(modelUrl);
+                const thumbnailUrl = avatar.thumbnailUrl || avatar.thumbnail_url || "";
+                const status = avatar.status || "";
+                const fallbackUrl = officialFallbackModelUrl(input, twin);
+                const finalModelUrl = preferredModelUrl && !isAvatarPendingOrFailed(status)
+                    ? (preferredModelUrl || fallbackUrl)
+                    : fallbackUrl;
+                return {
+                    ...avatar,
+                    model_url: finalModelUrl,
+                    modelUrl: finalModelUrl,
+                    thumbnail_url: thumbnailUrl,
+                    fallback_model_url: fallbackUrl,
+                    fallbackModelUrl: fallbackUrl,
+                    fallback_thumbnail_url: avatar.fallback_thumbnail_url || avatar.fallbackThumbnailUrl || thumbnailUrl
+                };
+            }
+
+            function officialFallbackModelUrl(input, twin) {
+                const appearance = twin.avatar_payload?.appearance || twin.avatar_data?.appearance || input.appearance || {};
+                const gender = String(
+                    appearance.gender
+                    || input.gender
+                    || input.avatar_payload?.gender
+                    || twin.gender
+                    || ""
+                ).trim().toLowerCase();
+                return gender === "female"
+                    ? OFFICIAL_FALLBACK_MODELS.female
+                    : OFFICIAL_FALLBACK_MODELS.male;
+            }
+
+            function isLocalCachedAvatarOverride(taskId) {
+                return String(taskId || "").trim() === "local-cached-model";
+            }
+
+            function isAvatarPendingOrFailed(status) {
+                return [
+                    "failed",
+                    "failure",
+                    "error",
+                    "cancelled",
+                    "canceled",
+                    "pending",
+                    "queued",
+                    "processing",
+                    "generating",
+                    "in_progress",
+                    "running"
+                ].includes(String(status || "").trim().toLowerCase());
+            }
+
+            function preferWebModelUrl(modelUrl) {
+                if (!modelUrl || !modelUrl.startsWith("/generated-avatars/")) {
+                    return modelUrl;
+                }
+
+                return modelUrl
+                    .replace(/_meshy_avatar_latest\.glb$/i, "_meshy_avatar_web.glb")
+                    .replace(/_meshy_avatar\.glb$/i, "_meshy_avatar_web.glb");
+            }
+
+            function firstObject(...values) {
+                return values.find(value => value && typeof value === "object" && !Array.isArray(value)) || null;
+            }
+
+            function selectedCareerPath(input, twin, roadmap) {
+                return input.desired_career_path
+                    || roadmap.career_path
+                    || twin.best_track
+                    || twin.target_track
+                    || "Not provided";
+            }
+
+            function selectedDirectionRole(input, twin) {
+                return arrayValue(input.preferred_job_roles)[0]
+                    || input.desired_job_role
+                    || arrayValue(twin.preferred_job_roles)[0]
+                    || twin.desired_job_role
+                    || "Not provided";
+            }
+
+            function buildSkillStates(input, twin, roadmap, progress) {
+                const taskSkills = unique((Array.isArray(roadmap.phases) ? roadmap.phases : [])
+                    .flatMap(phase => Array.isArray(phase.tasks) ? phase.tasks : [])
+                    .map(task => task.skillLamp || task.skill_lamp || task.related_skill || "")
+                    .filter(Boolean));
+                const progressRows = Array.isArray(progress.skill_progress) ? progress.skill_progress : [];
+                const progressMap = new Map(progressRows.map(row => [key(row.name), clamp(row.progress)]));
+                const taskMap = buildRelatedTaskMap(roadmap);
+                const roadmapComplete = isRoadmapComplete(progress);
+                const lampNames = taskSkills.length
+                    ? taskSkills
+                    : unique(progressRows.map(row => row.name).filter(Boolean));
+
+                return lampNames.map(name => {
+                    const id = key(name);
+                    const explicitProgress = progressMap.get(id);
+                    const value = roadmapComplete ? 100 : clamp(explicitProgress ?? 0);
+                    const status = value >= 100 ? "Learned" : "Missing";
+                    return {
+                        name,
+                        progress: clamp(value),
+                        status,
+                        tasks: taskMap.get(id) || []
+                    };
+                }).sort((a, b) => statusRank(a.status) - statusRank(b.status) || b.progress - a.progress || a.name.localeCompare(b.name));
+            }
+
+            function buildRelatedTaskMap(roadmap) {
+                const map = new Map();
+                (Array.isArray(roadmap.phases) ? roadmap.phases : []).forEach(phase => {
+                    const phaseTitle = phase.title || phase.tag || "Roadmap Phase";
+                    const skills = arrayValue(phase.skills).filter(skill => !String(skill).includes(":"));
+                    const metadataTasks = Array.isArray(phase.tasks)
+                        ? phase.tasks.map(task => ({
+                            text: task.task_title || task.title || "",
+                            skill: task.skillLamp || task.skill_lamp || task.related_skill || ""
+                        })).filter(task => task.text)
+                        : [];
+                    if (!metadataTasks.length) {
+                        const tasks = [
+                            ...arrayValue(phase.actions),
+                            ...arrayValue(phase.projects).map(project => `Build portfolio evidence: ${project}.`),
+                            ...(Array.isArray(phase.courses) ? phase.courses : []).map(course => `Complete the matched course: ${course.course_name || course.title || "Course"}.`)
+                        ];
+                        skills.forEach(skill => {
+                            const id = key(skill);
+                            const rows = map.get(id) || [];
+                            tasks.slice(0, 4).forEach(task => rows.push(`${phaseTitle}: ${task}`));
+                            map.set(id, unique(rows).slice(0, 6));
+                        });
+                    }
+                    metadataTasks.forEach(task => {
+                        if (!task.skill) return;
+                        const id = key(task.skill);
+                        const rows = map.get(id) || [];
+                        rows.push(`${phaseTitle}: ${task.text}`);
+                        map.set(id, unique(rows).slice(0, 6));
+                    });
+                });
+                return map;
+            }
+
+            function readStoredProgress(studentId) {
+                try {
+                    return JSON.parse(localStorage.getItem(`dt-roadmap-direct-${studentId || "current"}`) || "{}");
+                } catch {
+                    return {};
+                }
+            }
+
+            function updateGlobalProgressDom(progress) {
+                if (!progress || !Number.isFinite(Number(progress.overall_progress))) return;
+                const overall = Math.max(0, Math.min(100, Math.round(Number(progress.overall_progress))));
+                document.querySelectorAll("[data-global-overall-text]").forEach(node => node.textContent = `${overall}%`);
+                document.querySelectorAll("[data-global-overall-bar]").forEach(node => node.style.width = `${overall}%`);
+                document.querySelectorAll("[data-global-completed-count]").forEach(node => node.textContent = String(progress.completed_count ?? 0));
+                document.querySelectorAll("[data-global-total-count]").forEach(node => node.textContent = String(progress.total_count ?? 0));
+            }
+
+            function statusRank(status) {
+                return ({ Missing: 0, Learned: 1 })[status] ?? 2;
+            }
+
+            function arrayValue(value) {
+                if (Array.isArray(value)) return value.map(item => String(item ?? "").trim()).filter(Boolean);
+                if (value === null || value === undefined) return [];
+                const text = String(value).trim();
+                return text ? [text] : [];
+            }
+
+            function unique(values) {
+                const seen = new Set();
+                return values.filter(value => {
+                    const normalized = key(value);
+                    if (!normalized || seen.has(normalized)) return false;
+                    seen.add(normalized);
+                    return true;
+                });
+            }
+
+            function key(value) {
+                const text = String(value || "").trim();
+                if (text.toLowerCase() === "none") return "";
+                return text.toLowerCase().replace(/[^a-z0-9#+]+/g, "");
+            }
+
+            function clamp(value) {
+                const number = Number(value);
+                return Number.isFinite(number) ? Math.max(0, Math.min(100, Math.round(number))) : 0;
+            }
+
+            function isRoadmapComplete(progress) {
+                const completed = Number(progress.completed_count ?? progress.completedCount ?? 0);
+                const total = Number(progress.total_count ?? progress.totalCount ?? 0);
+                return total > 0 && completed >= total;
+            }
+        </script>
+    }
+    <script>
+        (function () {
+            const key = "dt-theme";
+            const root = document.documentElement;
+            const btn = document.getElementById("themeToggleBtn");
+            if (!btn) return;
+
+            function setTheme(theme) {
+                root.setAttribute("data-theme", theme);
+                localStorage.setItem(key, theme);
+                btn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+                window.dispatchEvent(new CustomEvent("dt-theme-change", { detail: { theme } }));
+            }
+
+            const savedTheme = localStorage.getItem(key);
+            setTheme(savedTheme === "dark" ? "dark" : "light");
+
+            btn.addEventListener("click", function () {
+                const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+                setTheme(current === "dark" ? "light" : "dark");
+            });
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,81 @@
+@model DigitalTwinMVC.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    ViewData["FullBleedAuth"] = true;
+    ViewData["HideFooter"] = true;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-stage" aria-label="Login to Digital Twin Student">
+    <div class="auth-split">
+        <div class="auth-info">
+            <span class="auth-info-eyebrow">Digital Twin Student</span>
+            <h2>Pick up where you left off.</h2>
+            <p>Sign in to continue building your skills, tracking your roadmap, and following the personalized path to your future career.</p>
+            <ul class="auth-info-points">
+                <li>Resume your saved Digital Twin instantly</li>
+                <li>Continue your roadmap and skills progress</li>
+                <li>Stay aligned with your target career goal</li>
+            </ul>
+        </div>
+        <div class="auth-glass-wrap">
+            <div class="auth-glass-card">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to continue to your Digital Twin dashboard.</p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+                }
+
+                <form asp-action="Login" method="post" id="loginForm" autocomplete="off">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Enter your password" />
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-2" type="submit">Login</button>
+                </form>
+
+                <div class="auth-divider">or</div>
+
+                <a class="btn google-btn w-100" asp-action="GoogleLogin">Sign in with Google</a>
+
+                <div class="auth-links">
+                    <a asp-action="Register" asp-route-returnUrl="@returnUrl">Create account</a>
+                    <a asp-action="ForgotPassword">Forgot password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            function clearLoginInputs() {
+                var form = document.getElementById("loginForm");
+                if (!form) return;
+                form.querySelectorAll('input[type="email"], input[type="password"], input[type="text"]').forEach(function (input) {
+                    input.value = "";
+                });
+            }
+            clearLoginInputs();
+            window.addEventListener("pageshow", clearLoginInputs);
+        })();
+    </script>
+}

@@ -1,0 +1,373 @@
+@using System.Text
+@using System.Text.Json
+@model JsonElement
+
+@functions {
+    private static JsonElement Child(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
+
+    private static string Text(JsonElement element, string name, string fallback = "Not provided")
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static int IntValue(JsonElement element, string name, int fallback = 0)
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number))
+        {
+            return number;
+        }
+        return int.TryParse(value.ToString(), out number) ? number : fallback;
+    }
+}
+
+@{
+    ViewData["Title"] = "Skills";
+    var input = Child(Model, "input_summary");
+    var twin = Child(Model, "digital_twin");
+    var progress = Child(Model, "progress");
+    var overall = IntValue(progress, "overall_progress", IntValue(Model, "overall_progress", 0));
+    var encodedProfileJson = DigitalTwinMVC.ProfileJsonSlimmer.ToBase64(Model);
+}
+
+<section class="skills-page">
+    <header class="page-header">
+        <div>
+            <p class="page-kicker">Skills</p>
+            <h1>Skill Progress</h1>
+            <p>Learned Skills and Missing Skills are calculated from the current roadmap skill lamps and completion progress.</p>
+        </div>
+        <div class="overall-chip">
+            <span>Overall Progress</span>
+            <strong id="overallProgressText">@overall%</strong>
+        </div>
+    </header>
+
+    <section class="skills-grid">
+        <article class="panel">
+            <h2>Missing Skills <span class="skill-total-badge negative" id="missingSkillsTotal">-0</span></h2>
+            <div class="tag-list danger" id="missingSkills"></div>
+        </article>
+        <article class="panel">
+            <h2>Learned Skills <span class="skill-total-badge positive" id="learnedSkillsTotal">+0</span></h2>
+            <div class="tag-list learned" id="learnedSkills"></div>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Avatar Skill Lamps</h2>
+        <div class="skill-progress-list" id="roadmapSkillProgress"></div>
+    </section>
+</section>
+
+<script>
+    const profile = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("@Html.Raw(encodedProfileJson)"), c => c.charCodeAt(0))));
+    const input = profile.input_summary || {};
+    const twin = profile.digital_twin || {};
+    const roadmap = twin.roadmap || {};
+    const studentId = profile.student_id || input.student_id || twin.student_id || "current";
+    const roadmapTaskSkills = roadmapTaskSkillNames(roadmap);
+    const roadmapSkills = roadmapSkillNames(roadmap);
+    const roadmapSignature = buildRoadmapSignature(roadmap);
+
+    renderSkillDashboard({ focusLinked: true });
+
+    window.addEventListener("dt-roadmap-progress-change", event => {
+        renderSkillDashboard({ progressOverride: event.detail || {} });
+    });
+
+    window.addEventListener("storage", event => {
+        if (event.key === `dt-roadmap-direct-${studentId}`) {
+            renderSkillDashboard();
+        }
+    });
+
+    function renderSkillDashboard(options = {}) {
+        const skillStates = buildSkillStates(options.progressOverride || {});
+        const learned = skillStates.filter(skill => skill.status === "Learned");
+        const missing = skillStates.filter(skill => skill.status === "Missing");
+        updateStaticSkillCounters(learned.length, missing.length);
+        animateSkillCounters(learned.length, missing.length);
+
+        renderSkillTags("missingSkills", missing, "No missing skills remain.", true);
+        renderSkillTags("learnedSkills", learned, "Complete roadmap tasks to move skills here.", false);
+        renderProgress(skillStates);
+        if (options.focusLinked) {
+            focusLinkedSkill();
+        }
+    }
+
+    function buildSkillStates(progressOverride = {}) {
+        const progress = {
+            ...(profile.progress || {}),
+            ...(twin.roadmap_progress || {}),
+            ...(readStoredProgress(studentId) || {}),
+            ...(progressOverride || {})
+        };
+        const savedProgress = Array.isArray(progress.skill_progress) ? progress.skill_progress : [];
+        const progressByName = new Map(savedProgress.map(item => [key(item.name), clamp(item.progress)]));
+        const taskSkills = roadmapTaskSkills.length ? roadmapTaskSkills : roadmapSkills;
+        const roadmapComplete = isRoadmapComplete(progress);
+
+        return unique(taskSkills)
+        .map(name => {
+            const id = key(name);
+            const value = roadmapComplete ? 100 : clamp(progressByName.get(id) ?? 0);
+            return {
+                name,
+                progress: clamp(value),
+                status: value >= 100 ? "Learned" : "Missing"
+            };
+        });
+    }
+
+    function renderSkillTags(id, skills, emptyText, showProgress) {
+        const node = document.getElementById(id);
+        node.innerHTML = skills.length
+            ? skills.map(skill => `
+                <span id="${skillAnchorId(skill.name)}-${id}"
+                      data-skill-key="${escapeHtml(key(skill.name))}"
+                      data-skill-anchor="${skillAnchorId(skill.name)}">
+                    ${escapeHtml(skill.name)}${showProgress ? ` ${skill.progress}%` : ""}
+                </span>`).join("")
+            : `<p class="empty">${escapeHtml(emptyText)}</p>`;
+    }
+
+    function updateStaticSkillCounters(learnedCount, missingCount) {
+        const learnedNode = document.getElementById("learnedSkillsTotal");
+        const missingNode = document.getElementById("missingSkillsTotal");
+        if (learnedNode) learnedNode.textContent = `+${Math.max(0, Number(learnedCount || 0))}`;
+        if (missingNode) missingNode.textContent = `-${Math.max(0, Number(missingCount || 0))}`;
+    }
+
+    function animateSkillCounters(learnedCount, missingCount) {
+        const snapshotKey = `dt-skill-counts-${studentId}`;
+        const deltaKey = `dt-skill-counter-delta-${studentId}`;
+        const pendingDelta = readPendingCounterDelta(deltaKey);
+        let previous = null;
+        try { previous = JSON.parse(localStorage.getItem(snapshotKey) || "null"); } catch { previous = null; }
+        localStorage.setItem(snapshotKey, JSON.stringify({ learned: learnedCount, missing: missingCount }));
+        if (pendingDelta) {
+            if (Number(pendingDelta.learnedDelta || 0) !== 0) {
+                showCounter("learnedSkills", formatDelta(pendingDelta.learnedDelta));
+            }
+            if (Number(pendingDelta.missingDelta || 0) !== 0) {
+                showCounter("missingSkills", formatDelta(pendingDelta.missingDelta));
+            }
+            localStorage.removeItem(deltaKey);
+            return;
+        }
+        if (!previous) return;
+        if (learnedCount > Number(previous.learned || 0)) showCounter("learnedSkills", "+1");
+        if (learnedCount < Number(previous.learned || 0)) showCounter("learnedSkills", "-1");
+        if (missingCount < Number(previous.missing || 0)) showCounter("missingSkills", "-1");
+        if (missingCount > Number(previous.missing || 0)) showCounter("missingSkills", "+1");
+    }
+
+    function readPendingCounterDelta(deltaKey) {
+        try {
+            const delta = JSON.parse(localStorage.getItem(deltaKey) || "null");
+            if (!delta || typeof delta !== "object") return null;
+            return delta;
+        } catch {
+            return null;
+        }
+    }
+
+    function formatDelta(value) {
+        const number = Number(value || 0);
+        return number > 0 ? `+${number}` : `${number}`;
+    }
+
+    function showCounter(targetId, text) {
+        const panel = document.getElementById(targetId)?.closest(".panel");
+        if (!panel) return;
+        const badge = document.createElement("span");
+        badge.className = `skill-counter-pop ${text.startsWith("+") ? "positive" : "negative"}`;
+        badge.textContent = text;
+        panel.appendChild(badge);
+        setTimeout(() => badge.remove(), 1400);
+    }
+
+    function renderProgress(skills) {
+        const node = document.getElementById("roadmapSkillProgress");
+        const rows = [...skills].sort((a, b) => a.progress - b.progress || a.name.localeCompare(b.name));
+        node.innerHTML = rows.length
+            ? rows.map(skill => `
+                <article class="skill-progress-row"
+                         id="${skillAnchorId(skill.name)}"
+                         data-skill-key="${escapeHtml(key(skill.name))}"
+                         data-skill-anchor="${skillAnchorId(skill.name)}">
+                    <div>
+                        <strong>${escapeHtml(skill.name)}</strong>
+                        <span>${escapeHtml(skill.status)}</span>
+                    </div>
+                    <div class="bar"><span style="width:${skill.progress}%"></span></div>
+                    <b>${skill.progress}%</b>
+                </article>`).join("")
+            : `<p class="empty">No roadmap skills are pending.</p>`;
+    }
+
+    function focusLinkedSkill() {
+        const params = new URLSearchParams(window.location.search);
+        const wantedKey = key(params.get("skill")) || key(decodeURIComponent((window.location.hash || "").replace(/^#skill-/, "")));
+        if (!wantedKey) return;
+        const target = [
+            ...Array.from(document.querySelectorAll(".skill-progress-row[data-skill-key]")),
+            ...Array.from(document.querySelectorAll(".tag-list [data-skill-key]"))
+        ].find(node => node.dataset.skillKey === wantedKey);
+        if (!target) return;
+        target.classList.add("skill-target-highlight");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => target.classList.remove("skill-target-highlight"), 4600);
+    }
+
+    function roadmapTaskSkillNames(roadmap) {
+        const phases = Array.isArray(roadmap.phases) ? roadmap.phases : [];
+        return unique(phases
+            .flatMap(phase => Array.isArray(phase.tasks) ? phase.tasks : [])
+            .map(task => task.skillLamp || task.skill_lamp || task.relatedSkill || task.related_skill || task.metadata?.related_skill || "")
+            .filter(Boolean));
+    }
+    function roadmapSkillNames(roadmap) {
+        const phases = Array.isArray(roadmap.phases) ? roadmap.phases : [];
+        return unique(phases.flatMap(phase => arrayValue(phase.skills)).filter(skill => !String(skill).includes(":")));
+    }
+
+    function key(value) {
+        const text = String(value || "").trim();
+        if (text.toLowerCase() === "none") return "";
+        return text.toLowerCase().replace(/[^a-z0-9#+]+/g, "");
+    }
+    function skillAnchorId(value) {
+        const slug = String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/#/g, " sharp ")
+            .replace(/\+/g, " plus ")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        return `skill-${slug || "skill"}`;
+    }
+    function arrayValue(value) {
+        if (Array.isArray(value)) return value.map(item => String(item ?? "").trim()).filter(Boolean);
+        if (value === null || value === undefined) return [];
+        const text = String(value).trim();
+        return text ? [text] : [];
+    }
+    function unique(values) {
+        const seen = new Set();
+        return values.filter(value => {
+            const normalized = key(value);
+            if (!normalized || seen.has(normalized)) return false;
+            seen.add(normalized);
+            return true;
+        });
+    }
+    function clamp(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? Math.max(0, Math.min(100, Math.round(number))) : 0;
+    }
+    function isRoadmapComplete(progress) {
+        const completed = Number(progress.completed_count ?? progress.completedCount ?? 0);
+        const total = Number(progress.total_count ?? progress.totalCount ?? 0);
+        return total > 0 && completed >= total;
+    }
+    function readStoredProgress(studentId) {
+        try {
+            const stored = JSON.parse(localStorage.getItem(`dt-roadmap-direct-${studentId || "current"}`) || "{}");
+            if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
+            const storedStudentId = String(stored.student_id || stored.studentId || "").trim();
+            const storedSignature = String(stored.roadmap_signature || stored.roadmapSignature || "").trim();
+            return storedStudentId === String(studentId || "current") && storedSignature === roadmapSignature ? stored : {};
+        } catch {
+            return {};
+        }
+    }
+    function buildRoadmapSignature(roadmap) {
+        const phases = Array.isArray(roadmap?.phases) ? roadmap.phases : [];
+        const compact = phases.map((phase, phaseIndex) => {
+            const tasks = Array.isArray(phase?.tasks) ? phase.tasks : [];
+            return {
+                id: phase?.id || phase?.phase_id || phaseIndex,
+                title: phase?.title || phase?.phase_name || "",
+                skills: arrayValue(phase?.skills),
+                actions: arrayValue(phase?.actions),
+                tasks: tasks.map((task, taskIndex) => {
+                    const row = task || {};
+                    return {
+                        id: row.task_id || row.id || taskIndex,
+                        title: row.task_title || row.title || "",
+                        skill: row.skillLamp || row.skill_lamp || row.relatedSkill || row.related_skill || ""
+                    };
+                })
+            };
+        });
+        return hashText(JSON.stringify(compact));
+    }
+    function hashText(text) {
+        let hash = 0;
+        for (let index = 0; index < text.length; index += 1) {
+            hash = ((hash * 31) + text.charCodeAt(index)) >>> 0;
+        }
+        return hash.toString(36);
+    }
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+</script>
+
+<style>
+    .skills-page { display: grid; gap: 1rem; padding-bottom: 1rem; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .page-kicker { margin: 0 0 .35rem; color: var(--primary); font-weight: 900; text-transform: uppercase; font-size: .78rem; }
+    .page-header h1 { margin: 0 0 .4rem; color: var(--text); font-size: clamp(2rem, 5vw, 3rem); font-weight: 950; letter-spacing: 0; }
+    .page-header p, .empty { color: var(--muted); margin: 0; }
+    .overall-chip { min-width: 160px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: .9rem; text-align: right; }
+    .overall-chip span { display: block; color: var(--muted); font-size: .78rem; font-weight: 800; }
+    .overall-chip strong { display: block; color: var(--text); font-size: 2rem; line-height: 1; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .panel { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 1rem; color: var(--text); }
+    .panel { position: relative; }
+    .panel h2 { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0 0 .85rem; font-size: 1.1rem; font-weight: 900; color: var(--text); }
+    .skill-total-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 30px; border-radius: 999px; padding: .25rem .65rem; border: 1px solid var(--border); background: var(--surface-soft); font-size: .95rem; font-weight: 950; line-height: 1; }
+    .skill-total-badge.positive { color: #2a6df4; border-color: color-mix(in srgb, #2a6df4 52%, var(--border)); background: color-mix(in srgb, #2a6df4 10%, var(--surface)); }
+    .skill-total-badge.negative { color: #ef4444; border-color: color-mix(in srgb, #ef4444 52%, var(--border)); background: color-mix(in srgb, #ef4444 9%, var(--surface)); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; min-height: 42px; }
+    .tag-list span { border: 1px solid var(--border); border-radius: 999px; padding: .35rem .65rem; background: var(--surface-soft); color: var(--text); font-size: .84rem; font-weight: 750; }
+    .tag-list.danger span { border-color: color-mix(in srgb, #ef4444 45%, var(--border)); }
+    .tag-list.active span { border-color: color-mix(in srgb, #f59e0b 55%, var(--border)); }
+    .tag-list.learned span { color: #2a6df4; border-color: color-mix(in srgb, #2a6df4 55%, var(--border)); background: color-mix(in srgb, #2a6df4 9%, var(--surface)); }
+    .tag-list.warning span { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+    .skill-progress-list { display: grid; gap: .65rem; }
+    .skill-progress-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, 2fr) 52px; align-items: center; gap: .8rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); padding: .75rem; }
+    .skill-progress-row, .tag-list span { scroll-margin-top: 140px; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background .2s ease; }
+    .skill-target-highlight {
+        border-color: var(--primary) !important;
+        background: color-mix(in srgb, var(--primary) 13%, var(--surface-soft)) !important;
+        box-shadow:
+            0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent),
+            0 0 34px color-mix(in srgb, var(--primary) 28%, transparent),
+            0 18px 34px color-mix(in srgb, var(--primary) 16%, transparent);
+        transform: translateY(-2px) scale(1.01);
+        animation: skillTargetPulse 1.15s ease-in-out 2;
+    }
+    .skill-progress-row strong, .skill-progress-row span { display: block; }
+    .skill-progress-row span { color: var(--muted); font-size: .8rem; }
+    .skill-progress-row b { text-align: right; color: var(--text); }
+    .bar { height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+    .bar span { display: block; height: 100%; background: linear-gradient(90deg, #20b486, var(--primary)); }
+    .skill-counter-pop { position: absolute; top: .8rem; right: .9rem; z-index: 5; font-size: 1.35rem; font-weight: 950; animation: counterPop 1.35s ease-out forwards; }
+    .skill-counter-pop.positive { color: #2a6df4; }
+    .skill-counter-pop.negative { color: #ef4444; }
+    @@keyframes counterPop { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 20% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
+    @@keyframes skillTargetPulse { 0%, 100% { filter: brightness(1); } 45% { filter: brightness(1.18); } }
+    @@media (max-width: 900px) { .page-header, .skills-grid { grid-template-columns: 1fr; display: grid; } .overall-chip { text-align: left; } .skill-progress-row { grid-template-columns: 1fr; } .skill-progress-row b { text-align: left; } }
+</style>

@@ -1,0 +1,464 @@
+const SQL_DEVELOPER_ROLE_TASKS = {
+  "SQL Developer": {
+    phase_1: [
+      {
+        title: "Understand the role of a SQL Developer and how they write queries, design tables, create reports, optimize data access, and support database applications.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn SQL fundamentals such as SELECT, WHERE, ORDER BY, DISTINCT, LIMIT, aliases, and simple filtering.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a SQL development workspace with a database engine, SQL client, scripts folder, notes folder, and sample database.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice creating tables with columns, data types, primary keys, foreign keys, constraints, and default values.",
+        type: "role",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn data modification commands such as INSERT, UPDATE, DELETE, transactions, and safe data changes.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn relationship basics such as one-to-one, one-to-many, many-to-many, foreign keys, and referential integrity.",
+        type: "role",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice basic joins such as INNER JOIN, LEFT JOIN, RIGHT JOIN, and joining tables using foreign keys.",
+        type: "role",
+        skillLamp: "Joins",
+        resources: [
+          { title: "SQLBolt Joins", url: "https://sqlbolt.com/lesson/select_queries_with_joins", type: "Practice" },
+          { title: "W3Schools SQL Joins", url: "https://www.w3schools.com/sql/sql_join.asp", type: "Tutorial" },
+          { title: "PostgreSQL Joins Tutorial", url: "https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-joins/", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for SQL scripts, schema files, sample queries, ER diagrams, screenshots, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple SQL mini project with three related tables, sample data, basic queries, joins, and clear README notes.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn aggregate functions such as COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING, and grouped reporting queries.",
+        type: "role",
+        skillLamp: "Reporting Queries",
+        resources: [
+          { title: "Mode SQL Aggregates", url: "https://mode.com/sql-tutorial/sql-aggregate-functions/", type: "Tutorial" },
+          { title: "W3Schools GROUP BY", url: "https://www.w3schools.com/sql/sql_groupby.asp", type: "Tutorial" },
+          { title: "PostgreSQL Aggregate Functions", url: "https://www.postgresql.org/docs/current/functions-aggregate.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice subqueries and nested queries to filter, compare, and calculate results from other queries.",
+        type: "role",
+        skillLamp: "Subqueries",
+        resources: [
+          { title: "PostgreSQL Subquery Docs", url: "https://www.postgresql.org/docs/current/functions-subquery.html", type: "Tutorial" },
+          { title: "Mode SQL Subqueries", url: "https://mode.com/sql-tutorial/sql-sub-queries/", type: "Tutorial" },
+          { title: "SQL Server Subqueries", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/subqueries", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn common table expressions using WITH clauses to make complex SQL queries easier to read and maintain.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn window functions such as ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, and running totals.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice creating views to simplify repeated queries and provide clean reporting layers for users.",
+        type: "role",
+        skillLamp: "Views",
+        resources: [
+          { title: "PostgreSQL CREATE VIEW", url: "https://www.postgresql.org/docs/current/sql-createview.html", type: "Documentation" },
+          { title: "Microsoft SQL Views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/views/views", type: "Documentation" },
+          { title: "W3Schools SQL View", url: "https://www.w3schools.com/sql/sql_view.asp", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn stored procedure and function basics for reusable database logic and repeated operations.",
+        type: "role",
+        skillLamp: "Stored Procedures",
+        resources: [
+          { title: "PostgreSQL Functions", url: "https://www.postgresql.org/docs/current/sql-createfunction.html", type: "Documentation" },
+          { title: "SQL Server Stored Procedures", url: "https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine", type: "Documentation" },
+          { title: "Oracle MySQL Stored Objects", url: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/stored-objects.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a SQL reporting checklist with required tables, filters, joins, aggregations, output columns, and business questions.",
+        type: "role",
+        skillLamp: "Joins",
+        resources: [
+          { title: "SQLBolt Joins", url: "https://sqlbolt.com/lesson/select_queries_with_joins", type: "Practice" },
+          { title: "W3Schools SQL Joins", url: "https://www.w3schools.com/sql/sql_join.asp", type: "Tutorial" },
+          { title: "PostgreSQL Joins Tutorial", url: "https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-joins/", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a SQL core project with advanced joins, aggregations, subqueries, CTEs, window functions, views, and reporting queries.",
+        type: "role",
+        skillLamp: "Views",
+        resources: [
+          { title: "PostgreSQL CREATE VIEW", url: "https://www.postgresql.org/docs/current/sql-createview.html", type: "Documentation" },
+          { title: "Microsoft SQL Views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/views/views", type: "Documentation" },
+          { title: "W3Schools SQL View", url: "https://www.w3schools.com/sql/sql_view.asp", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Document the SQL core project with schema diagram, query list, business questions, screenshots, views, and explanation of results.",
+        type: "role",
+        skillLamp: "Views",
+        resources: [
+          { title: "PostgreSQL CREATE VIEW", url: "https://www.postgresql.org/docs/current/sql-createview.html", type: "Documentation" },
+          { title: "Microsoft SQL Views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/views/views", type: "Documentation" },
+          { title: "W3Schools SQL View", url: "https://www.w3schools.com/sql/sql_view.asp", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Learn query optimization basics such as indexes, execution plans, filtering, join order, sorting, and avoiding unnecessary columns.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice creating and testing indexes for common filter columns, join columns, and frequently searched fields.",
+        type: "role",
+        skillLamp: "Indexing Basics",
+        resources: [
+          { title: "PostgreSQL Indexes", url: "https://www.postgresql.org/docs/current/indexes.html", type: "Documentation" },
+          { title: "SQL Server Indexes", url: "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/indexes", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use execution plans to compare query performance before and after indexing or query rewriting.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn transaction basics such as BEGIN, COMMIT, ROLLBACK, isolation, locking, and safe multi-step data changes.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn trigger basics and how triggers can automatically run logic after insert, update, or delete events.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn data validation and constraint design such as NOT NULL, UNIQUE, CHECK, foreign keys, and safe defaults.",
+        type: "role",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn database security basics for SQL Developers such as SQL injection awareness, parameterized queries, least privilege, and safe access.",
+        type: "role",
+        skillLamp: "Database Security Basics",
+        resources: [
+          { title: "OWASP Database Security", url: "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html", type: "Guide" },
+          { title: "PostgreSQL Authentication", url: "https://www.postgresql.org/docs/current/client-authentication.html", type: "Documentation" },
+          { title: "Microsoft SQL Security", url: "https://learn.microsoft.com/en-us/sql/relational-databases/security/security-center-for-sql-server-database-engine-and-azure-sql-database", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build an intermediate SQL Developer project with optimized queries, indexes, execution plan notes, transactions, triggers, and constraints.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write professional SQL Developer documentation with schema, views, functions, triggers, optimized queries, indexes, and security notes.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a realistic SQL Developer scenario with business questions, required tables, data relationships, reports, performance needs, and security needs.",
+        type: "role",
+        skillLamp: "Reporting Queries",
+        resources: [
+          { title: "Mode SQL Aggregates", url: "https://mode.com/sql-tutorial/sql-aggregate-functions/", type: "Tutorial" },
+          { title: "W3Schools GROUP BY", url: "https://www.w3schools.com/sql/sql_groupby.asp", type: "Tutorial" },
+          { title: "PostgreSQL Aggregate Functions", url: "https://www.postgresql.org/docs/current/functions-aggregate.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design a complete database schema for the scenario with normalized tables, keys, constraints, sample data, and clear relationships.",
+        type: "role",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a report query package with business questions, SQL queries, result screenshots, and short business explanations.",
+        type: "role",
+        skillLamp: "Reporting Queries",
+        resources: [
+          { title: "Mode SQL Aggregates", url: "https://mode.com/sql-tutorial/sql-aggregate-functions/", type: "Tutorial" },
+          { title: "W3Schools GROUP BY", url: "https://www.w3schools.com/sql/sql_groupby.asp", type: "Tutorial" },
+          { title: "PostgreSQL Aggregate Functions", url: "https://www.postgresql.org/docs/current/functions-aggregate.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a database objects package with views, functions, stored procedures, triggers, and reusable SQL scripts.",
+        type: "role",
+        skillLamp: "Stored Procedures",
+        resources: [
+          { title: "PostgreSQL Functions", url: "https://www.postgresql.org/docs/current/sql-createfunction.html", type: "Documentation" },
+          { title: "SQL Server Stored Procedures", url: "https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine", type: "Documentation" },
+          { title: "Oracle MySQL Stored Objects", url: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/stored-objects.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a performance improvement report with slow query example, execution plan, index suggestion, rewritten query, and before-after notes.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a SQL testing checklist with test data, expected results, edge cases, invalid inputs, transaction checks, and report validation.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a SQL Developer presentation explaining schema design, important queries, reports, performance improvements, and final database features.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real SQL Developer project with schema, sample data, advanced queries, views, procedures, triggers, indexes, testing checklist, and reports.",
+        type: "role",
+        skillLamp: "Indexing Basics",
+        resources: [
+          { title: "PostgreSQL Indexes", url: "https://www.postgresql.org/docs/current/indexes.html", type: "Documentation" },
+          { title: "SQL Server Indexes", url: "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/indexes", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Publish the SQL Developer project with SQL scripts, ER diagram, query reports, screenshots, performance notes, test checklist, and README.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor SQL project files by organizing schema scripts, seed data, query files, views, functions, triggers, reports, screenshots, and documentation.",
+        type: "role",
+        skillLamp: "Views",
+        resources: [
+          { title: "PostgreSQL CREATE VIEW", url: "https://www.postgresql.org/docs/current/sql-createview.html", type: "Documentation" },
+          { title: "Microsoft SQL Views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/views/views", type: "Documentation" },
+          { title: "W3Schools SQL View", url: "https://www.w3schools.com/sql/sql_view.asp", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Write professional SQL Developer case study documentation with database problem, schema, queries, reports, optimization, testing, and final result.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a SQL Developer portfolio section with SQL case studies, ER diagrams, query samples, report outputs, optimization notes, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a SQL Developer case study explaining business questions, database design, SQL solution, reporting queries, optimization, and final insights.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice SQL Developer interview questions about joins, aggregations, subqueries, CTEs, window functions, indexes, views, procedures, and optimization.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve SQL practice tasks involving joins, reports, CTEs, window functions, views, stored procedures, triggers, indexes, and execution plans.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review all SQL Developer projects for correct schema, clean queries, useful reports, optimized performance, tested outputs, and clear documentation.",
+        type: "role",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a final SQL Developer demo showing schema, sample data, important queries, views, procedures, reports, optimization notes, and GitHub repository.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready SQL Developer portfolio with at least three strong SQL projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

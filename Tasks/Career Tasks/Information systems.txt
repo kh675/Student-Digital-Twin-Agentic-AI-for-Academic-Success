@@ -1,0 +1,214 @@
+const INFORMATION_SYSTEMS_CAREER_TASKS = {
+  "Information Systems": {
+    phase_1: [
+      {
+        title: "Understand basic information systems concepts such as users, data, processes, software, and business goals.",
+        type: "career",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn how organizations use information systems to collect, process, store, and share data.",
+        type: "career",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a simple workspace for information systems notes, diagrams, requirements, and documentation.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository to document system notes, diagrams, requirements, and project files.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn basic system analysis concepts such as stakeholders, requirements, inputs, outputs, and constraints.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple requirements list for a small information system.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design a simple process flow diagram that shows how users interact with a system.",
+        type: "career",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a small system analysis document with problem, users, requirements, and expected outputs.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand basic database concepts used in information systems such as entities, records, tables, and relationships.",
+        type: "career",
+        skillLamp: "Database Basics",
+        resources: [
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" },
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple ERD for an information system such as students, courses, employees, or orders.",
+        type: "career",
+        skillLamp: "Database Basics",
+        resources: [
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" },
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic reporting concepts and how information systems turn data into useful decisions.",
+        type: "career",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Document a simple information system design with ERD, process flow, requirements, and reports.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Build a complete small information system plan with users, requirements, process flow, data model, and reports.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review system quality by checking usability, reliability, security, maintainability, and data accuracy.",
+        type: "career",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple dashboard or report mockup that shows important system data clearly.",
+        type: "career",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Publish the information system project with diagrams, requirements, reports, screenshots, and README file.",
+        type: "career",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare an Information Systems CV that highlights requirements, diagrams, reports, databases, and system analysis work.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve GitHub and LinkedIn profiles with information system projects and clear project descriptions.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common information systems interview questions about requirements, stakeholders, databases, reports, and system quality.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create an Information Systems portfolio plan with requirements documents, diagrams, dashboards, reports, and project summaries.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

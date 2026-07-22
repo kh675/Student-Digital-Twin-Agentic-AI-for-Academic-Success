@@ -1,0 +1,214 @@
+const GAME_DEVELOPMENT_CAREER_TASKS = {
+  "Game Development": {
+    phase_1: [
+      {
+        title: "Understand basic game development concepts such as gameplay, mechanics, levels, assets, and game loops.",
+        type: "career",
+        skillLamp: "Level Design Basics",
+        resources: [
+          { title: "Unreal Level Blockout", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" },
+          { title: "Unity Level Design Tips", url: "https://unity.com/how-to/level-design-tips", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn the difference between 2D games, 3D games, game engines, assets, scripts, and scenes.",
+        type: "career",
+        skillLamp: "Game Design Basics",
+        resources: [
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" },
+          { title: "Unreal Engine Docs", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Set up a basic game development workspace with a game engine, code editor, and project folder.",
+        type: "career",
+        skillLamp: "Game Design Basics",
+        resources: [
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" },
+          { title: "Unreal Engine Docs", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository to store game scripts, assets notes, screenshots, and README documentation.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Build a simple 2D scene with player movement, camera view, and basic controls.",
+        type: "career",
+        skillLamp: "Player Controls",
+        resources: [
+          { title: "Unity Input System", url: "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest", type: "Documentation" },
+          { title: "Unreal Input", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/input-overview-in-unreal-engine", type: "Documentation" },
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create simple game objects such as player, enemies, collectibles, obstacles, and background elements.",
+        type: "career",
+        skillLamp: "Game Mechanics",
+        resources: [
+          { title: "Unity Scripting", url: "https://docs.unity3d.com/Manual/ScriptingSection.html", type: "Documentation" },
+          { title: "Unreal Gameplay Framework Guide", url: "https://www.tomlooman.com/unreal-engine-gameplay-framework/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Add simple collision detection between the player, obstacles, enemies, or collectible items.",
+        type: "career",
+        skillLamp: "Collision and Physics",
+        resources: [
+          { title: "Unity Physics", url: "https://docs.unity3d.com/Manual/PhysicsSection.html", type: "Documentation" },
+          { title: "Unreal Physics", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine", type: "Documentation" },
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a small playable prototype with movement, collectibles, score, and win or lose condition.",
+        type: "career",
+        skillLamp: "Player Controls",
+        resources: [
+          { title: "Unity Input System", url: "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest", type: "Documentation" },
+          { title: "Unreal Input", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/input-overview-in-unreal-engine", type: "Documentation" },
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Learn basic game UI concepts such as menus, buttons, health bars, score text, and pause screens.",
+        type: "career",
+        skillLamp: "Game Mechanics",
+        resources: [
+          { title: "Unity Scripting", url: "https://docs.unity3d.com/Manual/ScriptingSection.html", type: "Documentation" },
+          { title: "Unreal Gameplay Framework Guide", url: "https://www.tomlooman.com/unreal-engine-gameplay-framework/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Add sound effects, background music, and simple visual feedback to improve game feel.",
+        type: "career",
+        skillLamp: "Player Experience",
+        resources: [
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" },
+          { title: "Unreal Engine Docs", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a simple level design with difficulty progression, obstacles, rewards, and clear player goals.",
+        type: "career",
+        skillLamp: "Level Design Basics",
+        resources: [
+          { title: "Unreal Level Blockout", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" },
+          { title: "Unity Level Design Tips", url: "https://unity.com/how-to/level-design-tips", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Document a game prototype with gameplay idea, controls, screenshots, assets used, and known issues.",
+        type: "career",
+        skillLamp: "Player Controls",
+        resources: [
+          { title: "Unity Input System", url: "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest", type: "Documentation" },
+          { title: "Unreal Input", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/input-overview-in-unreal-engine", type: "Documentation" },
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Build a complete small game with start screen, gameplay loop, scoring system, and ending state.",
+        type: "career",
+        skillLamp: "Game Mechanics",
+        resources: [
+          { title: "Unity Scripting", url: "https://docs.unity3d.com/Manual/ScriptingSection.html", type: "Documentation" },
+          { title: "Unreal Gameplay Framework Guide", url: "https://www.tomlooman.com/unreal-engine-gameplay-framework/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Test the game for bugs, confusing controls, difficulty problems, and broken win or lose states.",
+        type: "career",
+        skillLamp: "Game Testing Basics",
+        resources: [
+          { title: "Guru99 Game Testing", url: "https://www.guru99.com/game-testing.html", type: "Guide" },
+          { title: "Unity Test Framework", url: "https://docs.unity3d.com/Packages/com.unity.test-framework@latest", type: "Documentation" },
+          { title: "Unreal Automation Testing", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Improve game quality by polishing controls, UI, feedback, assets, performance, and player experience.",
+        type: "career",
+        skillLamp: "Player Experience",
+        resources: [
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" },
+          { title: "Unreal Engine Docs", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the game project with source code, screenshots, controls, README, and playable build if possible.",
+        type: "career",
+        skillLamp: "Game Publishing Basics",
+        resources: [
+          { title: "Unity Learn", url: "https://learn.unity.com/", type: "Course" },
+          { title: "Unreal Engine Docs", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/", type: "Documentation" },
+          { title: "Game Design Concepts", url: "https://gamedesignconcepts.wordpress.com/", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare a Game Development CV that highlights game projects, tools, engines, programming, and playable demos.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve GitHub, itch.io, and LinkedIn profiles with game projects, screenshots, and clear descriptions.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common game development interview questions about game loops, physics, collisions, UI, optimization, and debugging.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a Game Development portfolio plan with playable demos, screenshots, gameplay videos, GitHub links, and project summaries.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

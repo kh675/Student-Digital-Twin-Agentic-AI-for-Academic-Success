@@ -1,0 +1,450 @@
+const DEPARTMENT_TASKS = {
+  "Computer Science": {
+    phase_1: [
+      {
+        title: "Review basic programming concepts such as variables, conditions, loops, and functions.",
+        type: "department",
+        skillLamp: "Programming Fundamentals",
+        resources: [
+          { title: "freeCodeCamp Programming Basics", url: "https://www.freecodecamp.org/news/what-is-programming/", type: "Guide" },
+          { title: "Khan Academy Programming", url: "https://www.khanacademy.org/computing/computer-programming", type: "Course" },
+          { title: "Programiz Python Basics", url: "https://www.programiz.com/python-programming", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand basic problem-solving steps using simple algorithms and flowcharts.",
+        type: "department",
+        skillLamp: "Algorithmic Thinking",
+        resources: [
+          { title: "GeeksforGeeks Algorithms Intro", url: "https://www.geeksforgeeks.org/introduction-to-algorithms/", type: "Guide" },
+          { title: "Programiz Algorithm Basics", url: "https://www.programiz.com/dsa/algorithm", type: "Tutorial" },
+          { title: "Flowchart Tutorial", url: "https://www.visual-paradigm.com/tutorials/flowchart-tutorial/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Practice data structures basics such as arrays, stacks, queues, and lists.",
+        type: "department",
+        skillLamp: "Data Structures",
+        resources: [
+          { title: "GeeksforGeeks Data Structures", url: "https://www.geeksforgeeks.org/data-structures/", type: "Guide" },
+          { title: "Programiz Data Structures", url: "https://www.programiz.com/dsa", type: "Tutorial" },
+          { title: "freeCodeCamp Algorithms and Data Structures", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Solve small problems using algorithmic thinking and step-by-step logic.",
+        type: "department",
+        skillLamp: "Algorithmic Thinking",
+        resources: [
+          { title: "GeeksforGeeks Algorithms Intro", url: "https://www.geeksforgeeks.org/introduction-to-algorithms/", type: "Guide" },
+          { title: "Programiz Algorithm Basics", url: "https://www.programiz.com/dsa/algorithm", type: "Tutorial" },
+          { title: "Flowchart Tutorial", url: "https://www.visual-paradigm.com/tutorials/flowchart-tutorial/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand object-oriented programming concepts such as classes, objects, and inheritance.",
+        type: "department",
+        skillLamp: "Object-Oriented Programming",
+        resources: [
+          { title: "MDN Object Oriented Programming", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object-oriented_programming", type: "Guide" },
+          { title: "freeCodeCamp OOP Concepts", url: "https://www.freecodecamp.org/news/object-oriented-programming-concepts-21bb035f7260/", type: "Guide" },
+          { title: "Programiz Python OOP", url: "https://www.programiz.com/python-programming/object-oriented-programming", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Create a simple program that applies OOP concepts in a clean structure.",
+        type: "department",
+        skillLamp: "Object-Oriented Programming",
+        resources: [
+          { title: "MDN Object Oriented Programming", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object-oriented_programming", type: "Guide" },
+          { title: "freeCodeCamp OOP Concepts", url: "https://www.freecodecamp.org/news/object-oriented-programming-concepts-21bb035f7260/", type: "Guide" },
+          { title: "Programiz Python OOP", url: "https://www.programiz.com/python-programming/object-oriented-programming", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Review database basics such as tables, records, primary keys, and relationships.",
+        type: "department",
+        skillLamp: "Database Basics",
+        resources: [
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" },
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect basic programming logic with stored data in a small practical example.",
+        type: "department",
+        skillLamp: "Algorithmic Thinking",
+        resources: [
+          { title: "GeeksforGeeks Algorithms Intro", url: "https://www.geeksforgeeks.org/introduction-to-algorithms/", type: "Guide" },
+          { title: "Programiz Algorithm Basics", url: "https://www.programiz.com/dsa/algorithm", type: "Tutorial" },
+          { title: "Flowchart Tutorial", url: "https://www.visual-paradigm.com/tutorials/flowchart-tutorial/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Summarize the main Computer Science concepts learned during the roadmap.",
+        type: "department",
+        skillLamp: "Project Documentation",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a short explanation of how Computer Science supports the selected job role.",
+        type: "department",
+        skillLamp: "Programming Fundamentals",
+        resources: [
+          { title: "freeCodeCamp Programming Basics", url: "https://www.freecodecamp.org/news/what-is-programming/", type: "Guide" },
+          { title: "Khan Academy Programming", url: "https://www.khanacademy.org/computing/computer-programming", type: "Course" },
+          { title: "Programiz Python Basics", url: "https://www.programiz.com/python-programming", type: "Guide" }
+        ]
+      }
+    ]
+  },
+  "Artificial Intelligence": {
+    phase_1: [
+      {
+        title: "Understand basic AI concepts such as intelligence, data, models, training, and prediction.",
+        type: "department",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Review basic programming concepts used in AI learning.",
+        type: "department",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn the difference between supervised, unsupervised, and reinforcement learning.",
+        type: "department",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice basic data preparation such as cleaning, organizing, and understanding datasets.",
+        type: "department",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand the basic machine learning workflow from dataset to model evaluation.",
+        type: "department",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build or study a simple prediction example using a small dataset.",
+        type: "department",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Review basic AI ethics concepts such as bias, privacy, fairness, and responsible use.",
+        type: "department",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect AI concepts with the selected job role through one practical example.",
+        type: "department",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Summarize the main Artificial Intelligence concepts learned during the roadmap.",
+        type: "department",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a short explanation of how AI can support the selected job role.",
+        type: "department",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      }
+    ]
+  },
+  "Network": {
+    phase_1: [
+      {
+        title: "Understand basic networking concepts such as IP address, DNS, HTTP, HTTPS, and client-server communication.",
+        type: "department",
+        skillLamp: "Communication",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "Atlassian Working Agreements", url: "https://www.atlassian.com/team-playbook/plays/working-agreements", type: "Guide" },
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review how devices communicate over a network using simple diagrams.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn the basics of network layers and how data moves between devices.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice identifying common network tools and commands such as ping, ipconfig, and traceroute.",
+        type: "department",
+        skillLamp: "Network Diagnostics",
+        resources: [
+          { title: "Microsoft Ping", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping", type: "Documentation" },
+          { title: "Microsoft Tracert", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert", type: "Documentation" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand basic network security concepts such as authentication, encryption, firewalls, and safe connections.",
+        type: "department",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      },
+      {
+        title: "Study how web applications communicate with servers through requests and responses.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Review cloud and hosting basics such as servers, domains, deployment, and APIs.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect networking knowledge with the selected job role through one practical example.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Summarize the main Network concepts learned during the roadmap.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a short explanation of how networking supports the selected job role.",
+        type: "department",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      }
+    ]
+  },
+  "Information System": {
+    phase_1: [
+      {
+        title: "Understand basic Information System concepts such as users, data, processes, software, and business needs.",
+        type: "department",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review how information systems help organizations collect, process, and use data.",
+        type: "department",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn basic system analysis concepts such as requirements, stakeholders, inputs, and outputs.",
+        type: "department",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple requirements list for a small software or web system.",
+        type: "department",
+        skillLamp: "Requirement Gathering",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand basic database and business data concepts such as entities, records, reports, and relationships.",
+        type: "department",
+        skillLamp: "Database Basics",
+        resources: [
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" },
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design a simple data flow or process flow diagram for a small system.",
+        type: "department",
+        skillLamp: "Process Modeling",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Review basic system quality concepts such as usability, reliability, security, and maintainability.",
+        type: "department",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect information system concepts with the selected job role through one practical example.",
+        type: "department",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Summarize the main Information System concepts learned during the roadmap.",
+        type: "department",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a short explanation of how Information Systems support the selected job role.",
+        type: "department",
+        skillLamp: "Business Analysis Basics",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

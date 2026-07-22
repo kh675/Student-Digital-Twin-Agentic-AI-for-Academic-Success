@@ -1,0 +1,234 @@
+Digital Twin Guide — Questions & Answers
+
+1. What is the Digital Twin?
+
+Answer:
+The Digital Twin is your personalized smart profile inside the system. It represents you as a student based on your academic information, skills, goals, avatar data, career direction, roadmap progress, learned skills, and missing skills.
+
+2. Why do we create a Digital Twin for each student?
+
+Answer:
+We create a Digital Twin to understand each student individually. Every student has different skills, goals, academic level, and career interests. The system uses this information to build a personalized roadmap instead of giving the same plan to everyone.
+
+3. How does the system work?
+
+Answer:
+The system works step by step. First, the student signs in. Then the student fills the form with academic, skills, goals, and avatar information. After that, the system analyzes the data and creates a personalized Digital Twin with a roadmap, skills summary, learned skills, missing skills, and avatar progress.
+
+4. What information is used to build my Digital Twin?
+
+Answer:
+The system uses information such as your department, academic year, GPA, target career, preferred job role, technical skills, soft skills, completed courses, projects, internships, certifications, goals, study time, and avatar information.
+
+5. What is the roadmap?
+
+Answer:
+The roadmap is a personalized learning and career plan created for the student. It shows what tasks the student should complete to improve skills and become more ready for the selected career path.
+
+6. How is the roadmap generated?
+
+Answer:
+The roadmap is generated based on the student’s department, target career, preferred job role, current technical skills, current soft skills, academic information, goals, and preferences.
+
+7. How long is the roadmap?
+
+Answer:
+The roadmap is designed to guide the student for around 6 months to 2 years. The actual time depends on the student’s effort, available study time, task difficulty, and commitment.
+
+8. What is Phase 0?
+
+Answer:
+Phase 0 is only for confirming the student’s information before starting the real roadmap.
+
+In this phase, the student reviews the important data used to create the Digital Twin and roadmap, such as department, career direction, preferred job role, technical skills, soft skills, academic information, goals, and preferences.
+
+Phase 0 does not count as a learning phase. Its purpose is to make sure the roadmap is based on correct information before the student starts the actual tasks.
+
+9. What does each roadmap phase contain?
+
+Answer:
+Each phase contains a group of tasks related to a specific part of the student’s learning journey.
+
+The general structure is:
+
+- Phase 1 — Foundation:
+  Basic concepts and required starting knowledge.
+
+- Phase 2 — Core Skills:
+  Important technical and soft skills needed for the selected career.
+
+- Phase 3 — Practice:
+  Exercises, training, and applied learning tasks.
+
+- Phase 4 — Projects:
+  Practical projects that help the student build a portfolio.
+
+- Phase 5 — Career Readiness:
+  CV, interview preparation, internships, job preparation, and professional skills.
+
+- Final Phase — Completion Review:
+  Final progress check, completed skills review, missing skills check, and roadmap completion summary.
+
+This helps the student understand the purpose of each phase before moving through the roadmap.
+
+10. How many tasks are in the roadmap?
+
+Answer:
+The roadmap contains 80 tasks in total.
+
+The roadmap has 5 main learning phases, and each phase contains 16 tasks.
+
+Each phase is divided like this:
+
+- 9 tasks for the Preferred Job Role
+- 4 tasks for the Target Career
+- 2 tasks for the Department
+- 1 task for Soft Skills
+
+So each phase has:
+
+9 Role tasks + 4 Career tasks + 2 Department tasks + 1 Soft Skill task = 16 tasks
+
+The phase progress should be shown clearly, for example:
+
+4 of 16 tasks completed
+
+Across the full roadmap:
+
+16 tasks × 5 phases = 80 total tasks
+
+This structure makes the roadmap balanced between the student’s role, career direction, department, and soft skills.
+
+11. Are roadmap tasks easy?
+
+Answer:
+Not always. Tasks are not just simple checkboxes. Some tasks may require learning, practice, research, projects, training, or studying before they can be completed.
+
+12. When should I mark a task as completed?
+
+Answer:
+You should mark a task as completed only after you actually finish the required work. If the task requires learning a topic, building something, practicing, or researching, you should do that first before marking it completed.
+
+13. What are the helpful resource links?
+
+Answer:
+Each task includes 3 helpful resource links. These links are starting points to help the student understand and complete the task.
+
+14. Do I have to use only the 3 links?
+
+Answer:
+No. The 3 links are only helpful resources. You can also use videos, documentation, online courses, books, projects, training, or any other reliable learning source.
+
+15. What are skills in the system?
+
+Answer:
+Skills are the abilities the student needs for the selected career path. They can be technical skills like Python, SQL, Machine Learning, or React, and soft skills like communication, teamwork, problem solving, and leadership.
+
+16. What are skill lamps?
+
+Answer:
+Skill lamps are visual indicators around the avatar. Each lamp represents a real skill related to the student’s roadmap. As the student completes tasks connected to that skill, the lamp progresses.
+
+17. How does the lamp color work?
+
+Answer:
+Each skill lamp changes color based on the student’s progress in that skill:
+
+- Red lamp:
+  First third of progress, meaning the skill is still weak or just started.
+
+- Yellow lamp:
+  Second third of progress, meaning the student is improving but the skill is not completed yet.
+
+- Green lamp:
+  Final third of progress, meaning the student is close to completing the skill.
+
+- Blue lamp:
+  The skill is fully completed and learned.
+
+So the lamp should gradually move from red to yellow to green to blue as the student completes roadmap tasks connected to that skill.
+
+18. What does the blue lamp mean?
+
+Answer:
+A blue lamp means the skill is completed or learned. It shows that the student has finished enough related tasks to consider that skill completed.
+
+19. What does a non-blue lamp mean?
+
+Answer:
+A non-blue lamp means the skill is still missing or in progress. The student still needs to complete more related tasks to finish that skill.
+
+20. What are Learned Skills?
+
+Answer:
+Learned Skills are the skills the student already has or completes through roadmap tasks. As the student completes tasks, the number of learned skills should increase.
+
+21. What are Missing Skills?
+
+Answer:
+Missing Skills are the skills the student still needs to learn for the selected career or job role. As the student completes tasks, missing skills should decrease.
+
+22. What happens when I complete tasks?
+
+Answer:
+When you complete tasks, your roadmap progress increases, your learned skills increase, your missing skills decrease, and the avatar lamps update. The Skills page, Roadmap page, My Digital Twin page, Results page, Avatar panel, and Global Avatar should stay synchronized.
+
+23. What happens if I seriously follow the roadmap?
+
+Answer:
+If you follow the roadmap seriously, learn before completing tasks, use the resources, practice, and build projects, you will gradually improve your skills and become more prepared for your chosen career path.
+
+24. What happens after completing the full roadmap?
+
+Answer:
+After completing the full roadmap, all roadmap-related skills should be completed, missing skills should become zero or fully resolved for that roadmap, avatar lamps should be completed, and My Digital Twin should show strong progress. The student should also have a clearer portfolio of completed learning tasks and projects.
+
+25. Does completing the roadmap mean I am fully ready for a job?
+
+Answer:
+Completing the roadmap means you are much more prepared, but real job readiness also depends on practice, project quality, interviews, communication, and continuous learning.
+
+26. Can I change my roadmap after creating the Digital Twin?
+
+Answer:
+The roadmap is created based on important student inputs like career, role, department, and skills. Changing these core inputs after creating the Digital Twin can break the roadmap logic. If the student wants a completely new roadmap, they should delete the current Digital Twin and create a new one.
+
+27. What is the purpose of the My Digital Twin page?
+
+Answer:
+The My Digital Twin page shows the student’s complete profile in an organized way. It should display the student’s information, avatar, skills summary, roadmap summary, learned skills, missing skills, progress, and important form data.
+
+28. What is the purpose of the Skills page?
+
+Answer:
+The Skills page shows the student’s learned skills, missing skills, and progress. It helps the student understand what they already know and what they still need to learn.
+
+29. What is the purpose of the Roadmap page?
+
+Answer:
+The Roadmap page shows the personalized phases and tasks the student should complete. It is the main path the student follows to improve and progress.
+
+30. What is the purpose of the Avatar?
+
+Answer:
+The avatar is the visual representation of the student’s Digital Twin. It helps make the system more personal and interactive. The skill lamps around the avatar show the student’s progress visually.
+
+31. Why does the system use both learned and missing skills?
+
+Answer:
+The system uses learned and missing skills to show the student’s current level clearly. Learned skills show progress, while missing skills show what still needs work.
+
+32. What should the student do if a task is difficult?
+
+Answer:
+The student should not rush to mark it completed. They should study the topic, use the helpful links, search for other resources, practice, and then complete the task when they truly understand it.
+
+33. Can students use outside resources?
+
+Answer:
+Yes. Students can use any reliable source, including YouTube videos, official documentation, online courses, books, tutorials, projects, internships, and training programs.
+
+34. What is the final goal of the system?
+
+Answer:
+The final goal is to help the student understand their current level, follow a clear roadmap, improve skills step by step, build stronger career readiness, and become more prepared for internships, jobs, or advanced specialization.

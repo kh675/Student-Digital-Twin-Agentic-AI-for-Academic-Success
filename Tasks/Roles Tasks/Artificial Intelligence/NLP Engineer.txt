@@ -1,0 +1,464 @@
+const NLP_ENGINEER_ROLE_TASKS = {
+  "NLP Engineer": {
+    phase_1: [
+      {
+        title: "Understand NLP basics such as text data, tokens, sentences, language models, and common NLP tasks.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up an NLP workspace using Python, Jupyter or Colab, Hugging Face, and GitHub.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Practice Python basics used in NLP such as strings, lists, dictionaries, loops, functions, and files.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Load and inspect text datasets using Pandas and basic Python tools.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Clean raw text by removing extra spaces, lowercasing, punctuation issues, and unwanted symbols.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand tokenization and split text into words, sentences, or subword tokens.",
+        type: "role",
+        skillLamp: "Text Preprocessing",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Tokenize", url: "https://www.nltk.org/api/nltk.tokenize.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand common NLP preprocessing steps such as stop words, stemming, lemmatization, and normalization.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for NLP notebooks, datasets notes, experiments, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple NLP notebook that loads text data, cleans it, tokenizes it, and explains observations.",
+        type: "role",
+        skillLamp: "Text Preprocessing",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Tokenize", url: "https://www.nltk.org/api/nltk.tokenize.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Convert text into numerical features using bag-of-words or TF-IDF.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a simple text classification model using Scikit-learn.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Train a sentiment analysis model using labeled text data.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Evaluate NLP classification models using accuracy, precision, recall, F1 score, and confusion matrix.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Compare simple NLP models and explain which one performs better and why.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use word embeddings to represent text meaning more effectively than basic counts.",
+        type: "role",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Perform named entity recognition to identify names, organizations, locations, and dates in text.",
+        type: "role",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a basic NLP classification project with preprocessing, vectorization, model training, and evaluation.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Document the NLP project with dataset, preprocessing, model, metrics, examples, and limitations.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand transformer models and why they are important in modern NLP.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use a pre-trained transformer model for text classification.",
+        type: "role",
+        skillLamp: "Transformers Basics",
+        resources: [
+          { title: "Hugging Face Transformers Course", url: "https://huggingface.co/learn/nlp-course/chapter1/4", type: "Course" },
+          { title: "Transformers Docs", url: "https://huggingface.co/docs/transformers/index", type: "Documentation" },
+          { title: "Google Transformer Blog", url: "https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use Hugging Face pipelines for tasks such as sentiment analysis, summarization, translation, and question answering.",
+        type: "role",
+        skillLamp: "Data Analysis",
+        resources: [
+          { title: "Pandas Getting Started", url: "https://pandas.pydata.org/docs/getting_started/index.html", type: "Documentation" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" },
+          { title: "Pandas User Guide", url: "https://pandas.pydata.org/docs/user_guide/index.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Fine-tune a small transformer model on a simple text classification dataset.",
+        type: "role",
+        skillLamp: "Transformers Basics",
+        resources: [
+          { title: "Hugging Face Transformers Course", url: "https://huggingface.co/learn/nlp-course/chapter1/4", type: "Course" },
+          { title: "Transformers Docs", url: "https://huggingface.co/docs/transformers/index", type: "Documentation" },
+          { title: "Google Transformer Blog", url: "https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand text generation basics and how language models generate responses.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a simple question answering or summarization demo using a pre-trained model.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Save and load an NLP model, tokenizer, and configuration for reuse.",
+        type: "role",
+        skillLamp: "Text Preprocessing",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Tokenize", url: "https://www.nltk.org/api/nltk.tokenize.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build an intermediate NLP project using transformers, fine-tuning, or a pre-trained pipeline.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write professional documentation explaining NLP task, dataset, preprocessing, model, metrics, examples, and limitations.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Create an inference script that loads an NLP model and returns predictions for new text.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a FastAPI or Flask endpoint that accepts text and returns NLP model output.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Validate text input before sending it to an NLP model.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a simple Streamlit or Gradio interface for entering text and viewing NLP results.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test the NLP app with short text, long text, empty input, noisy text, and different languages if supported.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review responsible AI risks such as hallucination, bias, privacy, harmful outputs, and misuse.",
+        type: "role",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Deploy or publish an NLP demo using Streamlit Cloud, Hugging Face Spaces, Gradio, or a backend API.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build an end-to-end NLP project with dataset, model, inference API, demo UI, testing, and deployment.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the NLP project with notebook, model explanation, demo link, screenshots, examples, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor NLP project code by organizing notebooks, scripts, datasets, model files, API files, and demo files.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Write professional NLP documentation with setup, dataset, preprocessing, model, metrics, examples, demo, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Create an NLP portfolio section with projects, datasets, model types, metrics, demos, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create an NLP case study explaining the problem, text data, preprocessing, model, results, deployment, and risks.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice NLP interview questions about tokenization, embeddings, transformers, fine-tuning, metrics, deployment, and ethics.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve NLP practice tasks involving sentiment analysis, NER, summarization, question answering, and text classification.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review all NLP projects for reproducible notebooks, correct metrics, clean code, useful examples, and clear limitations.",
+        type: "role",
+        skillLamp: "NLP Fundamentals",
+        resources: [
+          { title: "Hugging Face NLP Course", url: "https://huggingface.co/learn/nlp-course/chapter1/1", type: "Course" },
+          { title: "NLTK Book", url: "https://www.nltk.org/book/", type: "Book" },
+          { title: "Google Text Classification", url: "https://developers.google.com/machine-learning/guides/text-classification", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final NLP demo showing text examples, model outputs, metrics, error cases, and live demo.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready NLP Engineer portfolio with at least three strong NLP projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

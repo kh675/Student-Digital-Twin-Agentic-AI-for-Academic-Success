@@ -1,0 +1,464 @@
+const SOFTWARE_TESTER_QA_ROLE_TASKS = {
+  "Software Tester QA": {
+    phase_1: [
+      {
+        title: "Understand software testing basics such as bugs, test cases, expected results, actual results, and quality assurance.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn the difference between manual testing, automation testing, functional testing, and non-functional testing.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a QA workspace with browser, test documents, screenshots folder, and bug tracking notes.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write simple test cases with test steps, input data, expected result, actual result, and status.",
+        type: "role",
+        skillLamp: "Test Cases",
+        resources: [
+          { title: "Guru99 Test Cases", url: "https://www.guru99.com/test-case.html", type: "Guide" },
+          { title: "Software Testing Help Test Cases", url: "https://www.softwaretestinghelp.com/how-to-write-effective-test-cases-test-cases-procedures-and-definitions/", type: "Guide" },
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test a simple website manually and record visible UI issues.",
+        type: "role",
+        skillLamp: "Manual Testing",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Manual Testing", url: "https://www.guru99.com/manual-testing.html", type: "Guide" },
+          { title: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a bug report with title, steps to reproduce, expected result, actual result, severity, and screenshots.",
+        type: "role",
+        skillLamp: "Bug Reporting",
+        resources: [
+          { title: "BrowserStack Bug Report", url: "https://www.browserstack.com/guide/how-to-write-a-bug-report", type: "Guide" },
+          { title: "Atlassian Bug Tracking", url: "https://www.atlassian.com/agile/software-development/bug-tracking", type: "Guide" },
+          { title: "Jira Bug Tracking", url: "https://www.atlassian.com/software/jira/bug-tracking", type: "Tool" }
+        ]
+      },
+      {
+        title: "Learn common QA terms such as severity, priority, regression, smoke test, sanity test, and defect lifecycle.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for QA test cases, bug reports, screenshots, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Test a small application and submit a simple QA report with test cases and bug reports.",
+        type: "role",
+        skillLamp: "Bug Reporting",
+        resources: [
+          { title: "BrowserStack Bug Report", url: "https://www.browserstack.com/guide/how-to-write-a-bug-report", type: "Guide" },
+          { title: "Atlassian Bug Tracking", url: "https://www.atlassian.com/agile/software-development/bug-tracking", type: "Guide" },
+          { title: "Jira Bug Tracking", url: "https://www.atlassian.com/software/jira/bug-tracking", type: "Tool" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Create a test plan for a small app including scope, features to test, test types, and risks.",
+        type: "role",
+        skillLamp: "QA Documentation",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Software Testing Help Test Plan", url: "https://www.softwaretestinghelp.com/test-plan-template/", type: "Template" },
+          { title: "Atlassian Bug Tracking", url: "https://www.atlassian.com/agile/software-development/bug-tracking", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write positive and negative test cases for login, registration, and form validation.",
+        type: "role",
+        skillLamp: "Test Cases",
+        resources: [
+          { title: "Guru99 Test Cases", url: "https://www.guru99.com/test-case.html", type: "Guide" },
+          { title: "Software Testing Help Test Cases", url: "https://www.softwaretestinghelp.com/how-to-write-effective-test-cases-test-cases-procedures-and-definitions/", type: "Guide" },
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" }
+        ]
+      },
+      {
+        title: "Perform smoke testing on a small application to check if the main features work.",
+        type: "role",
+        skillLamp: "Functional Testing",
+        resources: [
+          { title: "BrowserStack Functional Testing", url: "https://www.browserstack.com/guide/functional-testing", type: "Guide" },
+          { title: "Guru99 Functional Testing", url: "https://www.guru99.com/functional-testing.html", type: "Guide" },
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" }
+        ]
+      },
+      {
+        title: "Perform regression testing after changes to confirm old features still work.",
+        type: "role",
+        skillLamp: "Regression Testing",
+        resources: [
+          { title: "BrowserStack Regression Testing", url: "https://www.browserstack.com/guide/regression-testing", type: "Guide" },
+          { title: "Guru99 Regression Testing", url: "https://www.guru99.com/regression-testing.html", type: "Guide" },
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test responsive design on mobile, tablet, and desktop screen sizes.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test browser compatibility on at least two different browsers.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use browser DevTools to inspect errors, network requests, console logs, and UI issues.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a QA checklist for testing forms, navigation, buttons, links, responsiveness, and error messages.",
+        type: "role",
+        skillLamp: "QA Documentation",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Software Testing Help Test Plan", url: "https://www.softwaretestinghelp.com/test-plan-template/", type: "Template" },
+          { title: "Atlassian Bug Tracking", url: "https://www.atlassian.com/agile/software-development/bug-tracking", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a complete manual QA report for a small website or app.",
+        type: "role",
+        skillLamp: "Manual Testing",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Manual Testing", url: "https://www.guru99.com/manual-testing.html", type: "Guide" },
+          { title: "Chrome DevTools", url: "https://developer.chrome.com/docs/devtools", type: "Tool" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand API testing basics such as endpoints, methods, headers, body, status codes, and responses.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Test GET, POST, PUT, PATCH, and DELETE requests using Postman.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create API test cases for request data, response data, status codes, and error cases.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Write basic Postman test scripts to check status codes and response fields.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Learn basic SQL queries to check test data in a database.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Verify that frontend actions correctly change backend or database data.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create bug reports for API and database-related issues.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Build an API testing collection for a small CRUD backend project.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Document API testing results with passed tests, failed tests, bugs, screenshots, and recommendations.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Understand automation testing basics and when automation is useful.",
+        type: "role",
+        skillLamp: "Selenium Basics",
+        resources: [
+          { title: "Selenium Docs", url: "https://www.selenium.dev/documentation/", type: "Documentation" },
+          { title: "Playwright Intro", url: "https://playwright.dev/docs/intro", type: "Documentation" },
+          { title: "BrowserStack Selenium Tutorial", url: "https://www.browserstack.com/guide/selenium-tutorial", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a basic automation testing project using Playwright or Selenium.",
+        type: "role",
+        skillLamp: "Selenium Basics",
+        resources: [
+          { title: "Selenium Docs", url: "https://www.selenium.dev/documentation/", type: "Documentation" },
+          { title: "Playwright Intro", url: "https://playwright.dev/docs/intro", type: "Documentation" },
+          { title: "BrowserStack Selenium Tutorial", url: "https://www.browserstack.com/guide/selenium-tutorial", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write an automated test that opens a page and checks if an element is visible.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Automate a login or form submission flow and verify the result.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Run automated tests and read test reports, screenshots, or traces.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test basic accessibility issues such as missing labels, low contrast, and keyboard navigation.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test basic performance indicators such as loading speed, image size, and page responsiveness.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a QA project that includes manual test cases, bug reports, API tests, and basic automation tests.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Publish the QA project with test plan, test cases, bug reports, automation scripts, and final summary.",
+        type: "role",
+        skillLamp: "Selenium Basics",
+        resources: [
+          { title: "Selenium Docs", url: "https://www.selenium.dev/documentation/", type: "Documentation" },
+          { title: "Playwright Intro", url: "https://playwright.dev/docs/intro", type: "Documentation" },
+          { title: "BrowserStack Selenium Tutorial", url: "https://www.browserstack.com/guide/selenium-tutorial", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor QA documents by improving test case clarity, naming, priority, severity, and expected results.",
+        type: "role",
+        skillLamp: "Time Management",
+        resources: [
+          { title: "MindTools Time Management", url: "https://www.mindtools.com/pages/article/newHTE_00.htm", type: "Guide" },
+          { title: "Todoist Productivity Methods", url: "https://todoist.com/productivity-methods", type: "Guide" },
+          { title: "Todoist Time Blocking", url: "https://todoist.com/productivity-methods/time-blocking", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a professional QA portfolio section with test cases, bug reports, API tests, automation scripts, and screenshots.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a QA case study explaining the tested app, test strategy, bugs found, tools used, and final results.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice QA interview questions about test cases, bug reports, API testing, automation, regression, and defect lifecycle.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve QA practice tasks involving writing test cases, finding bugs, testing APIs, and automating simple flows.",
+        type: "role",
+        skillLamp: "API Testing Basics",
+        resources: [
+          { title: "Postman Test Scripts", url: "https://learning.postman.com/docs/writing-scripts/test-scripts/", type: "Documentation" },
+          { title: "Postman Send Requests", url: "https://learning.postman.com/docs/sending-requests/requests/", type: "Documentation" },
+          { title: "REST Assured", url: "https://rest-assured.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Review all QA work for clear evidence, correct screenshots, reproducible bugs, and professional formatting.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final QA demo showing test cases, bugs found, API collection, automation tests, and final report.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Prepare a QA CV section that highlights testing types, tools, bug reports, API testing, and automation basics.",
+        type: "role",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready QA portfolio with at least three testing projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

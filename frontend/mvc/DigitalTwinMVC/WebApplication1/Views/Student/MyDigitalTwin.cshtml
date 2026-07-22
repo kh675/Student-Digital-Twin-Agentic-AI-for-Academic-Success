@@ -1,0 +1,1761 @@
+@using System.Text
+@using System.Text.Json
+@using System.Globalization
+@model JsonElement
+
+@functions {
+    private sealed class FieldSpec
+    {
+        public FieldSpec(string key, string label, params string[] aliases)
+        {
+            Key = key;
+            Label = label;
+            Keys = new[] { key }.Concat(aliases ?? Array.Empty<string>()).ToArray();
+        }
+
+        public string Key { get; }
+        public string Label { get; }
+        public IReadOnlyList<string> Keys { get; }
+    }
+
+    private static JsonElement Child(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
+
+    private static JsonElement JsonPath(JsonElement element, params string[] names)
+    {
+        var current = element;
+        foreach (var name in names)
+        {
+            current = Child(current, name);
+            if (current.ValueKind == JsonValueKind.Undefined)
+            {
+                return default;
+            }
+        }
+        return current;
+    }
+
+    private static JsonElement FirstValue(JsonElement element, FieldSpec field)
+    {
+        foreach (var key in field.Keys)
+        {
+            var value = Child(element, key);
+            if (value.ValueKind != JsonValueKind.Undefined && value.ValueKind != JsonValueKind.Null)
+            {
+                return value;
+            }
+        }
+        return default;
+    }
+
+    private static string Text(JsonElement element, string name, string fallback = "Not provided")
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static string PathText(JsonElement element, string fallback, params string[] names)
+    {
+        var value = JsonPath(element, names);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static string FirstText(params string[] values) =>
+        values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value)) ?? "";
+
+    private static int IntValue(JsonElement element, string name, int fallback = 0)
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number))
+        {
+            return number;
+        }
+        return int.TryParse(value.ToString(), out number) ? number : fallback;
+    }
+
+    private static IReadOnlyList<string> StringValues(JsonElement value)
+    {
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            return value.EnumerateArray()
+                .Select(item => item.ValueKind == JsonValueKind.String ? item.GetString() : item.ToString())
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .Select(item => item!.Trim())
+                .ToList();
+        }
+
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? Array.Empty<string>() : new[] { text!.Trim() };
+        }
+
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False
+            ? new[] { value.ToString() }
+            : Array.Empty<string>();
+    }
+
+    private static string FirstString(JsonElement element, string name, string fallback = "")
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            return StringValues(value).FirstOrDefault() ?? fallback;
+        }
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static bool HasMeaningfulValue(JsonElement value)
+    {
+        return value.ValueKind switch
+        {
+            JsonValueKind.String => !string.IsNullOrWhiteSpace(value.GetString()),
+            JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False => true,
+            JsonValueKind.Array => value.EnumerateArray().Any(HasMeaningfulValue),
+            JsonValueKind.Object => value.EnumerateObject().Any(property => HasMeaningfulValue(property.Value)),
+            _ => false
+        };
+    }
+
+    private static bool IsDataUrl(string? value) =>
+        value?.TrimStart().StartsWith("data:", StringComparison.OrdinalIgnoreCase) == true;
+
+    private static string DisplayValue(JsonElement value, string fallback = "Not provided")
+    {
+        if (value.ValueKind == JsonValueKind.Undefined || value.ValueKind == JsonValueKind.Null)
+        {
+            return fallback;
+        }
+
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return fallback;
+            }
+            return IsDataUrl(text) ? "Image stored" : text!;
+        }
+
+        if (value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False)
+        {
+            return value.ToString();
+        }
+
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            var items = value.EnumerateArray()
+                .Where(HasMeaningfulValue)
+                .Select(item => DisplayValue(item, ""))
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .ToList();
+            return items.Any() ? string.Join(", ", items) : fallback;
+        }
+
+        if (value.ValueKind == JsonValueKind.Object)
+        {
+            var pairs = value.EnumerateObject()
+                .Where(property => HasMeaningfulValue(property.Value))
+                .Select(property =>
+                {
+                    var shownValue = property.Name.Equals("data_url", StringComparison.OrdinalIgnoreCase)
+                        ? "Image stored"
+                        : DisplayValue(property.Value, "");
+                    return string.IsNullOrWhiteSpace(shownValue) ? "" : $"{Labelize(property.Name)}: {shownValue}";
+                })
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .ToList();
+            return pairs.Any() ? string.Join(" | ", pairs) : fallback;
+        }
+
+        return fallback;
+    }
+
+    private static string DisplayFieldValue(JsonElement input, FieldSpec field, JsonElement value)
+    {
+        return field.Key.Equals("languages", StringComparison.OrdinalIgnoreCase)
+            ? LanguageSummary(input)
+            : DisplayValue(value);
+    }
+
+    private static string LanguageSummary(JsonElement input, string fallback = "Not provided")
+    {
+        var languages = StringValues(Child(input, "languages")).ToList();
+        var levelMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var levelMapElement = Child(input, "language_level_map");
+        if (levelMapElement.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var property in levelMapElement.EnumerateObject())
+            {
+                var level = DisplayValue(property.Value, "");
+                if (!string.IsNullOrWhiteSpace(property.Name) && !string.IsNullOrWhiteSpace(level))
+                {
+                    levelMap[property.Name.Trim()] = level.Trim();
+                }
+            }
+        }
+
+        foreach (var item in StringValues(Child(input, "language_levels")))
+        {
+            var parsed = ParseLanguageLevel(item);
+            if (!string.IsNullOrWhiteSpace(parsed.Language) && !string.IsNullOrWhiteSpace(parsed.Level))
+            {
+                levelMap.TryAdd(parsed.Language, parsed.Level);
+                if (!languages.Any(language => string.Equals(language, parsed.Language, StringComparison.OrdinalIgnoreCase)))
+                {
+                    languages.Add(parsed.Language);
+                }
+            }
+        }
+
+        var rows = languages
+            .Where(language => !string.IsNullOrWhiteSpace(language))
+            .Select(language =>
+            {
+                var cleanLanguage = language.Trim();
+                return levelMap.TryGetValue(cleanLanguage, out var level) && !string.IsNullOrWhiteSpace(level)
+                    ? $"{cleanLanguage} - {level.Trim()}"
+                    : cleanLanguage;
+            })
+            .ToList();
+
+        return rows.Any() ? string.Join(", ", rows) : fallback;
+    }
+
+    private static (string Language, string Level) ParseLanguageLevel(string value)
+    {
+        var text = value.Trim();
+        var openParen = text.LastIndexOf('(');
+        if (openParen > 0 && text.EndsWith(")", StringComparison.Ordinal))
+        {
+            return (text[..openParen].Trim(), text[(openParen + 1)..^1].Trim());
+        }
+
+        var dash = text.IndexOf(" - ", StringComparison.Ordinal);
+        if (dash > 0)
+        {
+            return (text[..dash].Trim(), text[(dash + 3)..].Trim());
+        }
+
+        return (text, "");
+    }
+
+    private static string Labelize(string key)
+    {
+        var words = new StringBuilder();
+        for (var i = 0; i < key.Length; i++)
+        {
+            var ch = key[i];
+            if (ch is '_' or '-')
+            {
+                words.Append(' ');
+            }
+            else if (i > 0 && char.IsUpper(ch) && key[i - 1] != ' ')
+            {
+                words.Append(' ');
+                words.Append(ch);
+            }
+            else
+            {
+                words.Append(ch);
+            }
+        }
+
+        var acronyms = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "id", "gpa", "url", "api", "ai", "ui", "ux", "pdf", "kg", "cm"
+        };
+        return string.Join(" ", words.ToString()
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(word => acronyms.Contains(word)
+                ? word.ToUpperInvariant()
+                : char.ToUpperInvariant(word[0]) + (word.Length > 1 ? word[1..].ToLowerInvariant() : "")));
+    }
+
+    private static string Initials(string value)
+    {
+        var initials = (value ?? "")
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(part => part[0].ToString())
+            .ToArray();
+        return initials.Length == 0 ? "DT" : string.Concat(initials).ToUpperInvariant();
+    }
+
+    private static string CountryCodeFromName(string? countryName)
+    {
+        var name = countryName?.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return "";
+        }
+
+        var aliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["USA"] = "US",
+            ["United States"] = "US",
+            ["United States of America"] = "US",
+            ["UK"] = "GB",
+            ["United Kingdom"] = "GB",
+            ["UAE"] = "AE",
+            ["United Arab Emirates"] = "AE"
+        };
+        if (aliases.TryGetValue(name, out var aliasCode))
+        {
+            return aliasCode;
+        }
+
+        try
+        {
+            return CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+                .Select(culture => new RegionInfo(culture.Name))
+                .GroupBy(region => region.TwoLetterISORegionName)
+                .Select(group => group.First())
+                .FirstOrDefault(region =>
+                    string.Equals(region.EnglishName, name, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(region.NativeName, name, StringComparison.OrdinalIgnoreCase))
+                ?.TwoLetterISORegionName ?? "";
+        }
+        catch
+        {
+            return "";
+        }
+    }
+
+    private static string FlagEmoji(string? isoCode)
+    {
+        var code = (isoCode ?? "").Trim().ToUpperInvariant();
+        if (code.Length != 2 || code.Any(ch => ch < 'A' || ch > 'Z'))
+        {
+            return "";
+        }
+
+        return string.Concat(code.Select(ch => char.ConvertFromUtf32(0x1F1E6 + ch - 'A')));
+    }
+
+    private static string FlagImageUrl(string? isoCode)
+    {
+        var code = (isoCode ?? "").Trim().ToLowerInvariant();
+        return code.Length == 2 && code.All(ch => ch is >= 'a' and <= 'z')
+            ? $"https://flagcdn.com/{code}.svg"
+            : "";
+    }
+}
+
+@{
+    ViewData["Title"] = "My Digital Twin";
+
+    var input = Child(Model, "input_summary");
+    var twin = Child(Model, "digital_twin");
+    var progress = Child(Model, "progress");
+    var roadmap = Child(twin, "roadmap");
+    var overall = IntValue(progress, "overall_progress", IntValue(Model, "overall_progress", 0));
+    var completedCount = IntValue(progress, "completed_count", 0);
+    var totalCount = IntValue(progress, "total_count", 0);
+    var careerPath = Text(input, "desired_career_path", Text(roadmap, "career_path", Text(twin, "best_track", Text(twin, "target_track", "Not provided"))));
+    var directionRole = FirstString(input, "preferred_job_roles", Text(input, "desired_job_role", FirstString(twin, "preferred_job_roles", Text(twin, "desired_job_role", ""))));
+    directionRole = string.IsNullOrWhiteSpace(directionRole) ? "Not provided" : directionRole;
+    var profileName = Text(input, "full_name", Text(twin, "student_name", "Student"));
+    var department = Text(input, "department", "");
+    var academicYear = Text(input, "academic_year", Text(input, "academic_level", ""));
+    var countryName = Text(input, "country", Text(input, "current_residence", ""));
+    var countryCode = Text(input, "country_code", Text(input, "current_residence_code", ""));
+    if (string.IsNullOrWhiteSpace(countryCode) && !string.IsNullOrWhiteSpace(countryName))
+    {
+        countryCode = CountryCodeFromName(countryName);
+    }
+    var countryFlag = FlagEmoji(countryCode);
+    var countryFlagImage = FlagImageUrl(countryCode);
+    var countryDisplay = string.IsNullOrWhiteSpace(countryName) ? "Not provided" : countryName;
+    var studentPhoto = PathText(input, "", "student_photo", "data_url");
+    if (string.IsNullOrWhiteSpace(studentPhoto))
+    {
+        studentPhoto = PathText(input, "", "avatar_payload", "student_photo", "data_url");
+    }
+    var studentPhotoUrl = Url.Action("MyDigitalTwinPhoto", "Student");
+    var encodedProfileJson = DigitalTwinMVC.ProfileJsonSlimmer.ToBase64(Model);
+    var initials = Initials(profileName);
+
+    var personalFields = new[]
+    {
+        new FieldSpec("full_name", "Full Name"),
+        new FieldSpec("email", "Email"),
+        new FieldSpec("date_of_birth", "Date of Birth"),
+        new FieldSpec("place_of_birth", "Place of Birth"),
+        new FieldSpec("current_residence", "Current Residence"),
+        new FieldSpec("nationality", "Nationality"),
+        new FieldSpec("phone_number", "Phone Number", "phone"),
+        new FieldSpec("address", "Address"),
+        new FieldSpec("city_governorate", "City / Governorate"),
+        new FieldSpec("country", "Country")
+    };
+
+    var physicalFields = new[]
+    {
+        new FieldSpec("gender", "Gender"),
+        new FieldSpec("height_cm", "Height (cm)"),
+        new FieldSpec("weight_kg", "Weight (kg)"),
+        new FieldSpec("hair_style", "Hair Style"),
+        new FieldSpec("hair_color", "Hair Color"),
+        new FieldSpec("eye_color", "Eye Color"),
+        new FieldSpec("skin_tone", "Skin Tone")
+    };
+
+    var academicFields = new[]
+    {
+        new FieldSpec("university", "University"),
+        new FieldSpec("department", "Department"),
+        new FieldSpec("academic_year", "Academic Year", "academic_level"),
+        new FieldSpec("gpa", "GPA"),
+        new FieldSpec("graduation_year", "Graduation Year", "grad_year"),
+        new FieldSpec("attendance_level", "Attendance Level"),
+        new FieldSpec("completed_courses", "Completed Courses"),
+        new FieldSpec("favorite_subjects", "Favorite Subjects")
+    };
+
+    var skillsLearningFields = new[]
+    {
+        new FieldSpec("technical_skills", "Technical Skills"),
+        new FieldSpec("soft_skills", "Soft Skills"),
+        new FieldSpec("languages", "Languages"),
+        new FieldSpec("certifications", "Certifications"),
+        new FieldSpec("preferred_learning_platforms", "Preferred Learning Platforms"),
+        new FieldSpec("learning_style", "Learning Style"),
+        new FieldSpec("learning_speed", "Learning Speed"),
+        new FieldSpec("daily_learning_hours", "Daily Learning Hours", "daily_hours"),
+        new FieldSpec("weekly_days", "Days per Week")
+    };
+
+    var careerFields = new[]
+    {
+        new FieldSpec("desired_career_path", "Career", "preferred_track"),
+        new FieldSpec("preferred_job_roles", "Direction", "desired_job_role"),
+        new FieldSpec("preferred_work_type", "Preferred Work Type", "work_type"),
+        new FieldSpec("preferred_location", "Preferred Location"),
+        new FieldSpec("preferred_company_type", "Preferred Company Type"),
+        new FieldSpec("goal_6_months", "6-Month Goal"),
+        new FieldSpec("goal_2_years", "2-Year Goal")
+    };
+
+    var experienceInterestsFields = new[]
+    {
+        new FieldSpec("projects", "Projects"),
+        new FieldSpec("internship_experience", "Internship Experience"),
+        new FieldSpec("volunteering", "Volunteering"),
+        new FieldSpec("work_experience_level", "Work Experience Level"),
+        new FieldSpec("interests_and_hobbies", "Interests and Hobbies", "interests"),
+        new FieldSpec("problem_solving_preference", "Problem-Solving Preference", "teamwork_or_solo"),
+        new FieldSpec("creativity_level", "Creativity Level")
+    };
+
+    var dataGroups = new[]
+    {
+        new { Title = "Personal", Fields = personalFields },
+        new { Title = "Avatar Profile", Fields = physicalFields },
+        new { Title = "Academic", Fields = academicFields },
+        new { Title = "Skills and Learning", Fields = skillsLearningFields },
+        new { Title = "Career", Fields = careerFields },
+        new { Title = "Experience and Interests", Fields = experienceInterestsFields }
+    };
+
+    var hasStudentData = dataGroups.Any(group => group.Fields.Any(field => HasMeaningfulValue(FirstValue(input, field))));
+}
+
+<section class="twin-page">
+    @if (TempData["WarningMessage"] != null)
+    {
+        <div class="alert alert-warning" role="alert">@TempData["WarningMessage"]</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">@TempData["SuccessMessage"]</div>
+    }
+
+    <section class="avatar-section" aria-label="Digital Twin Avatar">
+        <div class="avatar-portrait-shell">
+            <button class="avatar-portrait-button" type="button" data-bs-toggle="modal" data-bs-target="#avatarPreviewModal" aria-label="Open avatar preview">
+                <span class="avatar-portrait">
+                    @if (!string.IsNullOrWhiteSpace(studentPhoto))
+                    {
+                        <img src="@studentPhotoUrl" alt="@profileName avatar" />
+                    }
+                    else
+                    {
+                        <span>@initials</span>
+                    }
+                </span>
+            </button>
+        </div>
+        <div class="avatar-identity">
+            <span class="eyebrow">Digital Twin Profile</span>
+            <div class="avatar-title-row">
+                <h1>My Digital Twin</h1>
+                <a class="twin-edit-button" asp-controller="Student" asp-action="Edit" aria-label="Edit allowed Digital Twin information">Edit</a>
+            </div>
+            <p>@profileName</p>
+            <dl class="avatar-facts">
+                @if (!string.IsNullOrWhiteSpace(department))
+                {
+                    <div><dt>Department</dt><dd>@department</dd></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(academicYear))
+                {
+                    <div><dt>Academic Year</dt><dd>@academicYear</dd></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(careerPath) && careerPath != "Not provided")
+                {
+                    <div><dt>Career</dt><dd>@careerPath</dd></div>
+                }
+                @if (!string.IsNullOrWhiteSpace(directionRole) && directionRole != "Not provided")
+                {
+                    <div><dt>Direction</dt><dd>@directionRole</dd></div>
+                }
+            </dl>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(countryFlagImage) || !string.IsNullOrWhiteSpace(countryFlag))
+        {
+            <aside class="avatar-country-card" aria-label="Selected flag">
+            <span class="country-flag" aria-hidden="true">
+                @if (!string.IsNullOrWhiteSpace(countryFlagImage))
+                {
+                    <img src="@countryFlagImage" alt="" loading="lazy" />
+                }
+                else if (!string.IsNullOrWhiteSpace(countryFlag))
+                {
+                    @countryFlag
+                }
+            </span>
+            </aside>
+        }
+    </section>
+
+    @{
+        var showTwinWelcome = string.Equals(TempData["TwinJustCreated"] as string, "true", StringComparison.OrdinalIgnoreCase);
+    }
+    <div class="modal fade twin-welcome-modal @(showTwinWelcome ? "dt-autoshow" : "")" id="twinWelcomeModal" tabindex="-1" aria-labelledby="twinWelcomeTitle" aria-hidden="true" data-autoshow="@(showTwinWelcome ? "1" : "0")">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="twin-welcome-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                    <div class="twin-welcome-heading">
+                        <span class="twin-welcome-kicker">Success</span>
+                        <h2 class="modal-title" id="twinWelcomeTitle">Welcome to Your Digital Twin</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="twin-welcome-lead">
+                        Your Digital Twin has been created successfully. The system is now ready to guide you through your skills, roadmap, and progress.
+                    </p>
+                    <p class="twin-welcome-sub">
+                        Please visit the <strong>Guide</strong> page to understand how the system works, how phases move, how skill lamps update, and how to use your roadmap correctly.
+                    </p>
+                </div>
+                <div class="modal-footer twin-welcome-actions">
+                    <button type="button" class="btn btn-outline-twin" data-bs-dismiss="modal">Continue to Results</button>
+                    <a class="btn btn-primary btn-twin-primary" asp-controller="Student" asp-action="Guide">Open Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade avatar-preview-modal" id="avatarPreviewModal" tabindex="-1" aria-labelledby="avatarPreviewTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="avatarPreviewTitle">@profileName Avatar</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @if (!string.IsNullOrWhiteSpace(studentPhoto))
+                    {
+                        <img class="avatar-preview-image" src="@studentPhotoUrl" alt="@profileName avatar large preview" />
+                    }
+                    else
+                    {
+                        <div class="avatar-preview-initials">@initials</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-block" aria-labelledby="studentDataTitle">
+        <header class="section-heading">
+            <h2 id="studentDataTitle">Student Data</h2>
+        </header>
+        @if (hasStudentData)
+        {
+            <div class="student-data-grid">
+                @foreach (var group in dataGroups)
+                {
+                    var visibleFields = group.Fields
+                        .Select(field => new { Field = field, Value = FirstValue(input, field) })
+                        .Where(row => HasMeaningfulValue(row.Value))
+                        .ToList();
+                    if (!visibleFields.Any()) { continue; }
+
+                    <article class="data-card">
+                        <h3>@group.Title</h3>
+                        <dl class="field-list">
+                            @foreach (var row in visibleFields)
+                            {
+                                <div>
+                                    <dt>@row.Field.Label</dt>
+                                    <dd>@DisplayFieldValue(input, row.Field, row.Value)</dd>
+                                </div>
+                            }
+                        </dl>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="empty-text">No student data is available.</p>
+        }
+    </section>
+
+    <section class="summary-grid" aria-label="Digital Twin summaries">
+        <article class="summary-card">
+            <header class="section-heading compact">
+                <h2>Skill Summary</h2>
+            </header>
+
+            <div class="metric-strip">
+                <div>
+                    <span>Learned Skills</span>
+                    <strong id="learnedSkillsTotal">0</strong>
+                </div>
+                <div>
+                    <span>Missing Skills</span>
+                    <strong id="missingSkillsTotal">0</strong>
+                </div>
+            </div>
+
+            <div class="skill-columns">
+                <section>
+                    <h3>Learned Skills</h3>
+                    <div class="tag-row learned" id="learnedSkills"></div>
+                </section>
+                <section>
+                    <h3>Missing Skills</h3>
+                    <div class="tag-row missing" id="missingSkills"></div>
+                </section>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <header class="section-heading compact">
+                <h2>Personalized Roadmap Summary</h2>
+            </header>
+
+            <div class="roadmap-essentials">
+                <div>
+                    <span>Career</span>
+                    <strong id="roadmapCareer">@careerPath</strong>
+                </div>
+                <div>
+                    <span>Direction</span>
+                    <strong id="roadmapDirection">@directionRole</strong>
+                </div>
+                <div>
+                    <span>Current Phase</span>
+                    <strong id="currentPhaseName">Not available</strong>
+                </div>
+                <div>
+                    <span>Completed Tasks</span>
+                    <strong><span id="roadmapCompletedTasksCount">@completedCount</span> / <span id="roadmapTotalTasksCount">@totalCount</span></strong>
+                </div>
+            </div>
+
+            <div class="progress-track roadmap-track" aria-hidden="true"><span id="roadmapTasksBar" style="width:@overall%"></span></div>
+            <div class="phase-summary" id="phaseSummary"></div>
+        </article>
+    </section>
+
+    <section class="delete-twin-section" aria-label="Delete Digital Twin">
+        <form asp-controller="Student"
+              asp-action="DeleteMyDigitalTwin"
+              method="post"
+              onsubmit="return confirm('Delete My Digital Twin permanently? This will permanently delete your user account and all related saved data, including form data, avatar, skills, roadmap, results, and reports. This action cannot be undone.');">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="delete-twin-button">Delete My Digital Twin</button>
+        </form>
+    </section>
+</section>
+
+<script>
+    (() => {
+        const profile = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("@Html.Raw(encodedProfileJson)"), c => c.charCodeAt(0))));
+        const input = profile.input_summary || {};
+        const twin = profile.digital_twin || {};
+        const roadmapData = twin.roadmap || {};
+        const studentId = profile.student_id || input.student_id || twin.student_id || "current";
+        const storageKey = `dt-roadmap-direct-${studentId || "current"}`;
+
+        renderSummaries();
+
+        window.addEventListener("dt-roadmap-progress-change", event => {
+            renderSummaries(event.detail || {});
+        });
+
+        window.addEventListener("storage", event => {
+            if (event.key === storageKey) {
+                renderSummaries();
+            }
+        });
+
+        function renderSummaries(progressOverride = {}) {
+            const progress = effectiveProgress(progressOverride);
+            const skillStates = buildSkillStates(progress);
+            renderSkillSummary(skillStates);
+            renderRoadmapSummary(progress);
+        }
+
+        function effectiveProgress(progressOverride = {}) {
+            return {
+                ...(profile.progress || {}),
+                ...(twin.roadmap_progress || {}),
+                ...(readStoredProgress() || {}),
+                ...(progressOverride || {})
+            };
+        }
+
+        function renderSkillSummary(skillStates) {
+            const learned = skillStates.filter(skill => skill.status === "Learned");
+            const missing = skillStates.filter(skill => skill.status === "Missing");
+
+            setText("learnedSkillsTotal", learned.length);
+            setText("missingSkillsTotal", missing.length);
+            renderTags("learnedSkills", learned.map(skill => skill.name), "No learned skills saved.");
+            renderTags("missingSkills", missing.map(skill => skill.name), "No missing skills.");
+        }
+
+        function buildSkillStates(progress) {
+            const taskSkills = taskSkillNames(roadmapData);
+            const roadmapSkills = taskSkills.length ? taskSkills : roadmapSkillNames(roadmapData);
+            const savedProgress = Array.isArray(progress.skill_progress) ? progress.skill_progress : [];
+            const progressByName = new Map(savedProgress.map(item => [key(item.name), clamp(item.progress)]));
+            const roadmapComplete = isRoadmapComplete(progress);
+
+            return unique(roadmapSkills)
+            .map(name => {
+                const id = key(name);
+                const savedValue = progressByName.get(id);
+                const value = roadmapComplete
+                    ? 100
+                    : clamp(savedValue ?? 0);
+                return {
+                    name,
+                    progress: clamp(value),
+                    status: value >= 100 ? "Learned" : "Missing"
+                };
+            })
+            .sort((a, b) => statusRank(a.status) - statusRank(b.status) || b.progress - a.progress || a.name.localeCompare(b.name));
+        }
+
+        function renderRoadmapSummary(progress) {
+            const preparedPhases = preparePhases(Array.isArray(roadmapData.phases) ? roadmapData.phases : []);
+            const roadmapPhases = preparedPhases.filter(phase => !isPhaseZero(phase));
+            const phases = roadmapPhases.length ? roadmapPhases : preparedPhases;
+            const completedItems = new Set(unique([
+                ...arrayValue(progress.completed_item_ids),
+                ...arrayValue(progress.completedItemIds)
+            ]));
+            const committedPhases = new Set(unique([
+                ...arrayValue(progress.committed_phase_ids),
+                ...arrayValue(progress.committedPhaseIds)
+            ]));
+            const tasks = phases.flatMap(phase => tasksForPhase(phase));
+            const completedTasks = tasks.filter(task => completedItems.has(task.id));
+            const completed = Number(progress.completed_count ?? progress.completedCount ?? completedTasks.length);
+            const total = Number(progress.total_count ?? progress.totalCount ?? tasks.length);
+            const taskPercent = total > 0 ? Math.round((Math.min(completed, total) / total) * 100) : 0;
+            const currentPhase = phases.find(phase => !committedPhases.has(phase._id));
+            const currentPhaseName = currentPhase
+                ? phaseTitle(currentPhase)
+                : phases.length
+                    ? "Completed"
+                    : "Not available";
+            const career = selectedCareerPath();
+            const direction = selectedDirectionRole();
+
+            setText("roadmapCareer", career);
+            setText("roadmapDirection", direction);
+            setText("currentPhaseName", currentPhaseName);
+            setText("roadmapCompletedTasksCount", Number.isFinite(completed) ? completed : 0);
+            setText("roadmapTotalTasksCount", Number.isFinite(total) ? total : tasks.length);
+            setWidth("roadmapTasksBar", taskPercent);
+            renderPhaseSummary(phases, committedPhases, completedItems, currentPhase?._id || "");
+        }
+
+        function renderPhaseSummary(phases, committedPhases, completedItems, currentPhaseId) {
+            const node = document.getElementById("phaseSummary");
+            if (!node) return;
+            if (!phases.length) {
+                node.innerHTML = `<p class="empty-text">No roadmap phases are available.</p>`;
+                return;
+            }
+
+            node.innerHTML = phases.map((phase, index) => {
+                const tasks = tasksForPhase(phase);
+                const done = tasks.filter(task => completedItems.has(task.id)).length;
+                const status = committedPhases.has(phase._id)
+                    ? "Completed"
+                    : phase._id === currentPhaseId
+                        ? "Current"
+                        : "Upcoming";
+                const countText = tasks.length ? `${done}/${tasks.length} tasks` : "No tasks";
+                return `
+                    <article class="phase-row ${status.toLowerCase()}">
+                        <span>${escapeHtml(phase.tag || `Phase ${index + 1}`)}</span>
+                        <strong>${escapeHtml(phaseTitle(phase))}</strong>
+                        <small>${escapeHtml(countText)} | ${escapeHtml(status)}</small>
+                    </article>`;
+            }).join("");
+        }
+
+        function renderTags(id, values, emptyText) {
+            const node = document.getElementById(id);
+            if (!node) return;
+            node.innerHTML = values.length
+                ? values.map(value => `<span>${escapeHtml(value)}</span>`).join("")
+                : `<p class="empty-text">${escapeHtml(emptyText)}</p>`;
+        }
+
+        function preparePhases(sourcePhases) {
+            return sourcePhases.map((phase, index) => ({
+                ...phase,
+                _id: phase.id || `phase${index}`,
+                _index: index
+            }));
+        }
+
+        function isPhaseZero(phase) {
+            return phase?._id === "phase0" || phase?._index === 0 && String(phase?.tag || "").toLowerCase().includes("phase 0");
+        }
+
+        function phaseTitle(phase) {
+            return phase.title || phase.phase_name || phase.name || phase.tag || "Roadmap Phase";
+        }
+
+        function tasksForPhase(phase) {
+            if (Array.isArray(phase.tasks) && phase.tasks.length) {
+                return phase.tasks.map((task, index) => ({
+                    id: task.task_id || task.id || `${phase._id}:task:${index}`,
+                    text: task.task_title || task.title || `Task ${index + 1}`,
+                    relatedSkill: task.skillLamp || task.skill_lamp || task.related_skill || ""
+                }));
+            }
+
+            const actions = arrayValue(phase.actions);
+            const skills = arrayValue(phase.skills).filter(skill => !String(skill).includes(":"));
+            const courses = Array.isArray(phase.courses) ? phase.courses : [];
+            const projects = arrayValue(phase.projects);
+            const tasks = [];
+
+            actions.forEach((action, index) => {
+                const skill = skills[index % Math.max(skills.length, 1)] || "";
+                tasks.push({
+                    id: `${phase._id}:action:${index}:${slug(action)}`,
+                    text: String(action),
+                    relatedSkill: skill
+                });
+            });
+
+            courses.slice(0, 4).forEach((course, index) => {
+                const name = course.course_name || course.title || "matched course";
+                const skill = arrayValue(course.covers_missing_skills || course.supports_required_skills || course.skills)[0] || skills[index % Math.max(skills.length, 1)] || "";
+                tasks.push({
+                    id: `${phase._id}:course:${index}:${slug(name)}`,
+                    text: `Complete the matched course: ${name}.`,
+                    relatedSkill: skill
+                });
+            });
+
+            projects.forEach((project, index) => {
+                const skill = skills[index % Math.max(skills.length, 1)] || "";
+                tasks.push({
+                    id: `${phase._id}:project:${index}:${slug(project)}`,
+                    text: `Build portfolio evidence: ${project}.`,
+                    relatedSkill: skill
+                });
+            });
+
+            if (!tasks.length) {
+                unique([
+                    ...arrayValue(roadmapData.missing_skills),
+                    ...arrayValue(twin.missing_skills)
+                ]).slice(0, 4).forEach((skill, index) => {
+                    tasks.push({
+                        id: `${phase._id}:skill:${index}:${slug(skill)}`,
+                        text: `Practice and document progress in ${skill}.`,
+                        relatedSkill: skill
+                    });
+                });
+            }
+
+            return tasks;
+        }
+
+        function roadmapSkillNames(roadmap) {
+            const phases = Array.isArray(roadmap.phases) ? roadmap.phases : [];
+            return unique(phases.flatMap(phase => arrayValue(phase.skills)).filter(skill => !String(skill).includes(":")));
+        }
+
+        function taskSkillNames(roadmap) {
+            const phases = Array.isArray(roadmap.phases) ? roadmap.phases : [];
+            return unique(phases
+                .flatMap(phase => Array.isArray(phase.tasks) ? phase.tasks : [])
+                .map(task => task.skillLamp || task.skill_lamp || task.related_skill || "")
+                .filter(Boolean));
+        }
+
+        function selectedCareerPath() {
+            return input.desired_career_path
+                || roadmapData.career_path
+                || twin.best_track
+                || twin.target_track
+                || "Not provided";
+        }
+
+        function selectedDirectionRole() {
+            return arrayValue(input.preferred_job_roles)[0]
+                || input.desired_job_role
+                || arrayValue(twin.preferred_job_roles)[0]
+                || twin.desired_job_role
+                || "Not provided";
+        }
+
+        function readStoredProgress() {
+            try {
+                return JSON.parse(localStorage.getItem(storageKey) || "{}");
+            } catch {
+                return {};
+            }
+        }
+
+        function setText(id, value) {
+            const node = document.getElementById(id);
+            if (node) node.textContent = String(value);
+        }
+
+        function setWidth(id, value) {
+            const node = document.getElementById(id);
+            if (node) node.style.width = `${clamp(value)}%`;
+        }
+
+        function statusRank(status) {
+            return ({ Learned: 0, Missing: 1 })[status] ?? 2;
+        }
+
+        function arrayValue(value) {
+            if (Array.isArray(value)) return value.map(item => String(item ?? "").trim()).filter(Boolean);
+            if (value === null || value === undefined) return [];
+            const text = String(value).trim();
+            return text ? [text] : [];
+        }
+
+        function unique(values) {
+            const seen = new Set();
+            return values.filter(value => {
+                const normalized = key(value);
+                if (!normalized || seen.has(normalized)) return false;
+                seen.add(normalized);
+                return true;
+            });
+        }
+
+        function key(value) {
+            const text = String(value || "").trim();
+            if (text.toLowerCase() === "none") return "";
+            return text.toLowerCase().replace(/[^a-z0-9#+]+/g, "");
+        }
+
+        function slug(value) {
+            return String(value || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "")
+                .slice(0, 48) || "item";
+        }
+
+        function clamp(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? Math.max(0, Math.min(100, Math.round(number))) : 0;
+        }
+
+        function isRoadmapComplete(progress) {
+            const completed = Number(progress.completed_count ?? progress.completedCount ?? 0);
+            const total = Number(progress.total_count ?? progress.totalCount ?? 0);
+            return total > 0 && completed >= total;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char]));
+        }
+    })();
+</script>
+
+@section Scripts {
+    <script>
+        (function () {
+            function showTwinWelcomeModal() {
+                var welcomeEl = document.getElementById("twinWelcomeModal");
+                if (!welcomeEl || welcomeEl.dataset.autoshow !== "1") return;
+                if (!window.bootstrap || !window.bootstrap.Modal) {
+                    window.setTimeout(showTwinWelcomeModal, 60);
+                    return;
+                }
+                var modal = window.bootstrap.Modal.getOrCreateInstance(welcomeEl, { backdrop: "static", keyboard: true });
+                modal.show();
+            }
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", showTwinWelcomeModal);
+            } else {
+                showTwinWelcomeModal();
+            }
+        })();
+    </script>
+}
+
+<style>
+    .twin-page {
+        display: grid;
+        gap: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .avatar-section {
+        position: sticky;
+        top: 96px;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) minmax(170px, .34fr);
+        gap: 1rem;
+        align-items: center;
+        border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+        border-radius: 8px;
+        background:
+            linear-gradient(135deg, color-mix(in srgb, var(--surface) 90%, var(--primary) 10%), color-mix(in srgb, var(--surface) 92%, #20b486 8%));
+        padding: .95rem;
+        box-shadow: 0 16px 38px color-mix(in srgb, var(--primary) 12%, transparent);
+        backdrop-filter: blur(14px);
+    }
+
+    .avatar-portrait-shell {
+        display: grid;
+        place-items: center;
+        width: 118px;
+        height: 118px;
+        border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border));
+        border-radius: 50%;
+        background:
+            linear-gradient(145deg, color-mix(in srgb, var(--primary) 16%, var(--surface)), color-mix(in srgb, #20b486 13%, var(--surface)));
+        box-shadow: inset 0 0 0 7px color-mix(in srgb, var(--surface) 74%, transparent);
+    }
+
+    .avatar-portrait-button {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        margin: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        padding: 0;
+        cursor: zoom-in;
+    }
+
+    .avatar-portrait-button:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--primary) 60%, transparent);
+        outline-offset: 5px;
+    }
+
+    .avatar-portrait {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        overflow: hidden;
+        border: 2px solid color-mix(in srgb, var(--surface) 88%, var(--primary));
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--primary) 18%, var(--surface-soft));
+        color: var(--primary);
+        font-size: 1.5rem;
+        font-weight: 950;
+    }
+
+    .avatar-portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .avatar-country-card {
+        display: grid;
+        place-items: center;
+        width: 118px;
+        min-width: 118px;
+        min-height: 88px;
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+        border-radius: 8px;
+        background:
+            linear-gradient(145deg, color-mix(in srgb, var(--surface) 86%, var(--primary) 10%), color-mix(in srgb, var(--surface-soft) 92%, #20b486 8%));
+        padding: .7rem;
+        text-align: center;
+        box-shadow:
+            inset 0 1px 0 color-mix(in srgb, #ffffff 55%, transparent),
+            0 12px 26px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    .country-flag {
+        display: grid;
+        place-items: center;
+        width: 88px;
+        min-height: 60px;
+        font-size: 3.1rem;
+        line-height: 1;
+        font-weight: 950;
+    }
+
+    .country-flag img {
+        display: block;
+        width: 88px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid color-mix(in srgb, var(--border) 82%, var(--text));
+        border-radius: 6px;
+        object-fit: cover;
+        box-shadow: 0 10px 20px color-mix(in srgb, var(--text) 10%, transparent);
+    }
+
+    .avatar-preview-modal .modal-content {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    .avatar-preview-modal .modal-body {
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+    }
+
+    .avatar-preview-image {
+        display: block;
+        width: min(78vw, 520px);
+        max-height: 72vh;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: contain;
+        background: var(--surface-soft);
+    }
+
+    .avatar-preview-initials {
+        display: grid;
+        place-items: center;
+        width: min(74vw, 360px);
+        aspect-ratio: 1;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--surface-soft);
+        color: var(--primary);
+        font-size: clamp(3rem, 16vw, 7rem);
+        font-weight: 950;
+    }
+
+    .avatar-identity {
+        min-width: 0;
+    }
+
+    .avatar-title-row {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        flex-wrap: wrap;
+    }
+
+    .twin-edit-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface) 88%, var(--primary) 12%);
+        padding: .28rem .62rem;
+        color: var(--primary);
+        font-size: .78rem;
+        font-weight: 850;
+        line-height: 1;
+        text-decoration: none;
+        transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .twin-edit-button:hover,
+    .twin-edit-button:focus-visible {
+        border-color: var(--primary);
+        background: color-mix(in srgb, var(--surface) 78%, var(--primary) 22%);
+        color: var(--primary);
+        outline: none;
+        transform: translateY(-1px);
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        margin-bottom: .25rem;
+        color: var(--primary);
+        font-size: .76rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    .avatar-identity h1,
+    .section-heading h2,
+    .data-card h3,
+    .skill-columns h3 {
+        margin: 0;
+        color: var(--text);
+        letter-spacing: 0;
+    }
+
+    .avatar-identity h1 {
+        font-size: 2rem;
+        line-height: 1.05;
+        font-weight: 950;
+    }
+
+    .avatar-identity p {
+        margin: .15rem 0 .6rem;
+        color: var(--text);
+        font-size: 1.05rem;
+        font-weight: 850;
+        overflow-wrap: anywhere;
+    }
+
+    .avatar-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .55rem .9rem;
+        margin: 0;
+    }
+
+    .avatar-facts div {
+        min-width: 130px;
+    }
+
+    .avatar-facts dt,
+    .field-list dt,
+    .metric-strip span,
+    .roadmap-essentials span {
+        color: var(--muted);
+        font-size: .74rem;
+        font-weight: 850;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    .avatar-facts dd {
+        margin: .05rem 0 0;
+        color: var(--text);
+        font-weight: 820;
+        overflow-wrap: anywhere;
+    }
+
+    .section-block,
+    .summary-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 1rem;
+        color: var(--text);
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--text) 5%, transparent);
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        margin-bottom: .9rem;
+    }
+
+    .section-heading.compact {
+        margin-bottom: .8rem;
+    }
+
+    .section-heading h2 {
+        font-size: 1.18rem;
+        font-weight: 950;
+    }
+
+    .student-data-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem;
+    }
+
+    .data-card {
+        min-width: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface) 92%, var(--surface-soft));
+        padding: .9rem;
+    }
+
+    .data-card h3 {
+        margin-bottom: .75rem;
+        font-size: 1rem;
+        font-weight: 930;
+    }
+
+    .field-list {
+        display: grid;
+        gap: .55rem;
+        margin: 0;
+    }
+
+    .field-list > div {
+        display: grid;
+        grid-template-columns: minmax(120px, .38fr) minmax(0, 1fr);
+        gap: .75rem;
+        align-items: start;
+        border-top: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
+        padding-top: .55rem;
+    }
+
+    .field-list > div:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .field-list dd {
+        margin: 0;
+        color: var(--text);
+        font-weight: 720;
+        overflow-wrap: anywhere;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .summary-card {
+        display: grid;
+        align-content: start;
+        gap: .9rem;
+    }
+
+    .roadmap-essentials {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .metric-strip strong,
+    .roadmap-essentials strong {
+        display: block;
+        color: var(--text);
+        font-size: 1.18rem;
+        line-height: 1.1;
+        font-weight: 950;
+        overflow-wrap: anywhere;
+    }
+
+    .progress-track {
+        height: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface-soft);
+    }
+
+    .progress-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #20b486, var(--primary));
+        transition: width .22s ease;
+    }
+
+    .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: .75rem 0;
+    }
+
+    .skill-columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .skill-columns h3 {
+        margin-bottom: .55rem;
+        font-size: .94rem;
+        font-weight: 920;
+    }
+
+    .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .42rem;
+        max-height: 180px;
+        overflow: auto;
+        padding-right: .15rem;
+    }
+
+    .tag-row span {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        min-height: 29px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface-soft);
+        padding: .3rem .58rem;
+        color: var(--text);
+        font-size: .82rem;
+        font-weight: 760;
+        overflow-wrap: anywhere;
+    }
+
+    .tag-row.learned span {
+        border-color: color-mix(in srgb, #20b486 54%, var(--border));
+        color: color-mix(in srgb, #0f8f6c 84%, var(--text));
+        background: color-mix(in srgb, #20b486 9%, var(--surface));
+    }
+
+    .tag-row.missing span {
+        border-color: color-mix(in srgb, #ef4444 46%, var(--border));
+        color: color-mix(in srgb, #ef4444 86%, var(--text));
+        background: color-mix(in srgb, #ef4444 7%, var(--surface));
+    }
+
+    .roadmap-essentials {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: .8rem;
+    }
+
+    .roadmap-track {
+        margin-top: -.2rem;
+    }
+
+    .delete-twin-section {
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid var(--border);
+        padding: 1.1rem 0 .25rem;
+    }
+
+    .delete-twin-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        border: 1px solid color-mix(in srgb, #ef4444 58%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, #ef4444 11%, var(--surface));
+        padding: .68rem 1rem;
+        color: #dc2626;
+        font: inherit;
+        font-size: .92rem;
+        font-weight: 900;
+        line-height: 1.1;
+        cursor: pointer;
+        transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .delete-twin-button:hover,
+    .delete-twin-button:focus-visible {
+        border-color: #dc2626;
+        background: color-mix(in srgb, #ef4444 18%, var(--surface));
+        outline: none;
+        transform: translateY(-1px);
+    }
+
+    .phase-summary {
+        display: grid;
+        gap: .55rem;
+    }
+
+    .phase-row {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+        gap: .75rem;
+        align-items: center;
+        border-top: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+        padding-top: .55rem;
+    }
+
+    .phase-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .phase-row span {
+        color: var(--primary);
+        font-size: .75rem;
+        font-weight: 920;
+        text-transform: uppercase;
+    }
+
+    .phase-row strong {
+        color: var(--text);
+        font-weight: 850;
+        overflow-wrap: anywhere;
+    }
+
+    .phase-row small,
+    .empty-text {
+        color: var(--muted);
+        font-weight: 720;
+    }
+
+    .phase-row.completed span {
+        color: #20b486;
+    }
+
+    .phase-row.current span {
+        color: #f59e0b;
+    }
+
+    .empty-text {
+        margin: 0;
+    }
+
+    .twin-welcome-modal .modal-content {
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+        border-radius: 18px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 32px 70px color-mix(in srgb, var(--primary) 18%, rgba(10, 28, 70, 0.24));
+        overflow: hidden;
+    }
+
+    .twin-welcome-modal .modal-header {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 1.1rem 1.25rem;
+        background:
+            linear-gradient(135deg, color-mix(in srgb, var(--primary) 16%, var(--surface)), color-mix(in srgb, var(--surface-soft) 92%, var(--primary) 8%));
+        border-bottom: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+    }
+
+    .twin-welcome-icon {
+        flex-shrink: 0;
+        display: inline-grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: color-mix(in srgb, #20b486 18%, var(--surface));
+        color: #20b486;
+        border: 1px solid color-mix(in srgb, #20b486 45%, var(--border));
+        box-shadow: 0 10px 22px color-mix(in srgb, #20b486 20%, transparent);
+    }
+
+    .twin-welcome-heading {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .twin-welcome-kicker {
+        display: inline-block;
+        margin: 0 0 0.15rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, #20b486 18%, transparent);
+        color: #20b486;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .twin-welcome-modal .modal-title {
+        margin: 0;
+        color: var(--text);
+        font-weight: 900;
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+
+    .twin-welcome-modal .modal-body {
+        padding: 1.15rem 1.25rem 0.4rem;
+        color: var(--text);
+        font-size: 0.98rem;
+        line-height: 1.7;
+    }
+
+    .twin-welcome-lead {
+        margin: 0 0 0.7rem;
+        color: var(--text);
+    }
+
+    .twin-welcome-sub {
+        margin: 0 0 0.9rem;
+        color: var(--muted);
+    }
+
+    .twin-welcome-points {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45rem;
+    }
+
+    .twin-welcome-points li {
+        position: relative;
+        padding: 0.5rem 0.75rem 0.5rem 2rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--surface) 92%, var(--primary) 4%);
+        color: var(--text);
+        font-weight: 700;
+    }
+
+    .twin-welcome-points li::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0.7rem;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--primary) 22%, transparent);
+        border: 2px solid var(--primary);
+    }
+
+    .twin-welcome-modal .modal-footer {
+        padding: 1rem 1.25rem 1.15rem;
+        border-top: 1px solid var(--border);
+        gap: 0.55rem;
+    }
+
+    .twin-welcome-actions .btn {
+        min-width: 180px;
+        font-weight: 800;
+        border-radius: 12px;
+        padding: 0.55rem 1rem;
+    }
+
+    .twin-welcome-actions .btn-outline-twin {
+        background: transparent;
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+        color: var(--text);
+    }
+
+    .twin-welcome-actions .btn-outline-twin:hover {
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+        border-color: var(--primary);
+        color: var(--text);
+    }
+
+    .twin-welcome-actions .btn-twin-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        box-shadow: 0 12px 22px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .twin-welcome-actions .btn-twin-primary:hover {
+        background: color-mix(in srgb, var(--primary) 85%, #000 15%);
+        border-color: color-mix(in srgb, var(--primary) 85%, #000 15%);
+        color: #fff;
+    }
+
+    html[data-theme="dark"] .twin-welcome-modal .modal-header {
+        background:
+            linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, var(--surface)), color-mix(in srgb, var(--surface-soft) 85%, var(--primary) 15%));
+    }
+
+    html[data-theme="dark"] .twin-welcome-points li {
+        background: color-mix(in srgb, var(--surface) 80%, var(--primary) 12%);
+    }
+
+    @@media (max-width: 560px) {
+        .twin-welcome-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .twin-welcome-actions .btn {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 1050px) {
+        .student-data-grid,
+        .summary-grid,
+        .skill-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 760px) {
+        .avatar-section {
+            top: 84px;
+            grid-template-columns: 1fr;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .avatar-facts,
+        .avatar-facts div {
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .field-list > div,
+        .roadmap-essentials,
+        .phase-row {
+            grid-template-columns: 1fr;
+        }
+
+        .metric-strip {
+            grid-template-columns: 1fr;
+        }
+
+        .avatar-identity h1 {
+            font-size: 1.7rem;
+        }
+    }
+</style>

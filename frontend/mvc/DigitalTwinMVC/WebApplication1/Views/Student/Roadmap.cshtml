@@ -1,0 +1,1970 @@
+@using System.Text
+@using System.Text.Json
+@model JsonElement
+
+@functions {
+    private static JsonElement Child(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
+
+    private static string Text(JsonElement element, string name, string fallback = "")
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+}
+
+@{
+    ViewData["Title"] = "Roadmap";
+    var encodedProfileJson = DigitalTwinMVC.ProfileJsonSlimmer.ToBase64(Model);
+    var studentId = Text(Model, "student_id");
+    var warningMessage = TempData["WarningMessage"] as string;
+    var successMessage = TempData["SuccessMessage"] as string;
+}
+
+    <style>
+        .roadmap-scope {
+            --node: #1e2a6e;
+            --node-hover: #2a3a9e;
+            --node-border: #3a4aae;
+            --accent: var(--primary);
+            --accent2: #7c4dff;
+            --line: #3a4aae;
+            --gold: #ffd740;
+            --green: #20b486;
+            --red: #ff5252;
+            --road-node-bg: linear-gradient(135deg, color-mix(in srgb, var(--surface) 84%, var(--primary) 16%), color-mix(in srgb, var(--surface-soft) 90%, #ffffff 10%));
+            --road-node-complete-bg: linear-gradient(135deg, color-mix(in srgb, #20b486 18%, var(--surface)), color-mix(in srgb, #20b486 10%, var(--surface-soft)));
+            --road-panel-bg: radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 30%), linear-gradient(180deg, color-mix(in srgb, var(--surface) 98%, var(--primary) 2%), color-mix(in srgb, var(--surface-soft) 82%, var(--surface) 18%));
+            --road-row-bg: color-mix(in srgb, var(--surface-soft) 74%, var(--surface) 26%);
+            --road-celebration-bg: radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 34%), radial-gradient(circle at 10% 110%, color-mix(in srgb, #7c4dff 20%, transparent), transparent 36%), linear-gradient(180deg, color-mix(in srgb, var(--surface) 98%, var(--primary) 2%), color-mix(in srgb, var(--surface-soft) 84%, var(--surface) 16%));
+            position: relative;
+            min-height: 78vh;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+            border-radius: 16px;
+            background:
+                radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--primary) 17%, transparent), transparent 34%),
+                radial-gradient(circle at 76% 20%, color-mix(in srgb, #7c4dff 14%, transparent), transparent 32%),
+                linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, var(--primary) 4%), color-mix(in srgb, var(--surface-soft) 72%, var(--surface) 28%));
+            box-shadow: 0 22px 54px color-mix(in srgb, var(--primary) 12%, transparent);
+        }
+
+        html[data-theme="dark"] .roadmap-scope {
+            --node: #1e2a6e;
+            --node-hover: #2a3a9e;
+            --node-border: #3a4aae;
+            --accent: #00e5ff;
+            --accent2: #8b5cf6;
+            --line: #3a4aae;
+            --green: #00e676;
+            --road-node-bg: linear-gradient(135deg, #1a2570 0%, #0f1a50 100%);
+            --road-node-complete-bg: linear-gradient(135deg, #153c33 0%, #0d2423 100%);
+            --road-panel-bg: radial-gradient(circle at 12% 0%, rgba(0,229,255,0.13), transparent 30%), linear-gradient(180deg, rgba(17,24,48,0.98), rgba(10,16,34,0.98));
+            --road-row-bg: rgba(7, 14, 34, 0.56);
+            --road-celebration-bg: radial-gradient(circle at 50% -10%, rgba(0,229,255,0.28), transparent 34%), radial-gradient(circle at 10% 110%, rgba(124,77,255,0.26), transparent 36%), linear-gradient(180deg, rgba(17,24,48,0.98), rgba(9,15,32,0.99));
+            background:
+                radial-gradient(circle at 18% 0%, rgba(0,229,255,0.15), transparent 34%),
+                radial-gradient(circle at 76% 20%, rgba(124,77,255,0.20), transparent 32%),
+                linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, #080c1a 22%), color-mix(in srgb, var(--surface-soft) 62%, #080c1a 38%));
+            box-shadow: 0 24px 62px rgba(0,0,0,0.24), 0 0 0 1px rgba(255,255,255,0.03) inset;
+        }
+
+        .roadmap-scope *,
+        .roadmap-scope *::before,
+        .roadmap-scope *::after {
+            box-sizing: border-box;
+        }
+
+        .roadmap-scope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, color-mix(in srgb, var(--primary) 50%, transparent) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 60%, color-mix(in srgb, var(--text) 26%, transparent) 0%, transparent 100%),
+                radial-gradient(1px 1px at 50% 10%, color-mix(in srgb, var(--primary) 42%, transparent) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 80%, color-mix(in srgb, var(--text) 22%, transparent) 0%, transparent 100%),
+                radial-gradient(1px 1px at 85% 35%, color-mix(in srgb, var(--primary) 44%, transparent) 0%, transparent 100%),
+                radial-gradient(1px 1px at 20% 85%, color-mix(in srgb, var(--text) 24%, transparent) 0%, transparent 100%);
+            opacity: 0.72;
+        }
+
+        .roadmap-scope::after {
+            content: "";
+            position: absolute;
+            inset: -20% -10% auto;
+            height: 520px;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 52% 30%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 34%),
+                radial-gradient(circle at 46% 20%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 42%);
+            filter: blur(24px);
+        }
+
+        .roadmap-page {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: clamp(34px, 7vw, 70px) 18px 78px;
+        }
+
+        .roadmap-title {
+            margin: 0 0 14px;
+            max-width: 920px;
+            text-align: center;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: clamp(2rem, 5vw, 3.55rem);
+            font-weight: 900;
+            letter-spacing: 0;
+            line-height: 1.06;
+            background: linear-gradient(90deg, #00e5ff 0%, #7c4dff 50%, #00e5ff 100%);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .roadmap-subtitle {
+            margin: 0 0 34px;
+            max-width: 620px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .roadmap {
+            position: relative;
+            width: min(100%, 1180px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 40px;
+        }
+
+        .roadmap-message {
+            width: min(920px, 100%);
+            margin: 0 0 18px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .connector {
+            width: 7px;
+            height: 58px;
+            position: relative;
+            opacity: 0.9;
+            border-radius: 999px;
+            background:
+                radial-gradient(circle, var(--accent) 0 2px, transparent 2.5px) 50% 0 / 7px 14px repeat-y,
+                radial-gradient(circle, var(--accent2) 0 2px, transparent 2.5px) 50% 7px / 7px 14px repeat-y;
+            filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 28%, transparent));
+        }
+
+        .connector.forming {
+            transform-origin: top;
+            animation: connectorGrow 0.9s cubic-bezier(0.18, 0.86, 0.28, 1) both, connectorFlow 0.75s linear infinite;
+        }
+
+        .inline-continue-wrap {
+            height: 74px;
+            display: grid;
+            place-items: center;
+        }
+
+        .inline-continue {
+            width: 46px;
+            height: 46px;
+            display: inline-grid;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--border));
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 34% 24%, rgba(255,255,255,0.86), transparent 22%),
+                linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #06101f;
+            cursor: pointer;
+            box-shadow:
+                0 0 0 7px color-mix(in srgb, var(--accent) 10%, transparent),
+                0 16px 34px color-mix(in srgb, var(--accent) 22%, transparent);
+            animation: continuePulse 1.65s ease-in-out infinite;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .inline-continue:hover,
+        .inline-continue:focus-visible {
+            outline: none;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow:
+                0 0 0 9px color-mix(in srgb, var(--accent) 14%, transparent),
+                0 20px 42px color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+
+        .inline-continue svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .node {
+            width: min(360px, calc(100vw - 34px));
+            min-height: 172px;
+            display: grid;
+            place-items: center;
+            gap: 10px;
+            position: relative;
+            padding: 24px 18px;
+            border: 1.5px solid var(--node-border);
+            border-radius: 16px;
+            background: var(--road-node-bg);
+            box-shadow:
+                0 4px 22px rgba(0,0,0,0.50),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            color: var(--text);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+        }
+
+        .node:hover,
+        .node:focus-visible {
+            outline: none;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 34px rgba(0,229,255,0.20),
+                inset 0 1px 0 rgba(255,255,255,0.10);
+        }
+
+        .node.current::before {
+            content: "";
+            position: absolute;
+            inset: -9px;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 22px;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.14);
+            pointer-events: none;
+            animation: nodeHalo 2.2s ease-in-out infinite;
+        }
+
+        .node.completed {
+            cursor: pointer;
+            opacity: 0.64;
+            filter: saturate(0.82);
+            background: var(--road-node-complete-bg);
+            border-color: rgba(0, 230, 118, 0.74);
+            box-shadow: 0 4px 18px rgba(0, 230, 118, 0.13);
+        }
+
+        .node.generated {
+            animation: nodeCreate 0.92s cubic-bezier(0.18, 0.86, 0.28, 1) both;
+        }
+
+        .node-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(0, 229, 255, 0.10);
+            border: 1px solid rgba(0, 229, 255, 0.24);
+            color: var(--accent);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .node.completed .node-icon {
+            color: var(--green);
+            background: rgba(0, 230, 118, 0.13);
+            border-color: rgba(0, 230, 118, 0.34);
+        }
+
+        .node svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .node h2 {
+            margin: 0;
+            max-width: 100%;
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.32;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .node p {
+            margin: 0;
+            max-width: 280px;
+            color: var(--muted);
+            font-size: 0.76rem;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        .node-progress {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+            padding: 5px 12px;
+            border: 1px solid color-mix(in srgb, var(--green) 34%, var(--border));
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--green) 12%, var(--surface));
+            color: color-mix(in srgb, var(--text) 88%, var(--green) 12%);
+            font-size: 0.74rem;
+            font-weight: 900;
+            line-height: 1;
+            box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 24%, transparent);
+        }
+
+        .node-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 24px;
+            padding: 3px 10px;
+            border: 1px solid rgba(124, 77, 255, 0.38);
+            border-radius: 999px;
+            background: rgba(124, 77, 255, 0.16);
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 2px solid #07101d;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00c853, #00e676);
+            color: #04140d;
+            box-shadow: 0 0 24px rgba(0, 230, 118, 0.35);
+        }
+
+        .empty-roadmap {
+            width: min(520px, 100%);
+            padding: 24px;
+            border: 1px solid rgba(58,74,174,0.70);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--surface) 92%, transparent);
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .panel-overlay,
+        .celebration-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.58);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .panel-overlay.open,
+        .celebration-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .phase-panel {
+            width: min(760px, 100%);
+            max-height: min(86vh, 820px);
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(58,74,174,0.90);
+            border-radius: 18px;
+            background: var(--road-panel-bg);
+            box-shadow: 0 30px 90px rgba(0,0,0,0.62);
+            padding: clamp(24px, 4vw, 38px);
+            transform: translateY(20px) scale(0.96);
+            transition: transform 0.28s ease;
+        }
+
+        .panel-overlay.open .phase-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .panel-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(136, 153, 204, 0.26);
+            border-radius: 10px;
+            background:
+                radial-gradient(circle at 30% 20%, color-mix(in srgb, #fff 24%, transparent), transparent 30%),
+                color-mix(in srgb, var(--surface) 82%, var(--accent) 18%);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.25rem;
+            font-weight: 950;
+            line-height: 1;
+            box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 10%, transparent);
+            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+        }
+
+        .panel-close:hover,
+        .panel-close:focus-visible {
+            outline: none;
+            color: #06101f;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-color: rgba(0,229,255,0.45);
+            transform: translateY(-1px);
+        }
+
+        .panel-close span {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            transform: translateY(-1px);
+        }
+
+        .panel-tag {
+            display: inline-flex;
+            margin-bottom: 12px;
+            padding: 4px 11px;
+            border: 1px solid rgba(124, 77, 255, 0.42);
+            border-radius: 999px;
+            background: rgba(124, 77, 255, 0.17);
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .phase-panel h2 {
+            margin: 0 46px 8px 0;
+            font-family: "Orbitron", monospace;
+            color: var(--text);
+            font-size: clamp(1.15rem, 3vw, 1.65rem);
+            line-height: 1.35;
+        }
+
+        .panel-desc {
+            margin: 0 0 18px;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 0.94rem;
+        }
+
+        .pace-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pace-row span {
+            display: inline-flex;
+            min-height: 28px;
+            align-items: center;
+            padding: 4px 9px;
+            border: 1px solid rgba(58,74,174,0.74);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.035);
+            color: var(--muted);
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .task-list,
+        .confirm-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .task-row,
+        .confirm-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 24px minmax(0, 1fr) auto;
+            gap: 12px;
+            align-items: center;
+            min-height: 58px;
+            border: 1px solid rgba(58,74,174,0.72);
+            border-radius: 12px;
+            background: var(--road-row-bg);
+            padding: 12px;
+            cursor: pointer;
+            transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+        }
+
+        .task-row {
+            grid-template-columns: 24px minmax(0, 1fr);
+            align-items: start;
+            padding: 16px;
+            border-color: color-mix(in srgb, var(--accent) 20%, var(--border));
+            border-radius: 16px;
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, var(--accent) 8%), color-mix(in srgb, var(--road-row-bg) 88%, var(--accent2) 12%));
+            box-shadow:
+                0 14px 34px color-mix(in srgb, var(--primary) 8%, transparent),
+                inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent);
+        }
+
+        .task-row:hover,
+        .confirm-row:hover {
+            border-color: rgba(0,229,255,0.62);
+            transform: translateY(-1px);
+        }
+
+        .task-row.locked,
+        .confirm-row.locked {
+            cursor: default;
+            opacity: 0.82;
+        }
+
+        .task-row.locked:hover,
+        .confirm-row.locked:hover {
+            transform: none;
+            border-color: rgba(58,74,174,0.72);
+        }
+
+        .task-row input,
+        .confirm-row input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            display: grid;
+            place-items: center;
+            border: 2px solid rgba(136,153,204,0.58);
+            border-radius: 7px;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .task-row.done,
+        .confirm-row.done {
+            border-color: rgba(0,230,118,0.66);
+            background: rgba(0,230,118,0.075);
+        }
+
+        .task-row.done .check-box,
+        .confirm-row.done .check-box {
+            border-color: var(--green);
+            background: var(--green);
+            color: #04140d;
+        }
+
+        .task-row.done .check-box::after,
+        .confirm-row.done .check-box::after {
+            content: "";
+            width: 10px;
+            height: 6px;
+            border-left: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(-45deg) translateY(-1px);
+        }
+
+        .row-copy {
+            min-width: 0;
+        }
+
+        .task-card-copy {
+            display: grid;
+            gap: 12px;
+        }
+
+        .row-copy strong {
+            display: block;
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .task-row .row-copy strong {
+            font-size: 0.98rem;
+            line-height: 1.38;
+        }
+
+        .row-copy small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 0.75rem;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .skill-lamp-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            padding: 4px 10px;
+            border: 1px solid color-mix(in srgb, var(--badge-color, var(--accent)) 28%, transparent);
+            border-radius: 999px;
+            background: linear-gradient(135deg,
+                color-mix(in srgb, var(--badge-color, var(--accent)) 18%, var(--surface)),
+                color-mix(in srgb, var(--badge-color-2, var(--accent2)) 12%, var(--surface)));
+            color: color-mix(in srgb, var(--text) 86%, var(--badge-color, var(--accent)) 14%);
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .source-field-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 24px;
+            padding: 4px 10px;
+            border: 1px solid color-mix(in srgb, var(--source-color, var(--primary)) 34%, transparent);
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--source-color, var(--primary)) 13%, var(--surface));
+            color: color-mix(in srgb, var(--text) 84%, var(--source-color, var(--primary)) 16%);
+            font-size: 0.68rem;
+            font-weight: 950;
+            letter-spacing: 0;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .resource-block {
+            display: grid;
+            gap: 9px;
+            margin-top: 2px;
+            padding-top: 12px;
+            border-top: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border));
+        }
+
+        .resource-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: color-mix(in srgb, var(--text) 92%, var(--accent) 8%);
+            font-size: 0.72rem;
+            font-weight: 950;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .resource-title::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .resource-card {
+            min-width: 0;
+            display: grid;
+            gap: 6px;
+            align-content: start;
+            padding: 10px 11px;
+            border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+            border-radius: 13px;
+            background:
+                radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 36%),
+                color-mix(in srgb, var(--surface) 76%, var(--surface-soft) 24%);
+            color: var(--text);
+            text-decoration: none;
+            box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 7%, transparent);
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+        }
+
+        .resource-card:hover,
+        .resource-card:focus-visible {
+            outline: none;
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+            background:
+                radial-gradient(circle at 16% 0%, color-mix(in srgb, var(--accent) 19%, transparent), transparent 38%),
+                color-mix(in srgb, var(--surface) 68%, var(--surface-soft) 32%);
+            box-shadow: 0 15px 30px color-mix(in srgb, var(--accent) 13%, transparent);
+        }
+
+        .resource-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 18px;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .resource-name {
+            min-width: 0;
+            color: var(--text);
+            font-size: 0.78rem;
+            font-weight: 900;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .resource-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--accent) 13%, transparent);
+            color: var(--accent);
+        }
+
+        .resource-icon svg {
+            width: 13px;
+            height: 13px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .resource-type {
+            width: fit-content;
+            max-width: 100%;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent2) 12%, transparent);
+            color: var(--muted);
+            font-size: 0.63rem;
+            font-weight: 850;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .resource-reason {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.69rem;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .edit-link {
+            color: var(--accent);
+            border: 1px solid rgba(0,229,255,0.35);
+            border-radius: 999px;
+            padding: 6px 11px;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .edit-link:hover {
+            color: #06101f;
+            background: var(--accent);
+        }
+
+        .complete-btn {
+            width: 100%;
+            min-height: 52px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 13px;
+            background: linear-gradient(90deg, #7c4dff, #5c2ddf);
+            color: #fff;
+            font-family: "Exo 2", sans-serif;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 18px 38px rgba(124,77,255,0.23);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .complete-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 22px 44px rgba(124,77,255,0.32);
+        }
+
+        .complete-btn:disabled {
+            cursor: not-allowed;
+            filter: saturate(0.55);
+            opacity: 0.58;
+            transform: none;
+        }
+
+        .celebration-card {
+            width: min(520px, 100%);
+            position: relative;
+            padding: clamp(30px, 5vw, 46px);
+            border: 1px solid rgba(0,229,255,0.42);
+            border-radius: 22px;
+            background: var(--road-celebration-bg);
+            box-shadow:
+                0 36px 100px rgba(0,0,0,0.68),
+                0 0 70px rgba(0,229,255,0.12);
+            text-align: center;
+            transform: translateY(18px) scale(0.94);
+            transition: transform 0.28s ease;
+        }
+
+        .celebration-overlay.open .celebration-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .celebration-mark {
+            width: 76px;
+            height: 76px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 22%, rgba(255,255,255,0.85), transparent 23%),
+                linear-gradient(135deg, #00c853, #00e676);
+            color: #04140d;
+            box-shadow: 0 0 42px rgba(0,230,118,0.38);
+        }
+
+        .celebration-mark svg {
+            width: 34px;
+            height: 34px;
+            stroke: currentColor;
+            stroke-width: 2.4;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .celebration-card h2 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font-family: "Orbitron", monospace;
+            font-size: clamp(1.45rem, 4vw, 2.2rem);
+            line-height: 1.2;
+        }
+
+        .celebration-card p {
+            margin: 0 auto 24px;
+            max-width: 390px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .celebration-ok {
+            min-width: 116px;
+            min-height: 46px;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: #06101f;
+            font-weight: 900;
+            box-shadow: 0 18px 36px color-mix(in srgb, var(--accent) 22%, transparent);
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .celebration-ok:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 22px 44px color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @@keyframes shimmer {
+            0% { background-position: 0%; }
+            100% { background-position: 200%; }
+        }
+
+        @@keyframes nodeHalo {
+            0%, 100% { opacity: 0.48; transform: scale(0.99); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @@keyframes connectorGrow {
+            0% { transform: scaleY(0); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 0.88; }
+        }
+
+        @@keyframes connectorFlow {
+            0% { background-position: 50% 0, 50% 7px; }
+            100% { background-position: 50% 28px, 50% 35px; }
+        }
+
+        @@keyframes nodeCreate {
+            0% { opacity: 0; transform: translateY(-24px) scale(0.72); filter: blur(8px); }
+            62% { opacity: 1; transform: translateY(6px) scale(1.04); filter: blur(0); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        @@keyframes continuePulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.06); }
+        }
+
+        @@media (max-width: 720px) {
+            .roadmap-page {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .phase-panel {
+                padding: 24px 18px;
+            }
+
+            .task-row,
+            .confirm-row {
+                grid-template-columns: 24px minmax(0, 1fr);
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edit-link {
+                grid-column: 2;
+                justify-self: start;
+            }
+        }
+    </style>
+<section class="roadmap-scope">
+    <main class="roadmap-page" aria-label="Student roadmap">
+        <h1 class="roadmap-title">Student Digital Twin Roadmap</h1>
+        <p class="roadmap-subtitle" id="roadmapSubtitle"></p>
+        @if (!string.IsNullOrWhiteSpace(warningMessage))
+        {
+            <div class="alert alert-warning roadmap-message" role="alert">@warningMessage</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(successMessage))
+        {
+            <div class="alert alert-success roadmap-message" role="alert">@successMessage</div>
+        }
+        <section class="roadmap" id="roadmap"></section>
+    </main>
+
+    <div class="panel-overlay" id="panelOverlay" aria-hidden="true">
+        <section class="phase-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+            <button class="panel-close" type="button" onclick="closePanel()" aria-label="Close phase panel">
+                <span aria-hidden="true">X</span>
+            </button>
+            <span class="panel-tag" id="panelTag"></span>
+            <h2 id="panelTitle"></h2>
+            <p class="panel-desc" id="panelDesc"></p>
+            <div class="pace-row" id="paceRow"></div>
+            <div id="panelBody"></div>
+            <button class="complete-btn" type="button" id="completePhaseButton" onclick="completeCurrentPhase()">Complete Current Phase</button>
+        </section>
+    </div>
+
+    <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true">
+        <section class="celebration-card" id="celebrationCard" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+            <div class="celebration-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"></path></svg>
+            </div>
+            <h2 id="celebrationTitle">Phase Completed</h2>
+            <p id="celebrationMessage"></p>
+            <button class="celebration-ok" type="button" id="celebrationOkButton" onclick="acknowledgeCelebration()">OK</button>
+        </section>
+    </div>
+
+    <script>
+        const savedTwin = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("@Html.Raw(encodedProfileJson)"), c => c.charCodeAt(0))));
+        const saveProgressUrl = "@Url.Action("SaveRoadmapProgress", "Student")";
+        const editUrl = "@Url.Action("Create", "Student")";
+        const studentId = "@studentId";
+        const revealPhase = "@Context.Request.Query["revealPhase"].ToString()";
+        const roadmapNotice = @Html.Raw(JsonSerializer.Serialize(warningMessage ?? successMessage ?? ""));
+        const roadmapNoticeType = @Html.Raw(JsonSerializer.Serialize(!string.IsNullOrWhiteSpace(warningMessage) ? "warning" : "success"));
+        const input = savedTwin.input_summary || {};
+        const twin = savedTwin.digital_twin || {};
+        const roadmapData = twin.roadmap || {};
+        const progress = {
+            ...(twin.roadmap_progress || {}),
+            ...(savedTwin.progress || {})
+        };
+        const roadmapSignature = buildRoadmapSignature(roadmapData);
+        const storageKey = `dt-roadmap-direct-${studentId || "current"}`;
+        const skillCounterDeltaKey = `dt-skill-counter-delta-${studentId || "current"}`;
+
+        const phases = preparePhases(Array.isArray(roadmapData.phases) ? roadmapData.phases : []);
+        const stored = readStoredProgress();
+        const completedItems = new Set(unique([
+            ...arrayValue(progress.completed_item_ids),
+            ...arrayValue(progress.completedItemIds),
+            ...arrayValue(stored.completed_item_ids)
+        ]));
+        const committedPhases = new Set(unique([
+            ...arrayValue(progress.committed_phase_ids),
+            ...arrayValue(progress.committedPhaseIds),
+            ...arrayValue(stored.committed_phase_ids)
+        ]));
+
+        let currentPanelPhaseId = "";
+        let pendingNextIndex = null;
+        let awaitingContinueIndex = null;
+        let animatingConnectorIndex = null;
+        let newlyGeneratedPhaseId = "";
+
+        const icons = {
+            current: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>`,
+            completed: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 6-11 11-5-5"></path></svg>`,
+            external: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>`
+        };
+
+        retryPendingProgress();
+        initializeRoadmap();
+
+        function retryPendingProgress() {
+            const pendingKey = `${storageKey}:pending`;
+            try {
+                const raw = localStorage.getItem(pendingKey);
+                if (!raw) return;
+                const pending = JSON.parse(raw);
+                if (!pending || typeof pending !== "object") { localStorage.removeItem(pendingKey); return; }
+                fetch(saveProgressUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(pending)
+                }).then(response => {
+                    if (response.ok) localStorage.removeItem(pendingKey);
+                }).catch(() => {});
+            } catch { localStorage.removeItem(pendingKey); }
+        }
+
+        function initializeRoadmap() {
+            const name = input.full_name || twin.student_name || "your";
+            const track = roadmapData.career_path || twin.best_track || "career path";
+            document.getElementById("roadmapSubtitle").textContent =
+                `${name}'s focused path to ${track}. Each phase is generated from the student profile, skill gaps, AI output, available study time, and learning speed.`;
+            renderRoadmap();
+            if (revealPhase === "phase0") {
+                setTimeout(() => openPhasePanel("phase0"), 140);
+            }
+        }
+
+        function preparePhases(sourcePhases) {
+            if (!sourcePhases.length) return [];
+            return sourcePhases.map((phase, index) => ({
+                ...phase,
+                _id: phase.id || `phase${index}`,
+                _index: index
+            }));
+        }
+
+        function renderRoadmap(options = {}) {
+            const roadmap = document.getElementById("roadmap");
+            if (!phases.length) {
+                roadmap.innerHTML = `<div class="empty-roadmap">No roadmap phases are available for this profile yet.</div>`;
+                return;
+            }
+
+            const currentIndex = firstIncompletePhaseIndex();
+            let lastVisibleIndex = currentIndex === -1 ? phases.length - 1 : currentIndex;
+            if (awaitingContinueIndex !== null) lastVisibleIndex = awaitingContinueIndex;
+            if (animatingConnectorIndex !== null) lastVisibleIndex = animatingConnectorIndex;
+            let html = "";
+
+            phases.forEach((phase, index) => {
+                if (index > lastVisibleIndex) return;
+                if (index > 0) {
+                    html += `<div class="connector"></div>`;
+                }
+                html += phaseNode(phase, index, options.generatedPhaseId === phase._id);
+                if (awaitingContinueIndex === index && pendingNextIndex !== null) {
+                    html += continueControl(phase, index);
+                }
+                if (animatingConnectorIndex === index) {
+                    html += `<div class="connector forming" aria-hidden="true"></div>`;
+                }
+            });
+
+            roadmap.innerHTML = html;
+            newlyGeneratedPhaseId = "";
+        }
+
+        function continueControl(phase, index) {
+            return `
+                <div class="inline-continue-wrap" id="continue-wrap-${escapeAttr(phase._id)}">
+                    <button class="inline-continue" type="button" onclick="continueRoadmap()" aria-label="Continue to ${escapeAttr(phaseLabel(phases[pendingNextIndex], pendingNextIndex))}">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 5v14"></path>
+                            <path d="m7 14 5 5 5-5"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+        }
+
+        function phaseNode(phase, index, generated) {
+            const complete = isPhaseCommitted(phase);
+            const isCurrent = firstIncompletePhaseIndex() === index;
+            const className = [
+                "node",
+                complete ? "completed" : "",
+                isCurrent ? "current" : "",
+                generated ? "generated" : ""
+            ].filter(Boolean).join(" ");
+            const marker = complete ? icons.completed : icons.current;
+            const subtitle = phaseSubtitle(phase, isCurrent, complete);
+            const completion = phaseCompletionText(phase);
+            const action = `onclick="openPhasePanel('${escapeAttr(phase._id)}')" onkeydown="handleNodeKey(event, '${escapeAttr(phase._id)}')" tabindex="0" role="button"`;
+
+            return `
+                <article class="${className}" id="node-${escapeAttr(phase._id)}" ${action} aria-label="${escapeAttr(phase.title || `Phase ${index}`)}">
+                    ${complete ? `<span class="completed-badge" aria-hidden="true">${icons.completed}</span>` : ""}
+                    <span class="node-icon" aria-hidden="true">${marker}</span>
+                    <span class="node-chip">${escapeHtml(phaseLabel(phase, index))}</span>
+                    <h2>${escapeHtml(phase.title || `Phase ${index}`)}</h2>
+                    ${completion ? `<span class="node-progress">${escapeHtml(completion)}</span>` : ""}
+                    <p>${escapeHtml(subtitle)}</p>
+                </article>
+            `;
+        }
+
+        function phaseCompletionText(phase) {
+            const items = phaseChecklist(phase);
+            if (!items.length) return "";
+            const completed = items.filter(item => completedItems.has(item.id)).length;
+            return `${completed} of ${items.length} completed`;
+        }
+
+        function phaseSubtitle(phase, isCurrent, complete) {
+            if (complete) return "Completed and locked.";
+            if (isPhaseZero(phase)) return "Confirm submitted profile data before starting the actionable roadmap.";
+            const tasks = tasksForPhase(phase);
+            const totalHours = Number(input.daily_learning_hours || input.daily_hours || 0) * Number(input.weekly_days || 0);
+            const speed = input.learning_speed || "Normal";
+            return `${tasks.length} action tasks tuned for ${totalHours || "your"} weekly study hours and ${speed} learning speed.`;
+        }
+
+        function phaseLabel(phase, index) {
+            if (isPhaseZero(phase)) return "Phase 0";
+            const match = String(phase._id || "").match(/\d+/);
+            return match ? `Phase ${match[0]}` : `Phase ${index}`;
+        }
+
+        function openPhasePanel(phaseId) {
+            const phase = phases.find(item => item._id === phaseId);
+            if (!phase) return;
+
+            const readOnly = isPhaseCommitted(phase);
+            currentPanelPhaseId = phaseId;
+            document.getElementById("panelTag").textContent = phaseLabel(phase, phase._index);
+            document.getElementById("panelTitle").textContent = phase.title || "Roadmap Phase";
+            document.getElementById("panelDesc").textContent = readOnly
+                ? "This phase is completed and locked. You can review the saved items, but you cannot edit or redo them."
+                : isPhaseZero(phase)
+                ? "Confirm that the submitted student data is correct. Phase 0 contains confirmation only."
+                : "Complete the action tasks for this phase. The tasks are based on the generated roadmap, missing skills, matched courses, available study time, and learning speed.";
+            renderPaceRow();
+            document.getElementById("panelBody").innerHTML = isPhaseZero(phase)
+                ? renderConfirmationItems(phase, readOnly)
+                : renderActionTasks(phase, readOnly);
+            updatePanelCompletionState(phase);
+            document.getElementById("panelOverlay").classList.add("open");
+            document.getElementById("panelOverlay").setAttribute("aria-hidden", "false");
+        }
+
+        function closePanel() {
+            document.getElementById("panelOverlay").classList.remove("open");
+            document.getElementById("panelOverlay").setAttribute("aria-hidden", "true");
+        }
+
+        function handleNodeKey(event, phaseId) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            openPhasePanel(phaseId);
+        }
+
+        function renderPaceRow() {
+            const chips = [
+                ["Daily", input.daily_learning_hours || input.daily_hours ? `${input.daily_learning_hours || input.daily_hours} hours` : ""],
+                ["Weekly", input.weekly_days ? `${input.weekly_days} days` : ""],
+                ["Speed", input.learning_speed || ""],
+                ["Career", selectedCareerPath()],
+                ["Direction", selectedDirectionRole()]
+            ].filter(([, value]) => value);
+            document.getElementById("paceRow").innerHTML = chips.map(([label, value]) =>
+                `<span>${escapeHtml(label)}: ${escapeHtml(value)}</span>`
+            ).join("");
+        }
+
+        function renderConfirmationItems(phase, readOnly = false) {
+            const items = confirmationItems(phase);
+            const notice = roadmapNotice
+                ? `<div class="alert alert-${escapeAttr(roadmapNoticeType)}" role="alert">${escapeHtml(roadmapNotice)}</div>`
+                : "";
+            return `
+                ${notice}
+                <div class="confirm-list">
+                    ${items.map(item => {
+                        const done = completedItems.has(item.id);
+                        const href = `${editUrl}?editStudentId=${encodeURIComponent(studentId)}&field=${encodeURIComponent(item.editField || "")}&returnPhase0=true`;
+                        const rowClass = `confirm-row ${done ? "done" : ""} ${readOnly ? "locked" : ""}`;
+                        const control = readOnly
+                            ? `<span class="check-box" aria-hidden="true"></span>`
+                            : `<input id="${escapeAttr(item.id)}" type="checkbox" data-item-id="${escapeAttr(item.id)}" ${done ? "checked" : ""} onchange="toggleItem('${escapeAttr(item.id)}')"><span class="check-box"></span>`;
+                        const editLink = readOnly ? "" : `<a class="edit-link" href="${href}">Edit</a>`;
+                        return readOnly
+                            ? `
+                            <div class="${rowClass}">
+                                ${control}
+                                <span class="row-copy">
+                                    <strong>${escapeHtml(item.label)}</strong>
+                                    <small>${escapeHtml(item.value || "Not provided")}</small>
+                                </span>
+                            </div>
+                        `
+                            : `
+                            <label class="${rowClass}" for="${escapeAttr(item.id)}">
+                                ${control}
+                                <span class="row-copy">
+                                    <strong>${escapeHtml(item.label)}</strong>
+                                    <small>${escapeHtml(item.value || "Not provided")}</small>
+                                </span>
+                                ${editLink}
+                            </label>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        function renderActionTasks(phase, readOnly = false) {
+            const tasks = tasksForPhase(phase);
+            return `
+                <div class="task-list">
+                    ${tasks.map(task => {
+                        const done = completedItems.has(task.id);
+                        const rowClass = `task-row ${done ? "done" : ""} ${readOnly ? "locked" : ""}`;
+                        const control = readOnly
+                            ? `<span class="check-box" aria-hidden="true"></span>`
+                            : `<input id="${escapeAttr(task.id)}" type="checkbox" data-item-id="${escapeAttr(task.id)}" ${done ? "checked" : ""} onchange="toggleItem('${escapeAttr(task.id)}')"><span class="check-box"></span>`;
+                        const content = `
+                            ${control}
+                            <div class="row-copy task-card-copy">
+                                <div>
+                                    <strong>${escapeHtml(task.text)}</strong>
+                                </div>
+                                ${renderTaskBadges(task)}
+                                ${renderResources(task.resources)}
+                            </div>
+                        `;
+                        return readOnly
+                            ? `
+                            <div class="${rowClass}">
+                                ${content}
+                            </div>
+                        `
+                            : `
+                            <div class="${rowClass}" onclick="toggleTaskCard(event, '${escapeAttr(task.id)}')">
+                                ${content}
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        function toggleTaskCard(event, itemId) {
+            if (event.target.closest("a, button, input, label, .resource-card, .resource-block")) return;
+            const inputNode = document.getElementById(itemId);
+            if (!inputNode) return;
+            inputNode.checked = !inputNode.checked;
+            toggleItem(itemId);
+        }
+
+        function renderTaskBadges(task) {
+            const sourceLabel = taskTypeLabel(task.sourceType || task.taskType || task.metadata?.type || task.metadata?.task_type);
+            const sourceColor = taskTypeColor(task.sourceType || task.taskType || task.metadata?.type || task.metadata?.task_type);
+            const skillBadge = renderSkillLampBadge(task.skillLamp);
+            if (!sourceLabel && !skillBadge) return "";
+            return `
+                <div class="task-meta" aria-label="Task source and skill lamp">
+                    ${sourceLabel ? `<span class="source-field-badge" style="--source-color:${sourceColor}">${escapeHtml(sourceLabel)}</span>` : ""}
+                    ${skillBadge}
+                </div>
+            `;
+        }
+
+        function renderSkillLampBadge(skillLamp) {
+            const label = String(skillLamp || "").trim();
+            if (!label) return "";
+            const progress = skillProgressForBadge(label);
+            const colors = skillBadgeColors(progress);
+            return `<span class="skill-lamp-badge" data-skill-lamp="${escapeAttr(label)}" style="--badge-color:${colors[0]};--badge-color-2:${colors[1]}">${escapeHtml(label)}</span>`;
+        }
+
+        function renderResources(resources) {
+            const items = normalizeResources(resources).slice(0, 3);
+            if (!items.length) return "";
+            return `
+                <section class="resource-block" aria-label="Helpful Resources">
+                    <div class="resource-title">Helpful Resources</div>
+                    <div class="resource-grid">
+                        ${items.map(renderResourceCard).join("")}
+                    </div>
+                </section>
+            `;
+        }
+
+        function normalizeResources(resources) {
+            if (!Array.isArray(resources)) return [];
+            return resources.map((resource, index) => {
+                if (resource && typeof resource === "object") {
+                    return {
+                        title: resource.title || resource.name || resource.label || `Resource ${index + 1}`,
+                        type: resource.type || resource.category || resource.kind || "Guide",
+                        url: resource.url || resource.href || resource.link || "",
+                        reason: resource.reason || resource.why || resource.description || ""
+                    };
+                }
+                const text = String(resource || "").trim();
+                return {
+                    title: text || `Resource ${index + 1}`,
+                    type: "Resource",
+                    url: /^https?:\/\//i.test(text) ? text : "",
+                    reason: ""
+                };
+            }).filter(resource => resource.title);
+        }
+
+        function renderResourceCard(resource) {
+            const body = `
+                <span class="resource-head">
+                    <span class="resource-name">${escapeHtml(resource.title)}</span>
+                    <span class="resource-icon" aria-hidden="true">${icons.external}</span>
+                </span>
+                <span class="resource-type">${escapeHtml(resource.type || "Guide")}</span>
+                ${resource.reason ? `<span class="resource-reason">${escapeHtml(resource.reason)}</span>` : ""}
+            `;
+            if (!resource.url) {
+                return `<span class="resource-card" role="button" tabindex="0" onpointerdown="stopResourceEvent(event)" onmousedown="stopResourceEvent(event)" onclick="stopResourceEvent(event)">${body}</span>`;
+            }
+            return `
+                <a class="resource-card" href="${escapeAttr(resource.url)}" target="_blank" rel="noopener noreferrer" onpointerdown="stopResourceEvent(event)" onmousedown="stopResourceEvent(event)" onclick="openResourceLink(event, this.href)">
+                    ${body}
+                </a>
+            `;
+        }
+
+        function stopResourceEvent(event) {
+            event.stopPropagation();
+            if (typeof event.stopImmediatePropagation === "function") {
+                event.stopImmediatePropagation();
+            }
+        }
+
+        function openResourceLink(event, url) {
+            event.preventDefault();
+            stopResourceEvent(event);
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function toggleItem(itemId) {
+            const phase = phases.find(item => item._id === currentPanelPhaseId);
+            if (!phase || isPhaseCommitted(phase)) return;
+            const inputNode = document.getElementById(itemId);
+            if (inputNode && inputNode.checked) completedItems.add(itemId);
+            else completedItems.delete(itemId);
+
+            const row = inputNode?.closest(".task-row, .confirm-row");
+            if (row) row.classList.toggle("done", Boolean(inputNode?.checked));
+
+            updatePanelCompletionState(phase);
+            saveProgress(true);
+            refreshSkillLampBadges();
+        }
+
+        function updatePanelCompletionState(phase) {
+            const button = document.getElementById("completePhaseButton");
+            if (!phase || isPhaseCommitted(phase)) {
+                button.hidden = true;
+                return;
+            }
+            button.hidden = false;
+            const ready = phase ? phaseChecklist(phase).every(item => completedItems.has(item.id)) : false;
+            button.disabled = !ready;
+        }
+
+        function completeCurrentPhase() {
+            const phase = phases.find(item => item._id === currentPanelPhaseId);
+            if (!phase || isPhaseCommitted(phase)) return;
+            const items = phaseChecklist(phase);
+            if (!items.length || !items.every(item => completedItems.has(item.id))) return;
+
+            committedPhases.add(phase._id);
+            saveProgress(true);
+            closePanel();
+
+            const node = document.getElementById(`node-${phase._id}`);
+            if (node) {
+                node.classList.remove("current");
+                node.classList.add("completed");
+            }
+
+            const index = phases.findIndex(item => item._id === phase._id);
+            pendingNextIndex = index + 1 < phases.length ? index + 1 : null;
+            awaitingContinueIndex = null;
+            animatingConnectorIndex = null;
+            showCelebration(phase, firstIncompletePhaseIndex() === -1);
+        }
+
+        function showCelebration(phase, finalPhase) {
+            const card = document.getElementById("celebrationCard");
+            card.classList.remove("final-complete");
+            if (finalPhase) card.classList.add("final-complete");
+            document.getElementById("celebrationTitle").textContent = finalPhase
+                ? "Roadmap Completed"
+                : "Phase Completed";
+            document.getElementById("celebrationMessage").textContent = finalPhase
+                ? "Congratulations. You completed the full roadmap and locked every phase successfully."
+                : `Great work. ${phase.title || "This phase"} is complete and locked.`;
+            document.getElementById("celebrationOkButton").textContent = "OK";
+            document.getElementById("celebrationOverlay").classList.add("open");
+            document.getElementById("celebrationOverlay").setAttribute("aria-hidden", "false");
+        }
+
+        function acknowledgeCelebration() {
+            document.getElementById("celebrationOverlay").classList.remove("open");
+            document.getElementById("celebrationOverlay").setAttribute("aria-hidden", "true");
+            if (pendingNextIndex === null) {
+                renderRoadmap();
+                return;
+            }
+            awaitingContinueIndex = pendingNextIndex - 1;
+            renderRoadmap();
+            setTimeout(() => {
+                const phase = phases[awaitingContinueIndex];
+                const control = phase ? document.getElementById(`continue-wrap-${phase._id}`) : null;
+                if (control) control.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 80);
+        }
+
+        function continueRoadmap() {
+            if (pendingNextIndex === null) {
+                renderRoadmap();
+                return;
+            }
+
+            const nextIndex = pendingNextIndex;
+            const nextPhase = phases[nextIndex];
+            awaitingContinueIndex = null;
+            animatingConnectorIndex = nextIndex - 1;
+            renderRoadmap();
+
+            setTimeout(() => {
+                pendingNextIndex = null;
+                animatingConnectorIndex = null;
+                newlyGeneratedPhaseId = nextPhase._id;
+                renderRoadmap({ generatedPhaseId: newlyGeneratedPhaseId });
+                setTimeout(() => {
+                    const node = document.getElementById(`node-${nextPhase._id}`);
+                    if (node) node.scrollIntoView({ behavior: "smooth", block: "center" });
+                }, 120);
+            }, 920);
+        }
+
+        function firstIncompletePhaseIndex() {
+            return phases.findIndex(phase => !isPhaseCommitted(phase));
+        }
+
+        function isPhaseCommitted(phase) {
+            if (!phase) return false;
+            return committedPhases.has(phase._id);
+        }
+
+        function isPhaseZero(phase) {
+            return phase?._id === "phase0" || phase?._index === 0;
+        }
+
+        function phaseChecklist(phase) {
+            return isPhaseZero(phase) ? confirmationItems(phase) : tasksForPhase(phase);
+        }
+
+        function confirmationItems(phase) {
+            const source = Array.isArray(phase.confirmation_items) && phase.confirmation_items.length
+                ? phase.confirmation_items
+                : fallbackConfirmationItems();
+            const sourceWithDirection = [...source];
+            if (!sourceWithDirection.some(item => key(item.edit_field || item.editField || item.field || item.label) === "preferredjobroles")) {
+                sourceWithDirection.push({ label: "Direction", value: selectedDirectionRole(), edit_field: "PreferredJobRoles" });
+            }
+            return sourceWithDirection.map((item, index) => {
+                const editField = item.edit_field || item.editField || item.field || "";
+                const rawLabel = item.label || item.field || `Confirmation ${index + 1}`;
+                const label = key(editField) === "desiredcareerpath" || key(rawLabel) === "targetcareerpath"
+                    ? "Career"
+                    : rawLabel;
+                const liveValue = confirmationValue(editField, label, item.value);
+                return {
+                    id: `${phase._id}:confirm:${index}:${slug(label)}`,
+                    label,
+                    value: liveValue ?? "Not provided",
+                    editField
+                };
+            });
+        }
+
+        function confirmationValue(editField, label, fallback) {
+            const field = String(editField || "").toLowerCase();
+            const normalizedLabel = String(label || "").toLowerCase();
+            const valueByField = {
+                fullname: input.full_name,
+                email: input.email,
+                dateofbirth: input.date_of_birth,
+                placeofbirth: input.place_of_birth,
+                currentresidence: input.current_residence,
+                nationality: input.nationality,
+                phonenumber: input.phone_number || input.phone,
+                address: input.address,
+                citygovernorate: input.city_governorate,
+                country: input.country,
+                university: input.university,
+                department: input.department,
+                academicyear: input.academic_year || input.academic_level,
+                gpa: input.gpa,
+                desiredcareerpath: selectedCareerPath(),
+                preferredjobroles: selectedDirectionRole(),
+                dailylearninghours: input.daily_learning_hours || input.daily_hours,
+                daysperweek: input.weekly_days,
+                learningspeed: input.learning_speed
+            };
+            if (field === "programminglanguages") {
+                return arrayValue(input.technical_skills).join(", ");
+            }
+            if (Object.prototype.hasOwnProperty.call(valueByField, field)) {
+                return valueByField[field];
+            }
+            if (normalizedLabel.includes("phone")) return input.phone_number || input.phone;
+            if (normalizedLabel.includes("residence")) return input.current_residence;
+            return fallback;
+        }
+
+        function fallbackConfirmationItems() {
+            return [
+                ["Full Name", input.full_name, "FullName"],
+                ["Email", input.email, "Email"],
+                ["Department", input.department, "Department"],
+                ["Academic Level", input.academic_year || input.academic_level, "AcademicYear"],
+                ["GPA", input.gpa, "GPA"],
+                ["Learned Skills", arrayValue(input.technical_skills).join(", "), "ProgrammingLanguages"],
+                ["Career", selectedCareerPath(), "DesiredCareerPath"],
+                ["Direction", selectedDirectionRole(), "PreferredJobRoles"],
+                ["Daily Study Hours", input.daily_learning_hours || input.daily_hours, "DailyLearningHours"],
+                ["Days per Week", input.weekly_days, "DaysPerWeek"],
+                ["Learning Speed", input.learning_speed, "LearningSpeed"]
+            ].map(([label, value, edit_field]) => ({ label, value: value || "Not provided", edit_field }));
+        }
+
+        function tasksForPhase(phase) {
+            if (Array.isArray(phase.tasks) && phase.tasks.length) {
+                return phase.tasks.map((task, index) => {
+                    const id = task.task_id || task.id || `${phase._id}:task:${index}`;
+                    const skill = task.skillLamp || task.skill_lamp || task.related_skill || "";
+                    const duration = task.estimated_duration || "";
+                    const schedule = task.schedule && (task.schedule.start_week || task.schedule.end_week)
+                        ? `Weeks ${task.schedule.start_week || "?"}-${task.schedule.end_week || task.schedule.start_week || "?"}`
+                        : "";
+                    const detailParts = [
+                        skill ? `Skill: ${skill}` : "",
+                        duration,
+                        schedule,
+                        studyPaceText()
+                    ].filter(Boolean);
+                    return {
+                        id,
+                        text: task.task_title || task.title || `Task ${index + 1}`,
+                        detail: detailParts.join(" | "),
+                        resources: task.resources || [],
+                        sourceType: task.type || task.task_type || task.source_field || "",
+                        relatedSkill: skill,
+                        skillLamp: skill,
+                        metadata: task
+                    };
+                });
+            }
+
+            const actions = arrayValue(phase.actions);
+            const skills = arrayValue(phase.skills).filter(skill => !String(skill).includes(":"));
+            const courses = Array.isArray(phase.courses) ? phase.courses : [];
+            const projects = arrayValue(phase.projects);
+            const pace = studyPaceText();
+            const tasks = [];
+
+            actions.forEach((action, index) => {
+                tasks.push({
+                    id: `${phase._id}:action:${index}:${slug(action)}`,
+                    text: String(action),
+                    detail: taskDetail(skills[index % Math.max(skills.length, 1)] || "", pace)
+                });
+            });
+
+            courses.slice(0, 4).forEach((course, index) => {
+                const name = course.course_name || course.title || "matched course";
+                const provider = course.provider || course.course_provider || "recommended provider";
+                const skill = arrayValue(course.covers_missing_skills || course.supports_required_skills || course.skills)[0] || skills[index % Math.max(skills.length, 1)] || "";
+                tasks.push({
+                    id: `${phase._id}:course:${index}:${slug(name)}`,
+                    text: `Complete the matched course: ${name}.`,
+                    detail: `${provider}${skill ? ` | Skill: ${skill}` : ""} | ${pace}`
+                });
+            });
+
+            projects.forEach((project, index) => {
+                tasks.push({
+                    id: `${phase._id}:project:${index}:${slug(project)}`,
+                    text: `Build portfolio evidence: ${project}.`,
+                    detail: taskDetail(skills[index % Math.max(skills.length, 1)] || "", pace)
+                });
+            });
+
+            if (!tasks.length) {
+                const missing = unique([
+                    ...arrayValue(roadmapData.missing_skills),
+                    ...arrayValue(twin.missing_skills)
+                ]);
+                missing.slice(0, 4).forEach((skill, index) => {
+                    tasks.push({
+                        id: `${phase._id}:skill:${index}:${slug(skill)}`,
+                        text: `Practice and document progress in ${skill}.`,
+                        detail: taskDetail(skill, pace)
+                    });
+                });
+            }
+
+            return tasks;
+        }
+
+        function taskDetail(skill, pace) {
+            return `${skill ? `Skill: ${skill} | ` : ""}${pace}`;
+        }
+
+        function studyPaceText() {
+            const daily = Number(input.daily_learning_hours || input.daily_hours || 0);
+            const days = Number(input.weekly_days || 0);
+            const speed = input.learning_speed || "Normal";
+            if (daily && days) return `${daily * days} hours/week | ${speed} speed`;
+            if (daily) return `${daily} hours/day | ${speed} speed`;
+            return `${speed} learning speed`;
+        }
+
+        function saveProgress(saveRemote) {
+            const allTasks = phases.flatMap(phase => isPhaseZero(phase) ? [] : tasksForPhase(phase));
+            const completedCount = allTasks.filter(task => completedItems.has(task.id)).length;
+            const totalCount = allTasks.length;
+            const overall = totalCount ? Math.round((completedCount / totalCount) * 100) : 0;
+            const skillProgress = buildSkillProgress(allTasks);
+            const skillCounts = buildSkillCounts(skillProgress);
+            rememberSkillCounterDelta(skillCounts);
+            const payload = {
+                student_id: studentId,
+                overall_progress: overall,
+                completed_count: completedCount,
+                total_count: totalCount,
+                skill_progress: skillProgress,
+                learned_skill_count: skillCounts.learned,
+                missing_skill_count: skillCounts.missing,
+                learned_skill_keys: skillCounts.learnedKeys,
+                completed_item_ids: Array.from(completedItems),
+                committed_phase_ids: Array.from(committedPhases),
+                roadmap_signature: roadmapSignature
+            };
+
+            localStorage.setItem(storageKey, JSON.stringify(payload));
+            window.dispatchEvent(new CustomEvent("dt-roadmap-progress-change", { detail: payload }));
+            if (!saveRemote) return;
+
+            fetch(saveProgressUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(response => {
+                if (!response.ok) localStorage.setItem(`${storageKey}:pending`, JSON.stringify(payload));
+                else localStorage.removeItem(`${storageKey}:pending`);
+            }).catch(() => {
+                localStorage.setItem(`${storageKey}:pending`, JSON.stringify(payload));
+            });
+        }
+
+        function rememberSkillCounterDelta(nextCounts) {
+            const previousProgress = readStoredProgress();
+            const previousSkillProgress = Array.isArray(previousProgress.skill_progress)
+                ? previousProgress.skill_progress
+                : Array.isArray(progress.skill_progress)
+                    ? progress.skill_progress
+                    : [];
+            const previousCounts = buildSkillCounts(previousSkillProgress);
+            const previousLearned = new Set(previousCounts.learnedKeys || []);
+            const nextLearned = new Set(nextCounts.learnedKeys || []);
+            const newlyLearned = Array.from(nextLearned).filter(skillKey => !previousLearned.has(skillKey));
+            const unlearned = Array.from(previousLearned).filter(skillKey => !nextLearned.has(skillKey));
+            const learnedDelta = newlyLearned.length - unlearned.length;
+            if (!learnedDelta) return;
+
+            const delta = {
+                id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                learnedDelta,
+                missingDelta: -learnedDelta,
+                learnedKeys: newlyLearned,
+                unlearnedKeys: unlearned
+            };
+            localStorage.setItem(skillCounterDeltaKey, JSON.stringify(delta));
+            window.dispatchEvent(new CustomEvent("dt-skill-counter-delta", { detail: delta }));
+        }
+
+        function buildSkillCounts(skillProgress) {
+            const taskSkillKeys = new Set(unique(phases
+                .flatMap(phase => tasksForPhase(phase))
+                .map(taskSkillFor)
+                .filter(Boolean)
+                .map(key)));
+            const completedLearnedKeys = skillProgress
+                .filter(skill => Number(skill.progress) >= 100)
+                .map(skill => key(skill.name))
+                .filter(skillKey => skillKey && taskSkillKeys.has(skillKey));
+            const learnedKeys = unique(completedLearnedKeys);
+            const missingKeysAfterProgress = Array.from(taskSkillKeys).filter(skillKey => !learnedKeys.includes(skillKey));
+            return {
+                learned: learnedKeys.length,
+                missing: missingKeysAfterProgress.length,
+                learnedKeys
+            };
+        }
+
+        function buildSkillProgress(tasks) {
+            const rows = new Map();
+            tasks.forEach(task => {
+                const skill = taskSkillFor(task);
+                if (!skill) return;
+                const id = key(skill);
+                if (!id) return;
+                const row = rows.get(id) || { name: skill, done: 0, total: 0, tasks: [] };
+                row.total = Number(row.total || 0) + 1;
+                row.tasks = unique([...(row.tasks || []), task.text || task.title || task.task_title || "Roadmap task"]).slice(0, 6);
+                if (completedItems.has(task.id)) {
+                    row.done = Number(row.done || 0) + 1;
+                }
+                rows.set(id, row);
+            });
+
+            Array.from(rows.values()).forEach(row => {
+                const total = Number(row.total || 0);
+                const done = Number(row.done || 0);
+                row.progress = total ? Math.round((done / total) * 100) : Number(row.progress || 0);
+            });
+
+            return Array.from(rows.values()).map(row => {
+                const progress = Math.max(0, Math.min(100, Math.round(Number(row.progress) || 0)));
+                return {
+                    name: row.name,
+                    progress,
+                    status: progress >= 100 ? "Learned" : "Missing"
+                };
+            });
+        }
+
+        function taskSkillFor(task) {
+            const directSkill = task.relatedSkill
+                || task.skillLamp
+                || task.related_skill
+                || task.metadata?.related_skill
+                || task.metadata?.skillLamp
+                || task.metadata?.skill_lamp
+                || "";
+            const detail = task.detail || "";
+            const match = detail.match(/Skill:\s*([^|]+)/);
+            return String(directSkill || (match ? match[1].trim() : "") || "").trim();
+        }
+
+        function selectedCareerPath() {
+            return input.desired_career_path
+                || roadmapData.career_path
+                || twin.best_track
+                || twin.target_track
+                || "Not provided";
+        }
+
+        function selectedDirectionRole() {
+            return arrayValue(input.preferred_job_roles)[0]
+                || input.desired_job_role
+                || arrayValue(twin.preferred_job_roles)[0]
+                || twin.desired_job_role
+                || "Not provided";
+        }
+
+        function readStoredProgress() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+                if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
+                const storedStudentId = String(stored.student_id || stored.studentId || "").trim();
+                const storedSignature = String(stored.roadmap_signature || stored.roadmapSignature || "").trim();
+                return storedStudentId === String(studentId || "current") && storedSignature === roadmapSignature ? stored : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function buildRoadmapSignature(roadmap) {
+            const phases = Array.isArray(roadmap?.phases) ? roadmap.phases : [];
+            const compact = phases.map((phase, phaseIndex) => {
+                const tasks = Array.isArray(phase?.tasks) ? phase.tasks : [];
+                return {
+                    id: phase?.id || phase?.phase_id || phaseIndex,
+                    title: phase?.title || phase?.phase_name || "",
+                    skills: arrayValue(phase?.skills),
+                    actions: arrayValue(phase?.actions),
+                    tasks: tasks.map((task, taskIndex) => {
+                        const row = task || {};
+                        return {
+                            id: row.task_id || row.id || taskIndex,
+                            title: row.task_title || row.title || "",
+                            skill: row.skillLamp || row.skill_lamp || row.relatedSkill || row.related_skill || ""
+                        };
+                    })
+                };
+            });
+            return hashText(JSON.stringify(compact));
+        }
+
+        function hashText(text) {
+            let hash = 0;
+            for (let index = 0; index < text.length; index += 1) {
+                hash = ((hash * 31) + text.charCodeAt(index)) >>> 0;
+            }
+            return hash.toString(36);
+        }
+
+        function arrayValue(value) {
+            if (Array.isArray(value)) return value.map(item => String(item ?? "").trim()).filter(Boolean);
+            if (value === null || value === undefined) return [];
+            const text = String(value).trim();
+            return text ? [text] : [];
+        }
+
+        function unique(values) {
+            return Array.from(new Set(values.map(value => String(value || "")).filter(Boolean)));
+        }
+
+        function key(value) {
+            const text = String(value || "").trim();
+            if (text.toLowerCase() === "none") return "";
+            return text.toLowerCase().replace(/[^a-z0-9#+]+/g, "");
+        }
+
+        function skillProgressForBadge(label) {
+            const rows = buildSkillProgress(phases.flatMap(phase => isPhaseZero(phase) ? [] : tasksForPhase(phase)));
+            const row = rows.find(item => key(item.name) === key(label));
+            return row ? Number(row.progress || 0) : 0;
+        }
+
+        function refreshSkillLampBadges() {
+            document.querySelectorAll("[data-skill-lamp]").forEach(node => {
+                const colors = skillBadgeColors(skillProgressForBadge(node.dataset.skillLamp || ""));
+                node.style.setProperty("--badge-color", colors[0]);
+                node.style.setProperty("--badge-color-2", colors[1]);
+            });
+        }
+
+        function skillBadgeColors(progress) {
+            const value = Math.max(0, Math.min(100, Math.round(Number(progress) || 0)));
+            if (value >= 100) return ["#2a6df4", "#66a3ff"];
+            if (value <= 33) return ["#dc2626", "#ef4444"];
+            if (value <= 66) return ["#facc15", "#f59e0b"];
+            return ["#16a34a", "#22c55e"];
+        }
+
+        function taskTypeLabel(value) {
+            const id = key(value);
+            return ({
+                department: "Department",
+                career: "Career",
+                role: "Role",
+                softskill: "Soft Skill"
+            })[id] || "";
+        }
+
+        function taskTypeColor(value) {
+            const id = key(value);
+            return ({
+                department: "#2563eb",
+                career: "#059669",
+                role: "#7c3aed",
+                softskill: "#dc2626"
+            })[id] || "#2563eb";
+        }
+
+        function slug(value) {
+            return String(value || "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "")
+                .slice(0, 48) || "item";
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char]));
+        }
+
+        function escapeAttr(value) {
+            return escapeHtml(value).replace(/`/g, "&#96;");
+        }
+    </script>
+</section>

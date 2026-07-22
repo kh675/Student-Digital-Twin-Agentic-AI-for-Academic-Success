@@ -1,0 +1,464 @@
+const UI_DESIGNER_ROLE_TASKS = {
+  "UI Designer": {
+    phase_1: [
+      {
+        title: "Analyze three mobile app screens and identify visual hierarchy, spacing, contrast, and primary actions.",
+        type: "role",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman Visual Hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", type: "Guide" },
+          { title: "Material Design Foundations", url: "https://m3.material.io/foundations", type: "Guide" },
+          { title: "Figma Design Basics", url: "https://www.figma.com/resource-library/design-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a color palette for a simple product screen and document primary, secondary, surface, and error colors.",
+        type: "role",
+        skillLamp: "Color Theory",
+        resources: [
+          { title: "Material Color System", url: "https://m3.material.io/styles/color/overview", type: "Guide" },
+          { title: "Adobe Color", url: "https://color.adobe.com/create/color-wheel", type: "Tool" },
+          { title: "WebAIM Contrast Checker", url: "https://webaim.org/resources/contrastchecker/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Build a typography scale with headings, body text, labels, and captions for a dashboard interface.",
+        type: "role",
+        skillLamp: "Typography",
+        resources: [
+          { title: "Material Typography", url: "https://m3.material.io/styles/typography/overview", type: "Guide" },
+          { title: "Google Fonts Knowledge", url: "https://fonts.google.com/knowledge", type: "Guide" },
+          { title: "Figma Text Styles", url: "https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Recreate a simple landing page section using grid, alignment, whitespace, and clear grouping.",
+        type: "role",
+        skillLamp: "Layout Design",
+        resources: [
+          { title: "Material Layout", url: "https://m3.material.io/foundations/layout/understanding-layout/overview", type: "Guide" },
+          { title: "Figma Auto Layout", url: "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout", type: "Documentation" },
+          { title: "Laws of UX Proximity", url: "https://lawsofux.com/law-of-proximity/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a clean Figma file with pages, frames, grids, naming rules, and reusable local styles.",
+        type: "role",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Get Started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", type: "Documentation" },
+          { title: "Figma File Organization", url: "https://help.figma.com/hc/en-us/sections/360006050633-Manage-files-and-projects", type: "Documentation" },
+          { title: "Figma Design Basics", url: "https://www.figma.com/resource-library/design-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design button variants for default, hover, disabled, loading, and destructive actions.",
+        type: "role",
+        skillLamp: "Design Components",
+        resources: [
+          { title: "Figma Components Guide", url: "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma", type: "Documentation" },
+          { title: "Material Buttons", url: "https://m3.material.io/components/buttons/overview", type: "Guide" },
+          { title: "Apple Buttons", url: "https://developer.apple.com/design/human-interface-guidelines/buttons", type: "Guide" }
+        ]
+      },
+      {
+        title: "Convert one desktop card layout into tablet and mobile versions using responsive spacing rules.",
+        type: "role",
+        skillLamp: "Responsive Design Basics",
+        resources: [
+          { title: "Material Adaptive Design", url: "https://m3.material.io/foundations/adaptive-design/overview", type: "Guide" },
+          { title: "Figma Constraints", url: "https://help.figma.com/hc/en-us/articles/360039957734-Apply-constraints-to-define-how-layers-resize", type: "Documentation" },
+          { title: "MDN Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a mini design system page that defines colors, typography, spacing, buttons, inputs, and cards.",
+        type: "role",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Design Systems Handbook", url: "https://www.designbetter.co/design-systems-handbook", type: "Guide" },
+          { title: "Material Design System", url: "https://m3.material.io/", type: "Guide" },
+          { title: "Figma Design Systems", url: "https://www.figma.com/blog/design-systems-101-what-is-a-design-system/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve a cluttered screen by changing size, contrast, position, and grouping to make the main action obvious.",
+        type: "role",
+        skillLamp: "Visual Hierarchy",
+        resources: [
+          { title: "Nielsen Norman Visual Hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", type: "Guide" },
+          { title: "Laws of UX Von Restorff Effect", url: "https://lawsofux.com/von-restorff-effect/", type: "Guide" },
+          { title: "Material Interaction States", url: "https://m3.material.io/foundations/interaction-states", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Design a login screen with clear input labels, error messages, password visibility, and accessible spacing.",
+        type: "role",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman Forms", url: "https://www.nngroup.com/articles/web-form-design/", type: "Guide" },
+          { title: "Material Text Fields", url: "https://m3.material.io/components/text-fields/overview", type: "Guide" },
+          { title: "Apple Text Fields", url: "https://developer.apple.com/design/human-interface-guidelines/text-fields", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a complete light and dark mode color mapping for one profile screen.",
+        type: "role",
+        skillLamp: "Color Theory",
+        resources: [
+          { title: "Material Dark Theme", url: "https://m2.material.io/design/color/dark-theme.html", type: "Guide" },
+          { title: "Apple Dark Mode", url: "https://developer.apple.com/design/human-interface-guidelines/dark-mode", type: "Guide" },
+          { title: "ColorBox", url: "https://www.colorbox.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Improve readability on a content-heavy page by adjusting line height, width, size, and text hierarchy.",
+        type: "role",
+        skillLamp: "Typography",
+        resources: [
+          { title: "Material Typography", url: "https://m3.material.io/styles/typography/overview", type: "Guide" },
+          { title: "web.dev Typography", url: "https://web.dev/learn/design/typography", type: "Guide" },
+          { title: "Figma Text Properties", url: "https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design a settings page layout with sections, toggles, danger actions, and clear scan order.",
+        type: "role",
+        skillLamp: "Layout Design",
+        resources: [
+          { title: "Material Lists", url: "https://m3.material.io/components/lists/overview", type: "Guide" },
+          { title: "Apple Settings", url: "https://developer.apple.com/design/human-interface-guidelines/settings", type: "Guide" },
+          { title: "Figma Layout Guides", url: "https://help.figma.com/hc/en-us/articles/360040450513-Create-layout-guides", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Use Figma components and variants to build an input field with default, focused, filled, error, and disabled states.",
+        type: "role",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Variants", url: "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants", type: "Documentation" },
+          { title: "Figma Interactive Components", url: "https://help.figma.com/hc/en-us/articles/360061175334-Create-interactive-components-with-variants", type: "Documentation" },
+          { title: "Figma Auto Layout", url: "https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design reusable navigation components including sidebar, top bar, active state, and collapsed state.",
+        type: "role",
+        skillLamp: "Design Components",
+        resources: [
+          { title: "Material Navigation Drawer", url: "https://m3.material.io/components/navigation-drawer/overview", type: "Guide" },
+          { title: "Material Navigation Bar", url: "https://m3.material.io/components/navigation-bar/overview", type: "Guide" },
+          { title: "Apple Navigation", url: "https://developer.apple.com/design/human-interface-guidelines/navigation-bars", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design responsive breakpoints for a dashboard summary section across desktop, tablet, and mobile.",
+        type: "role",
+        skillLamp: "Responsive Design Basics",
+        resources: [
+          { title: "Material Window Size Classes", url: "https://m3.material.io/foundations/layout/applying-layout/window-size-classes", type: "Guide" },
+          { title: "MDN Media Queries", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries", type: "Documentation" },
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document component usage rules for buttons, input fields, cards, and navigation in a design system page.",
+        type: "role",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Design Systems Handbook", url: "https://www.designbetter.co/design-systems-handbook", type: "Guide" },
+          { title: "Atlassian Design System", url: "https://atlassian.design/", type: "Reference" },
+          { title: "Carbon Design System", url: "https://carbondesignsystem.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Redesign a table or list view so users can quickly compare status, dates, priorities, and actions.",
+        type: "role",
+        skillLamp: "Visual Hierarchy",
+        resources: [
+          { title: "Material Data Tables", url: "https://m2.material.io/components/data-tables", type: "Guide" },
+          { title: "Nielsen Norman Scanning Patterns", url: "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/", type: "Guide" },
+          { title: "Apple Tables", url: "https://developer.apple.com/design/human-interface-guidelines/components", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Create a checkout or booking flow screen set with clear steps, summaries, and confirmation state.",
+        type: "role",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman Checkout UX", url: "https://www.nngroup.com/articles/mobile-checkout-ux/", type: "Guide" },
+          { title: "Material Progress Indicators", url: "https://m3.material.io/components/progress-indicators/overview", type: "Guide" },
+          { title: "Material Dialogs", url: "https://m3.material.io/components/dialogs/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test a screen palette for accessibility and fix contrast failures without changing the brand direction.",
+        type: "role",
+        skillLamp: "Color Theory",
+        resources: [
+          { title: "WCAG Contrast Minimum", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html", type: "Standard" },
+          { title: "WebAIM Contrast Checker", url: "https://webaim.org/resources/contrastchecker/", type: "Tool" },
+          { title: "Stark Contrast Checker", url: "https://www.getstark.co/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a type hierarchy for data cards, empty states, alerts, and compact dashboard widgets.",
+        type: "role",
+        skillLamp: "Typography",
+        resources: [
+          { title: "Google Fonts Pairings", url: "https://fonts.google.com/knowledge/choosing_type/pairing_typefaces", type: "Guide" },
+          { title: "Material Typography", url: "https://m3.material.io/styles/typography/overview", type: "Guide" },
+          { title: "Figma Text Styles", url: "https://help.figma.com/hc/en-us/articles/360039956634-Explore-text-properties", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design an admin dashboard layout with filters, KPI cards, charts, tables, and action buttons.",
+        type: "role",
+        skillLamp: "Layout Design",
+        resources: [
+          { title: "Material Layout", url: "https://m3.material.io/foundations/layout/understanding-layout/overview", type: "Guide" },
+          { title: "Carbon Grid", url: "https://carbondesignsystem.com/elements/2x-grid/overview/", type: "Guide" },
+          { title: "Nielsen Norman Dashboard UX", url: "https://www.nngroup.com/articles/dashboards-preattentive/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build an interactive Figma prototype that links at least five screens with realistic navigation paths.",
+        type: "role",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" },
+          { title: "Figma Smart Animate", url: "https://help.figma.com/hc/en-us/articles/360039818874-Smart-animate-layers-between-frames", type: "Documentation" },
+          { title: "Figma Get Started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design a complete card component system with image cards, metric cards, action cards, and empty cards.",
+        type: "role",
+        skillLamp: "Design Components",
+        resources: [
+          { title: "Material Cards", url: "https://m3.material.io/components/cards/overview", type: "Guide" },
+          { title: "Apple Cards", url: "https://developer.apple.com/design/human-interface-guidelines/components", type: "Guide" },
+          { title: "Figma Components Guide", url: "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create mobile-first versions of a form, list, and dashboard using content priority rules.",
+        type: "role",
+        skillLamp: "Responsive Design Basics",
+        resources: [
+          { title: "Material Adaptive Design", url: "https://m3.material.io/foundations/adaptive-design/overview", type: "Guide" },
+          { title: "MDN Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design", type: "Documentation" },
+          { title: "Nielsen Norman Mobile UX", url: "https://www.nngroup.com/articles/mobile-ux/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create design tokens for color, spacing, radius, shadow, and type, then apply them to components.",
+        type: "role",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Design Tokens Community Group", url: "https://design-tokens.github.io/community-group/", type: "Reference" },
+          { title: "Figma Variables", url: "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma", type: "Documentation" },
+          { title: "Material Design Tokens", url: "https://m3.material.io/foundations/design-tokens/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Run a visual hierarchy review on your dashboard and document before-and-after improvements.",
+        type: "role",
+        skillLamp: "Visual Hierarchy",
+        resources: [
+          { title: "Nielsen Norman Visual Hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", type: "Guide" },
+          { title: "Laws of UX", url: "https://lawsofux.com/", type: "Reference" },
+          { title: "Material Interaction States", url: "https://m3.material.io/foundations/interaction-states", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Design high-fidelity onboarding screens with clear value, permissions, empty states, and completion feedback.",
+        type: "role",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman Onboarding", url: "https://www.nngroup.com/articles/mobile-app-onboarding/", type: "Guide" },
+          { title: "Material Empty States", url: "https://m3.material.io/foundations/content-design/overview", type: "Guide" },
+          { title: "Apple Onboarding", url: "https://developer.apple.com/design/human-interface-guidelines/onboarding", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a brand-aligned UI kit with accessible color usage for success, warning, error, and info states.",
+        type: "role",
+        skillLamp: "Color Theory",
+        resources: [
+          { title: "Material Color Roles", url: "https://m3.material.io/styles/color/roles", type: "Guide" },
+          { title: "WCAG Use of Color", url: "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html", type: "Standard" },
+          { title: "Adobe Color Accessibility Tools", url: "https://color.adobe.com/create/color-accessibility", type: "Tool" }
+        ]
+      },
+      {
+        title: "Refine typography for a polished case study page with captions, callouts, section headings, and metadata.",
+        type: "role",
+        skillLamp: "Typography",
+        resources: [
+          { title: "Practical Typography", url: "https://web.dev/learn/design/typography", type: "Guide" },
+          { title: "Google Fonts Knowledge", url: "https://fonts.google.com/knowledge", type: "Guide" },
+          { title: "Material Typography", url: "https://m3.material.io/styles/typography/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design a complex responsive product page with hero content, feature sections, pricing, and FAQ.",
+        type: "role",
+        skillLamp: "Layout Design",
+        resources: [
+          { title: "Figma Layout Guides", url: "https://help.figma.com/hc/en-us/articles/360040450513-Create-layout-guides", type: "Documentation" },
+          { title: "Material Layout", url: "https://m3.material.io/foundations/layout/understanding-layout/overview", type: "Guide" },
+          { title: "Nielsen Norman Scannability", url: "https://www.nngroup.com/articles/how-users-read-on-the-web/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use Figma libraries to publish reusable styles and components for another file to consume.",
+        type: "role",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Libraries", url: "https://help.figma.com/hc/en-us/articles/360041051154-Guide-to-libraries-in-Figma", type: "Documentation" },
+          { title: "Figma Components Guide", url: "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma", type: "Documentation" },
+          { title: "Figma Variables", url: "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design advanced component states for tabs, menus, tooltips, modals, and toast notifications.",
+        type: "role",
+        skillLamp: "Design Components",
+        resources: [
+          { title: "Material Tabs", url: "https://m3.material.io/components/tabs/overview", type: "Guide" },
+          { title: "Material Menus", url: "https://m3.material.io/components/menus/overview", type: "Guide" },
+          { title: "Material Snackbars", url: "https://m3.material.io/components/snackbar/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare responsive handoff notes that explain frame behavior, breakpoints, spacing, and component states.",
+        type: "role",
+        skillLamp: "Responsive Design Basics",
+        resources: [
+          { title: "Figma Dev Mode", url: "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode", type: "Documentation" },
+          { title: "Material Adaptive Design", url: "https://m3.material.io/foundations/adaptive-design/overview", type: "Guide" },
+          { title: "MDN Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Audit a small design system for naming consistency, missing states, token usage, and documentation gaps.",
+        type: "role",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Design Systems Handbook", url: "https://www.designbetter.co/design-systems-handbook", type: "Guide" },
+          { title: "Carbon Design System", url: "https://carbondesignsystem.com/", type: "Reference" },
+          { title: "Atlassian Design System", url: "https://atlassian.design/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a presentation slide that explains how hierarchy, color, type, and layout improved one screen.",
+        type: "role",
+        skillLamp: "UI Portfolio Building",
+        resources: [
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" },
+          { title: "Figma Slides", url: "https://www.figma.com/slides/", type: "Tool" },
+          { title: "Nielsen Norman UX Portfolios", url: "https://www.nngroup.com/articles/ux-design-portfolios/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Finalize a polished UI case study with problem, constraints, screen iterations, final design, and lessons learned.",
+        type: "role",
+        skillLamp: "UI Portfolio Building",
+        resources: [
+          { title: "Nielsen Norman UX Portfolios", url: "https://www.nngroup.com/articles/ux-design-portfolios/", type: "Guide" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" },
+          { title: "Adobe Portfolio", url: "https://portfolio.adobe.com/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Review all portfolio screens for alignment, spacing, contrast, accessibility, and consistent component usage.",
+        type: "role",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman Heuristic Evaluation", url: "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/", type: "Guide" },
+          { title: "WCAG Quick Reference", url: "https://www.w3.org/WAI/WCAG22/quickref/", type: "Standard" },
+          { title: "Material Accessibility", url: "https://m3.material.io/foundations/accessible-design/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a UI designer portfolio homepage with project cards, skills, role summary, and contact actions.",
+        type: "role",
+        skillLamp: "UI Portfolio Building",
+        resources: [
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" },
+          { title: "Dribbble Design Portfolio", url: "https://dribbble.com/resources", type: "Guide" },
+          { title: "Nielsen Norman UX Portfolios", url: "https://www.nngroup.com/articles/ux-design-portfolios/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a final Figma prototype link with clean page organization, named frames, and share permissions.",
+        type: "role",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Sharing", url: "https://help.figma.com/hc/en-us/articles/360040531773-Share-files-and-prototypes", type: "Documentation" },
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" },
+          { title: "Figma File Organization", url: "https://help.figma.com/hc/en-us/sections/360006050633-Manage-files-and-projects", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write design rationale for typography, color, layout, components, and responsive decisions.",
+        type: "role",
+        skillLamp: "Typography",
+        resources: [
+          { title: "Google Fonts Knowledge", url: "https://fonts.google.com/knowledge", type: "Guide" },
+          { title: "Material Typography", url: "https://m3.material.io/styles/typography/overview", type: "Guide" },
+          { title: "Practical Typography", url: "https://web.dev/learn/design/typography", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a handoff checklist for developers covering components, tokens, assets, interactions, and edge cases.",
+        type: "role",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Figma Dev Mode", url: "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode", type: "Documentation" },
+          { title: "Design Tokens Community Group", url: "https://design-tokens.github.io/community-group/", type: "Reference" },
+          { title: "Material Design Tokens", url: "https://m3.material.io/foundations/design-tokens/overview", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice a UI design interview explanation for one case study, focusing on decisions and tradeoffs.",
+        type: "role",
+        skillLamp: "UI Portfolio Building",
+        resources: [
+          { title: "Nielsen Norman UX Portfolios", url: "https://www.nngroup.com/articles/ux-design-portfolios/", type: "Guide" },
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a final responsive UI showcase with desktop, tablet, and mobile screens side by side.",
+        type: "role",
+        skillLamp: "Responsive Design Basics",
+        resources: [
+          { title: "Material Adaptive Design", url: "https://m3.material.io/foundations/adaptive-design/overview", type: "Guide" },
+          { title: "Figma Constraints", url: "https://help.figma.com/hc/en-us/articles/360039957734-Apply-constraints-to-define-how-layers-resize", type: "Documentation" },
+          { title: "MDN Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Package a job-ready UI designer portfolio with final screens, prototypes, case studies, and contact information.",
+        type: "role",
+        skillLamp: "UI Portfolio Building",
+        resources: [
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" },
+          { title: "Dribbble Resources", url: "https://dribbble.com/resources", type: "Guide" },
+          { title: "Adobe Portfolio", url: "https://portfolio.adobe.com/", type: "Tool" }
+        ]
+      }
+    ]
+  }
+};

@@ -1,0 +1,2465 @@
+﻿@using System.Globalization
+@using System.Text.Json
+@model DigitalTwinMVC.Models.StudentInputModel
+
+@{
+    var formOptions = ViewBag.FormOptions as Dictionary<string, List<string>> ?? new Dictionary<string, List<string>>();
+    var preferredRolesByCareerPath = ViewBag.PreferredRolesByCareerPath as Dictionary<string, List<string>> ?? new Dictionary<string, List<string>>();
+    var goals6MonthsByCareerPath = ViewBag.Goals6MonthsByCareerPath as Dictionary<string, List<string>> ?? new Dictionary<string, List<string>>();
+    var goals2YearsByCareerPath = ViewBag.Goals2YearsByCareerPath as Dictionary<string, List<string>> ?? new Dictionary<string, List<string>>();
+    ViewData["HideFooter"] = true;
+
+    IReadOnlyList<string> Options(string key) =>
+        formOptions.TryGetValue(key, out var values) ? values : Array.Empty<string>();
+
+    IEnumerable<string> WithNone(IEnumerable<string> values)
+    {
+        var output = values.Where(value => !string.IsNullOrWhiteSpace(value)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (!output.Any(value => string.Equals(value, "None", StringComparison.OrdinalIgnoreCase)))
+        {
+            output.Insert(0, "None");
+        }
+        return output;
+    }
+
+    bool IsSelected(string? current, string option) =>
+        string.Equals(current, option, StringComparison.Ordinal);
+
+    bool IsChecked(IEnumerable<string>? current, string option) =>
+        current?.Contains(option) == true;
+
+    bool IsBlockedCountryValue(string? value) =>
+        string.Equals(value?.Trim(), "Israel", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(value?.Trim(), "IL", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(value?.Trim(), "+972", StringComparison.OrdinalIgnoreCase)
+        || value?.Trim().StartsWith("+972", StringComparison.OrdinalIgnoreCase) == true;
+
+    var departments = Options("departments");
+    var academicYears = Options("academic_years");
+    var graduationYears = Options("graduation_years");
+    var courseOptions = WithNone(Options("course_titles"));
+    var certifications = WithNone(Options("certifications"));
+    var jobRoles = preferredRolesByCareerPath.Values.SelectMany(values => values).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(value => value).ToList();
+    var projectOptions = WithNone(Options("project_types"));
+    var interestsAndHobbiesOptions = WithNone(Options("career_paths").Concat(Options("industries")).Concat(Options("hobbies")));
+
+    var levels = new[] { "Low", "Medium", "High" };
+    var genderOptions = new[] { "Male", "Female" };
+    var hairStyles = new[] { "Short", "Medium", "Long", "Curly", "Wavy", "Straight", "Bald", "None" };
+    var hairColors = new[] { "Black", "Brown", "Blonde", "Red", "Gray", "White", "Other" };
+    var eyeColors = new[] { "Brown", "Black", "Blue", "Green", "Hazel", "Gray", "Other" };
+    var skinTones = new[] { "Very Light", "Light", "Medium", "Olive", "Brown", "Dark" };
+
+    var technicalSkillOptions = WithNone(Options("technical_skills"));
+
+    var softSkills = new[] { "Adaptability", "Analytical Thinking", "Communication", "Critical Thinking", "Leadership", "Presentation", "Problem Solving", "Project Management", "Teamwork", "Time Management", "None" };
+    var languages = new[]
+    {
+        "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Azerbaijani",
+        "Bengali", "Bosnian", "Bulgarian", "Burmese", "Catalan", "Chinese",
+        "Croatian", "Czech", "Danish", "Dutch", "English", "Estonian", "Finnish",
+        "French", "Georgian", "German", "Greek", "Gujarati", "Hausa", "Hebrew",
+        "Hindi", "Hungarian", "Icelandic", "Indonesian", "Italian", "Japanese",
+        "Kannada", "Kazakh", "Korean", "Kurdish", "Latvian", "Lithuanian",
+        "Malay", "Malayalam", "Marathi", "Nepali", "Norwegian", "Pashto",
+        "Persian", "Polish", "Portuguese", "Punjabi", "Romanian", "Russian",
+        "Serbian", "Sinhala", "Slovak", "Slovenian", "Somali", "Spanish",
+        "Swahili", "Swedish", "Tagalog", "Tamil", "Telugu", "Thai", "Turkish",
+        "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Yoruba", "Zulu"
+    };
+    var languageLevels = new[] { "Beginner", "Intermediate", "Advanced", "Fluent", "Native" };
+    var careerPaths = Options("career_paths");
+    var workTypes = Options("work_types");
+    var locations = Options("locations").Where(value => !IsBlockedCountryValue(value)).ToList();
+    var companyTypes = Options("company_types");
+    var learningPlatforms = Options("learning_platforms");
+    var learningStyles = Options("learning_styles");
+    var learningSpeeds = Options("learning_speeds");
+    var yesNo = new[] { "Yes", "No" };
+    var workExperienceLevels = new[] { "None", "Beginner", "Intermediate", "Advanced" };
+    var problemSolvingPreferences = new[] { "Individual", "Team-based", "Both" };
+    var goals6Months = Options("goal_6_months");
+    var goals2Years = Options("goal_2_years");
+    var isPhase0Edit = ViewBag.IsPhase0Edit as bool? == true || Model.ReturnToPhase0;
+    var isTwinEdit = ViewBag.IsTwinEdit as bool? == true || !string.IsNullOrWhiteSpace(Model.EditStudentId);
+    ViewData["Title"] = isTwinEdit ? "Edit My Digital Twin" : "Create My Digital Twin";
+    var headingText = isTwinEdit ? "Edit My Digital Twin" : "Create My Digital Twin";
+    var submitText = isPhase0Edit ? "Save Changes & Return to Phase 0" : isTwinEdit ? "Save Changes" : "Create My Digital Twin";
+    var lockedFieldWarning = ViewBag.LockedFieldWarning as string ?? "This option cannot be edited after creating your Digital Twin. Your roadmap was generated based on this data. To create a new roadmap, you must permanently delete your account and create a new one.";
+    var countries = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+        .Select(culture => new RegionInfo(culture.Name))
+        .GroupBy(region => region.TwoLetterISORegionName)
+        .Select(group => group.First())
+        .Where(region => region.TwoLetterISORegionName.Length == 2 && !IsBlockedCountryValue(region.TwoLetterISORegionName) && !IsBlockedCountryValue(region.EnglishName))
+        .OrderBy(region => region.EnglishName)
+        .Select(region => new { iso2 = region.TwoLetterISORegionName, name = region.EnglishName })
+        .ToList();
+    var countriesJson = JsonSerializer.Serialize(countries);
+    var preferredRolesJson = JsonSerializer.Serialize(preferredRolesByCareerPath);
+    var goals6MonthsJson = JsonSerializer.Serialize(goals6MonthsByCareerPath);
+    var goals2YearsJson = JsonSerializer.Serialize(goals2YearsByCareerPath);
+    var serverErrors = ViewData.ModelState
+        .Where(entry => entry.Value?.Errors.Count > 0)
+        .Select(entry => new
+        {
+            field = entry.Key,
+            messages = entry.Value!.Errors.Select(error => string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Please review this field." : error.ErrorMessage).ToList()
+        })
+        .ToList();
+    var serverErrorsJson = JsonSerializer.Serialize(serverErrors);
+
+    async Task RenderCheckboxGroup(string name, IEnumerable<string> options, IEnumerable<string>? selected, string reviewLabel, string? cssClass = null, bool skillCategory = false)
+    {
+        <div class="choice-grid @cssClass" data-required-group="@name" data-review-group="@name" data-review-label="@reviewLabel" data-skill-category="@(skillCategory ? "true" : "false")">
+            @foreach (var option in options)
+            {
+                var id = $"{name}_{Math.Abs(option.GetHashCode())}";
+                <label class="choice-pill @(string.Equals(option, "None", StringComparison.OrdinalIgnoreCase) ? "none-pill" : "")" for="@id">
+                    <input id="@id" type="checkbox" name="@name" value="@option" checked="@IsChecked(selected, option)" data-option-value="@option" />
+                    <span>@option</span>
+                </label>
+            }
+        </div>
+    }
+
+    async Task RenderSelect(string name, string label, IEnumerable<string> options, string? selected, string css = "col-md-6")
+    {
+        <div class="@css">
+            <label class="form-label" for="@name">@label</label>
+            <select name="@name" id="@name" class="form-select master-input" required data-review-field="@name" data-review-label="@label">
+                <option value="">Select @label</option>
+                @foreach (var option in options)
+                {
+                    <option value="@option" selected="@IsSelected(selected, option)">@option</option>
+                }
+            </select>
+        </div>
+    }
+
+    async Task RenderCountrySelect(string name, string codeName, string label, string? selected, string? selectedCode, string css = "col-md-6")
+    {
+        <div class="@css">
+            <label class="form-label" for="@name">@label</label>
+            <select name="@name" id="@name" class="form-select master-input country-select" required data-country-code-target="@codeName" data-review-field="@name" data-review-label="@label" data-review-section="Personal Information">
+                <option value="">Select @label</option>
+                @foreach (var country in countries)
+                {
+                    <option value="@country.name" data-iso2="@country.iso2" selected="@(IsSelected(selected, country.name) || string.Equals(selectedCode, country.iso2, StringComparison.OrdinalIgnoreCase))">@country.name</option>
+                }
+            </select>
+            <input type="hidden" name="@codeName" id="@codeName" value="@selectedCode" />
+            <span class="text-danger small" data-valmsg-for="@name"></span>
+        </div>
+    }
+
+    string LanguageLevelFor(string language) =>
+        Model.LanguageLevelsByLanguage.TryGetValue(language, out var level) ? level : "";
+}
+
+<div class="master-profile-page">
+    <div class="profile-heading">
+        <div>
+            <p class="profile-kicker">Digital Twin Student Portal</p>
+            <h1>@headingText</h1>
+        </div>
+        <div class="profile-status">
+            <span id="stepCounter">Step 1 of 13</span>
+            <strong id="stepTitle">Personal Information</strong>
+        </div>
+    </div>
+
+    <div asp-validation-summary="All" class="alert alert-danger validation-panel"></div>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="masterProfileForm" class="master-profile-form" data-phase0-edit="@(isPhase0Edit ? "true" : "false")" data-twin-edit="@(isTwinEdit ? "true" : "false")" novalidate>
+        @Html.AntiForgeryToken()
+        <input asp-for="StudentPhotoDataUrl" type="hidden" id="StudentPhotoDataUrl" />
+        <input asp-for="StudentPhotoFileName" type="hidden" id="StudentPhotoFileName" />
+        <input asp-for="StudentPhotoContentType" type="hidden" id="StudentPhotoContentType" />
+        <input asp-for="EditStudentId" type="hidden" id="EditStudentId" />
+        <input asp-for="EditField" type="hidden" id="EditField" />
+        <input asp-for="ReturnToPhase0" type="hidden" id="ReturnToPhase0" value="@(isPhase0Edit ? "true" : "false")" />
+
+        <aside class="step-rail" aria-label="Form steps">
+            <button type="button" class="step-dot active" data-step-target="0"><span>1</span>Personal Information</button>
+            <button type="button" class="step-dot" data-step-target="1"><span>2</span>Academic Basics</button>
+            <button type="button" class="step-dot" data-step-target="2"><span>3</span>Avatar Profile</button>
+            <button type="button" class="step-dot" data-step-target="3"><span>4</span>Academic Record</button>
+            <button type="button" class="step-dot" data-step-target="4"><span>5</span>Technical Skills</button>
+            <button type="button" class="step-dot" data-step-target="5"><span>6</span>Soft Skills</button>
+            <button type="button" class="step-dot" data-step-target="6"><span>7</span>Languages</button>
+            <button type="button" class="step-dot" data-step-target="7"><span>8</span>Learning</button>
+            <button type="button" class="step-dot" data-step-target="8"><span>9</span>Career</button>
+            <button type="button" class="step-dot" data-step-target="9"><span>10</span>Experience</button>
+            <button type="button" class="step-dot" data-step-target="10"><span>11</span>Goals</button>
+            <button type="button" class="step-dot" data-step-target="11"><span>12</span>Availability</button>
+            <button type="button" class="step-dot" data-step-target="12"><span>13</span>Review</button>
+        </aside>
+
+        <section class="step-card">
+            <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+            <div class="form-alert" id="formAlert" role="alert"></div>
+
+            <div class="form-step active" data-step-title="Personal Information">
+                <div class="section-head">
+                    <span>01</span>
+                    <div>
+                        <h2>Personal Information</h2>
+                    </div>
+                </div>
+                <div class="personal-layout">
+                    <div class="photo-panel">
+                        <label class="form-label" for="StudentPhoto">Student Photo</label>
+                        <label class="photo-upload-action" for="StudentPhoto">Choose Photo</label>
+                        <input asp-for="StudentPhoto" id="StudentPhoto" type="file" accept="image/*" class="master-input photo-file-input" data-review-field="StudentPhoto" data-review-label="Student Photo" data-review-section="Personal Information" />
+                        <div class="photo-preview" id="photoPreview">
+                            @if (!string.IsNullOrWhiteSpace(Model.StudentPhotoDataUrl))
+                            {
+                                <img src="@Model.StudentPhotoDataUrl" alt="Selected student photo preview" />
+                            }
+                            else
+                            {
+                                <span>Image preview</span>
+                            }
+                        </div>
+                        <span asp-validation-for="StudentPhoto" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="FullName">Full Name</label>
+                            <input asp-for="FullName" id="FullName" class="form-control master-input" required data-review-field="FullName" data-review-label="Full Name" data-review-section="Personal Information" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Email">Email</label>
+                            <input asp-for="Email" id="Email" type="email" class="form-control master-input" readonly data-review-field="Email" data-review-label="Email" data-review-section="Personal Information" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="DateOfBirth">Date of Birth</label>
+                            <input asp-for="DateOfBirth" id="DateOfBirth" type="date" class="form-control master-input" required data-review-field="DateOfBirth" data-review-label="Date of Birth" data-review-section="Personal Information" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Age">Age</label>
+                            <input id="Age" type="text" class="form-control master-input calculated-input" readonly data-review-field="Age" data-review-label="Age" data-review-section="Personal Information" aria-describedby="AgeHelp" />
+                            <span id="AgeHelp" class="field-hint">Calculated automatically from Date of Birth.</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Gender">Gender</label>
+                            <select name="Gender" id="Gender" class="form-select master-input" required data-review-field="Gender" data-review-label="Gender" data-review-section="Personal Information">
+                                <option value="">Select Gender</option>
+                                @foreach (var option in genderOptions)
+                                {
+                                    <option value="@option" selected="@IsSelected(Model.Gender, option)">@option</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="PlaceOfBirth">Place of Birth</label>
+                            <input asp-for="PlaceOfBirth" id="PlaceOfBirth" class="form-control master-input" required data-review-field="PlaceOfBirth" data-review-label="Place of Birth" data-review-section="Personal Information" />
+                            <span asp-validation-for="PlaceOfBirth" class="text-danger small"></span>
+                        </div>
+                        @{ await RenderCountrySelect(nameof(Model.CurrentResidence), nameof(Model.CurrentResidenceCode), "Current Residence", Model.CurrentResidence, Model.CurrentResidenceCode); }
+                        @{ await RenderCountrySelect(nameof(Model.Nationality), nameof(Model.NationalityCode), "Nationality", Model.Nationality, Model.NationalityCode); }
+                        <div class="col-md-6">
+                            <label class="form-label" for="PhoneLocalNumber">Phone Number</label>
+                            <div class="phone-field" data-phone-widget>
+                                <button type="button" class="phone-country-button" id="PhoneCountryButton" aria-haspopup="listbox" aria-expanded="false">
+                                    <strong data-phone-dial>@(string.IsNullOrWhiteSpace(Model.PhoneCountryDialCode) ? "+20" : Model.PhoneCountryDialCode)</strong>
+                                </button>
+                                <input id="PhoneLocalNumber" type="tel" inputmode="numeric" class="form-control master-input" required autocomplete="tel-national" data-review-field="PhoneNumber" data-review-label="Phone Number" data-review-section="Personal Information" />
+                                <input asp-for="PhoneNumber" id="PhoneNumber" type="hidden" data-review-field="PhoneNumber" data-review-label="Phone Number" data-review-section="Personal Information" />
+                                <input asp-for="PhoneCountryIso" id="PhoneCountryIso" type="hidden" value="@(string.IsNullOrWhiteSpace(Model.PhoneCountryIso) ? "EG" : Model.PhoneCountryIso)" />
+                                <input asp-for="PhoneCountryDialCode" id="PhoneCountryDialCode" type="hidden" value="@(string.IsNullOrWhiteSpace(Model.PhoneCountryDialCode) ? "+20" : Model.PhoneCountryDialCode)" />
+                                <div class="phone-country-panel" id="PhoneCountryPanel" hidden>
+                                    <input type="search" class="dropdown-search" id="PhoneCountrySearch" placeholder="Search countries" autocomplete="off" />
+                                    <div class="phone-country-list" id="PhoneCountryList" role="listbox"></div>
+                                </div>
+                            </div>
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label" for="Address">Address</label>
+                            <input asp-for="Address" id="Address" class="form-control master-input" required data-review-field="Address" data-review-label="Address" data-review-section="Personal Information" />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="CityGovernorate">City / Governorate</label>
+                            <input asp-for="CityGovernorate" id="CityGovernorate" class="form-control master-input" required data-review-field="CityGovernorate" data-review-label="City / Governorate" data-review-section="Personal Information" />
+                            <span asp-validation-for="CityGovernorate" class="text-danger small"></span>
+                        </div>
+                        @{ await RenderCountrySelect(nameof(Model.Country), nameof(Model.CountryCode), "Country", Model.Country, Model.CountryCode, "col-md-4"); }
+                        <div class="col-md-4">
+                            <label class="form-label" for="University">University</label>
+                            <input asp-for="University" id="University" class="form-control master-input" value="October 6th University" readonly data-review-field="University" data-review-label="University" data-review-section="Personal Information" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Academic Basics">
+                <div class="section-head">
+                    <span>02</span>
+                    <div>
+                        <h2>Academic Basics</h2>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    @{ await RenderSelect(nameof(Model.Department), "Department", departments, Model.Department); }
+                    @{ await RenderSelect(nameof(Model.AcademicYear), "Academic Year", academicYears, Model.AcademicYear); }
+                    <div class="col-md-6">
+                        <label class="form-label" for="GradYear">Graduation Year</label>
+                        <select asp-for="GradYear" id="GradYear" class="form-select master-input" required data-review-field="GradYear" data-review-label="Graduation Year">
+                            <option value="">Select Graduation Year</option>
+                            @foreach (var year in graduationYears)
+                            {
+                                <option value="@year" selected="@(Model.GradYear?.ToString() == year)">@year</option>
+                            }
+                        </select>
+                        <span asp-validation-for="GradYear" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="GPA">GPA</label>
+                        <input asp-for="GPA" id="GPA" type="number" min="0" max="4" step="0.01" class="form-control master-input" value="@(Model.GPA?.ToString("0.##", CultureInfo.InvariantCulture))" required data-review-field="GPA" data-review-label="GPA" />
+                        <span asp-validation-for="GPA" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Avatar & Physical Profile">
+                <div class="section-head">
+                    <span>03</span>
+                    <div>
+                        <h2>Avatar & Physical Profile</h2>
+                    </div>
+                </div>
+                <div class="avatar-layout single-column">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="HeightCm">Height (cm)</label>
+                            <div class="input-shell">
+                                <input asp-for="HeightCm" id="HeightCm" type="number" min="80" max="230" step="1" class="form-control master-input" required data-review-field="HeightCm" data-review-label="Height (cm)" />
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="WeightKg">Weight</label>
+                            <div class="input-shell">
+                                <input asp-for="WeightKg" id="WeightKg" type="number" min="1" step="0.1" class="form-control master-input" required data-review-field="WeightKg" data-review-label="Weight" />
+                                <span>kg</span>
+                            </div>
+                        </div>
+                        @{ await RenderSelect(nameof(Model.HairStyle), "Hair Style", hairStyles, Model.HairStyle, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.HairColor), "Hair Color", hairColors, Model.HairColor, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.EyeColor), "Eye Color", eyeColors, Model.EyeColor, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.SkinTone), "Skin Tone", skinTones, Model.SkinTone, "col-md-6"); }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Academic Record">
+                <div class="section-head">
+                    <span>04</span>
+                    <div>
+                        <h2>Academic Record</h2>
+                    </div>
+                </div>
+                <div class="stacked-fields">
+                    <div class="field-block">
+                        <label class="form-label">Completed Courses</label>
+                        @{ await RenderCheckboxGroup(nameof(Model.CompletedCourses), courseOptions, Model.CompletedCourses, "Completed Courses"); }
+                    </div>
+                    <div class="field-block">
+                        <label class="form-label">Favorite Subjects</label>
+                        @{ await RenderCheckboxGroup(nameof(Model.FavoriteSubjects), courseOptions, Model.FavoriteSubjects, "Favorite Subjects"); }
+                    </div>
+                    <div class="row g-3">
+                        @{ await RenderSelect(nameof(Model.AttendanceLevel), "Attendance Level", levels, Model.AttendanceLevel); }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Main Technical Skills">
+                <div class="section-head">
+                    <span>05</span>
+                    <div>
+                        <h2>Main Technical Skills</h2>
+                    </div>
+                </div>
+                <div class="field-block">
+                    <label class="form-label">Technical Skills</label>
+                    @{ await RenderCheckboxGroup(nameof(Model.ProgrammingLanguages), technicalSkillOptions, Model.ProgrammingLanguages, "Technical Skills", "technical-skills-grid", skillCategory: true); }
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Soft Skills">
+                <div class="section-head">
+                    <span>06</span>
+                    <div>
+                        <h2>Soft Skills</h2>
+                    </div>
+                </div>
+                <div class="field-block">
+                    <label class="form-label">Soft Skills</label>
+                    @{ await RenderCheckboxGroup(nameof(Model.SoftSkills), softSkills, Model.SoftSkills, "Soft Skills"); }
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Languages">
+                <div class="section-head">
+                    <span>07</span>
+                    <div>
+                        <h2>Languages</h2>
+                    </div>
+                </div>
+                <div class="field-block">
+                    <label class="form-label">Languages</label>
+                    @{ await RenderCheckboxGroup(nameof(Model.Languages), languages, Model.Languages, "Languages"); }
+                </div>
+                <div class="skill-level-panel language-level-panel">
+                    <h3>Language Levels</h3>
+                    <div class="skill-level-grid">
+                        @foreach (var language in languages)
+                        {
+                            var selectedLevel = LanguageLevelFor(language);
+                            <div class="skill-level-row" data-language-level-row="@language">
+                                <span>@language</span>
+                                <select name="LanguageLevelsByLanguage[@language]" class="form-select" data-language-level-for="@language" data-review-label="@language level">
+                                    <option value="">Select level</option>
+                                    @foreach (var level in languageLevels)
+                                    {
+                                        <option value="@level" selected="@IsSelected(selectedLevel, level)">@level</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Certifications & Learning">
+                <div class="section-head">
+                    <span>08</span>
+                    <div>
+                        <h2>Certifications & Learning</h2>
+                    </div>
+                </div>
+                <div class="stacked-fields">
+                    <div class="field-block">
+                        <label class="form-label">Certifications</label>
+                        @{ await RenderCheckboxGroup(nameof(Model.Certifications), certifications, Model.Certifications, "Certifications"); }
+                    </div>
+                    <div class="field-block">
+                        <label class="form-label">Preferred Learning Platforms</label>
+                        @{ await RenderCheckboxGroup(nameof(Model.PreferredLearningPlatforms), learningPlatforms, Model.PreferredLearningPlatforms, "Preferred Learning Platforms"); }
+                    </div>
+                    <div class="row g-3">
+                        @{ await RenderSelect(nameof(Model.LearningStyle), "Learning Style", learningStyles, Model.LearningStyle); }
+                        @{ await RenderSelect(nameof(Model.LearningSpeed), "Learning Speed", learningSpeeds, Model.LearningSpeed); }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Career Preferences">
+                <div class="section-head">
+                    <span>09</span>
+                    <div>
+                        <h2>Career Preferences</h2>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    @{ await RenderSelect(nameof(Model.DesiredCareerPath), "Career", careerPaths, Model.DesiredCareerPath, "col-md-6"); }
+                    @{ await RenderSelect(nameof(Model.PreferredWorkType), "Preferred Work Type", workTypes, Model.PreferredWorkType, "col-md-6"); }
+                    @{ await RenderSelect(nameof(Model.PreferredLocation), "Preferred Location", locations, Model.PreferredLocation, "col-md-6"); }
+                    @{ await RenderSelect(nameof(Model.PreferredCompanyType), "Preferred Company Type", companyTypes, Model.PreferredCompanyType, "col-md-6"); }
+                </div>
+                <div class="field-block mt-3">
+                    <label class="form-label" for="PreferredJobRoles">Direction</label>
+                    <select name="PreferredJobRoles" id="PreferredJobRoles" class="form-select master-input" required data-review-field="PreferredJobRoles" data-review-label="Direction">
+                        <option value="">Select Direction</option>
+                        @foreach (var option in jobRoles)
+                        {
+                            <option value="@option" selected="@IsChecked(Model.PreferredJobRoles, option)">@option</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Experience & Projects">
+                <div class="section-head">
+                    <span>10</span>
+                    <div>
+                        <h2>Experience & Projects</h2>
+                    </div>
+                </div>
+                <div class="field-block">
+                    <label class="form-label">Projects</label>
+                    @{ await RenderCheckboxGroup(nameof(Model.Projects), projectOptions, Model.Projects, "Projects"); }
+                </div>
+                <div class="row g-3 mt-1">
+                    @{ await RenderSelect(nameof(Model.InternshipExperience), "Internship Experience", yesNo, Model.InternshipExperience, "col-md-4"); }
+                    @{ await RenderSelect(nameof(Model.Volunteering), "Volunteering", yesNo, Model.Volunteering, "col-md-4"); }
+                    @{ await RenderSelect(nameof(Model.WorkExperienceLevel), "Work Experience Level", workExperienceLevels, Model.WorkExperienceLevel, "col-md-4"); }
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Personality, Interests & Goals">
+                <div class="section-head">
+                    <span>11</span>
+                    <div>
+                        <h2>Personality, Interests & Goals</h2>
+                    </div>
+                </div>
+                <div class="stacked-fields">
+                    <div class="field-block">
+                        <label class="form-label">Interests and Hobbies</label>
+                        @{ await RenderCheckboxGroup(nameof(Model.InterestsAndHobbies), interestsAndHobbiesOptions, Model.InterestsAndHobbies, "Interests and Hobbies"); }
+                    </div>
+                    <div class="row g-3">
+                        @{ await RenderSelect(nameof(Model.ProblemSolvingPreference), "Problem-Solving Preference", problemSolvingPreferences, Model.ProblemSolvingPreference, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.CreativityLevel), "Creativity Level", levels, Model.CreativityLevel, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.Goal6Months), "6-Month Goal", goals6Months, Model.Goal6Months, "col-md-6"); }
+                        @{ await RenderSelect(nameof(Model.Goal2Years), "2-Year Goal", goals2Years, Model.Goal2Years, "col-md-6"); }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Learning Availability">
+                <div class="section-head">
+                    <span>12</span>
+                    <div>
+                        <h2>Learning Availability</h2>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="DailyLearningHours">Daily Learning Hours</label>
+                        <input asp-for="DailyLearningHours" id="DailyLearningHours" type="number" min="1" max="24" step="1" class="form-control master-input" required data-review-field="DailyLearningHours" data-review-label="Daily Learning Hours" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="DaysPerWeek">Days per Week</label>
+                        <input asp-for="DaysPerWeek" id="DaysPerWeek" type="number" min="1" max="7" step="1" class="form-control master-input" required data-review-field="DaysPerWeek" data-review-label="Days per Week" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" data-step-title="Review & Submit">
+                <div class="section-head">
+                    <span>13</span>
+                    <div>
+                        <h2>Review & Submit</h2>
+                    </div>
+                </div>
+                <div class="review-sections" id="reviewGrid"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="backToFirstStep" class="btn btn-outline-secondary">Back to First Step</button>
+                <div class="action-group">
+                    <button type="button" class="btn btn-outline-primary" id="prevStep">Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextStep">Next</button>
+                    <button type="submit" class="btn btn-success" id="submitProfile">@submitText</button>
+                </div>
+            </div>
+        </section>
+    </form>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+    <div class="loading-card">
+        <div class="loading-ring"></div>
+        <strong id="loadingTitle">Saving results and generating AI pipeline...</strong>
+        <span id="loadingSubtitle">Please wait while your Digital Twin is created.</span>
+        <div class="loading-progress" id="loadingProgress" aria-label="Digital twin creation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="progressbar">
+            <span id="loadingProgressFill"></span>
+        </div>
+        <small id="loadingProgressValue">0%</small>
+    </div>
+</div>
+
+<style>
+    .master-profile-page {
+        padding: clamp(10px, 2vw, 22px);
+    }
+
+    .profile-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-end;
+        margin-bottom: 18px;
+    }
+
+    .profile-kicker {
+        margin: 0 0 6px;
+        color: var(--primary);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0;
+    }
+
+    .profile-heading h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 950;
+        letter-spacing: 0;
+        line-height: 1.06;
+    }
+
+    .profile-status {
+        min-width: min(250px, 100%);
+        border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+        border-radius: 8px;
+        background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 92%, var(--primary) 8%), var(--surface-soft));
+        padding: 12px 14px;
+        color: var(--text);
+        box-shadow: 0 16px 34px color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+
+    .profile-status span,
+    .profile-status strong {
+        display: block;
+    }
+
+    .profile-status span {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+    }
+
+    .profile-status strong {
+        margin-top: 3px;
+        font-size: 1rem;
+        font-weight: 900;
+    }
+
+    .validation-panel.validation-summary-valid,
+    .form-alert {
+        display: none;
+    }
+
+    .form-alert.show {
+        display: block;
+        margin-bottom: 14px;
+        border: 1px solid color-mix(in srgb, #ef4444 40%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, #ef4444 9%, var(--surface));
+        color: color-mix(in srgb, #ef4444 72%, var(--text));
+        padding: 11px 13px;
+        font-weight: 800;
+    }
+
+    .client-invalid,
+    .client-invalid-container .form-control,
+    .client-invalid-container .form-select,
+    .choice-grid.client-invalid {
+        border-color: color-mix(in srgb, #ef4444 72%, var(--border)) !important;
+        box-shadow: 0 0 0 3px color-mix(in srgb, #ef4444 16%, transparent) !important;
+    }
+
+    .client-validation-message {
+        margin-top: 7px;
+        color: color-mix(in srgb, #ef4444 78%, var(--text));
+        font-size: 0.82rem;
+        font-weight: 850;
+    }
+
+    .master-profile-form {
+        display: grid;
+        grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+    }
+
+    .step-rail {
+        position: sticky;
+        top: 16px;
+        display: grid;
+        gap: 7px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        padding: 10px;
+    }
+
+    .step-dot {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 8px;
+        align-items: center;
+        width: 100%;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        padding: 7px;
+        text-align: left;
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.25;
+    }
+
+    .step-dot span {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 950;
+    }
+
+    .step-dot.active,
+    .step-dot.done {
+        border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+        color: var(--text);
+    }
+
+    .step-dot.active span {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .step-dot.done span {
+        background: #20b486;
+        color: #fff;
+    }
+
+    .step-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface) 96%, transparent);
+        box-shadow: 0 22px 50px rgba(13, 30, 80, 0.08);
+        padding: clamp(16px, 3vw, 28px);
+    }
+
+    .progress-track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--border) 56%, var(--surface-soft));
+        margin-bottom: 18px;
+    }
+
+    .progress-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 8px;
+        background: linear-gradient(90deg, var(--primary), #20b486 58%, #f59e0b);
+        transition: width 0.24s ease;
+    }
+
+    .form-step {
+        display: none;
+    }
+
+    .form-step.active {
+        display: block;
+        animation: stepIn 0.22s ease both;
+    }
+
+    .section-head {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+    }
+
+    .section-head span {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--primary) 16%, var(--surface-soft));
+        color: var(--primary);
+        font-weight: 950;
+    }
+
+    .section-head h2 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+        font-weight: 950;
+        letter-spacing: 0;
+    }
+
+    .form-label {
+        color: var(--text);
+        font-weight: 850;
+        margin-bottom: 7px;
+    }
+
+    .master-profile-page .form-control,
+    .master-profile-page .form-select {
+        min-height: 44px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--text);
+        font-weight: 650;
+    }
+
+    .master-profile-page .form-control:focus,
+    .master-profile-page .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+
+    .master-profile-page input[type="date"] {
+        color-scheme: light dark;
+        padding-right: 12px;
+    }
+
+    .master-profile-page input[type="date"]::-webkit-calendar-picker-indicator {
+        width: 24px;
+        height: 24px;
+        padding: 6px;
+        border-radius: 8px;
+        background-color: color-mix(in srgb, var(--primary) 14%, var(--surface));
+        cursor: pointer;
+        filter: saturate(1.15);
+    }
+
+    .field-hint {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: .78rem;
+        font-weight: 750;
+    }
+
+    .calculated-input[readonly] {
+        background: color-mix(in srgb, var(--primary) 8%, var(--surface-soft));
+    }
+
+    .custom-select {
+        position: relative;
+    }
+
+    .custom-select select {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .custom-select-button,
+    .phone-country-button {
+        width: 100%;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        color: var(--text);
+        padding: 8px 12px;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .custom-select-button:hover,
+    .phone-country-button:hover {
+        border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+
+    .custom-select-value {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .country-flag-icon {
+        width: 24px;
+        height: 18px;
+        flex: 0 0 auto;
+        border-radius: 3px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent);
+        background: var(--surface-soft);
+    }
+
+    .custom-select-panel,
+    .phone-country-panel {
+        position: absolute;
+        z-index: 50;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 24px 52px rgba(13, 30, 80, .18);
+        padding: 10px;
+    }
+
+    .dropdown-search,
+    .choice-search {
+        width: 100%;
+        min-height: 40px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        color: var(--text);
+        padding: 8px 10px;
+        font-weight: 750;
+    }
+
+    .custom-select-options,
+    .phone-country-list {
+        display: grid;
+        gap: 4px;
+        max-height: 260px;
+        overflow-y: auto;
+        margin-top: 8px;
+    }
+
+    .custom-option,
+    .phone-country-option {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        padding: 8px 9px;
+        font-weight: 750;
+        text-align: left;
+    }
+
+    .custom-option:hover,
+    .custom-option.active,
+    .phone-country-option:hover,
+    .phone-country-option.active {
+        background: color-mix(in srgb, var(--primary) 12%, var(--surface-soft));
+        color: var(--primary);
+    }
+
+    .phone-field {
+        position: relative;
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .phone-country-button {
+        justify-content: center;
+    }
+
+    .phone-country-panel {
+        right: auto;
+        width: min(420px, calc(100vw - 32px));
+    }
+
+    .input-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-soft);
+    }
+
+    .input-shell .form-control {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .input-shell span {
+        padding-right: 12px;
+        color: var(--muted);
+        font-weight: 850;
+    }
+
+    .field-highlight,
+    .field-highlight .form-control,
+    .field-highlight .form-select,
+    .field-highlight.choice-grid,
+    .field-highlight.field-block {
+        border-color: color-mix(in srgb, var(--primary) 68%, #f59e0b) !important;
+        box-shadow: 0 0 0 4px color-mix(in srgb, #f59e0b 22%, transparent) !important;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .roadmap-locked {
+        opacity: .72;
+        cursor: not-allowed !important;
+    }
+
+    .roadmap-locked input,
+    .roadmap-locked select,
+    input.roadmap-locked,
+    select.roadmap-locked {
+        cursor: not-allowed !important;
+    }
+
+    .personal-layout,
+    .avatar-layout {
+        display: grid;
+        grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .avatar-layout.single-column {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-panel {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface-soft) 76%, var(--surface));
+        padding: 14px;
+    }
+
+    .photo-file-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+
+    .photo-upload-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        margin-top: 8px;
+        border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+        color: var(--primary);
+        cursor: pointer;
+        font-weight: 900;
+        padding: 8px 12px;
+    }
+
+    .photo-preview {
+        display: grid;
+        place-items: center;
+        min-height: 250px;
+        margin-top: 12px;
+        border: 1px dashed color-mix(in srgb, var(--primary) 35%, var(--border));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface) 80%, var(--surface-soft));
+        color: var(--muted);
+        font-weight: 800;
+        overflow: hidden;
+    }
+
+    .photo-preview img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .stacked-fields,
+    .skill-groups {
+        display: grid;
+        gap: 16px;
+    }
+
+    .field-block {
+        border: 1px solid color-mix(in srgb, var(--border) 82%, var(--primary));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface-soft) 58%, var(--surface));
+        padding: 14px;
+    }
+
+    .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 9px;
+        max-height: 280px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .choice-pill {
+        position: relative;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .choice-pill:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+    }
+
+    .choice-pill input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .choice-pill span {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .choice-pill:has(input:checked) {
+        border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+        background: color-mix(in srgb, var(--primary) 13%, var(--surface));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .choice-pill.none-pill:has(input:checked) {
+        border-color: color-mix(in srgb, #f59e0b 55%, var(--border));
+        background: color-mix(in srgb, #f59e0b 13%, var(--surface));
+    }
+
+    .skill-level-panel {
+        margin-top: 18px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 14px;
+    }
+
+    .skill-level-panel h3 {
+        margin: 0 0 12px;
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 950;
+    }
+
+    .skill-level-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 10px;
+    }
+
+    .skill-level-row {
+        display: none;
+        grid-template-columns: minmax(0, 1fr) 150px;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        padding: 9px;
+    }
+
+    .skill-level-row.visible {
+        display: grid;
+    }
+
+    .skill-level-row span {
+        min-width: 0;
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 850;
+        overflow-wrap: anywhere;
+    }
+
+    .review-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+    }
+
+    .review-sections {
+        display: grid;
+        gap: 18px;
+    }
+
+    .review-section {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .review-section h3 {
+        margin: 0;
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 950;
+    }
+
+    .review-item {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--surface-soft) 70%, var(--surface));
+        padding: 12px;
+    }
+
+    .review-item strong {
+        display: block;
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0;
+    }
+
+    .review-item span {
+        display: block;
+        margin-top: 5px;
+        color: var(--text);
+        font-weight: 800;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .review-photo {
+        grid-row: span 2;
+        min-height: 280px;
+    }
+
+    .review-photo img {
+        display: block;
+        width: 100%;
+        height: 230px;
+        margin-top: 10px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+    }
+
+    .action-group {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .form-actions .btn {
+        min-height: 44px;
+        border-radius: 8px;
+        font-weight: 900;
+        padding-inline: 18px;
+    }
+
+    #submitProfile {
+        display: none;
+    }
+
+    .loading-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 4000;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(9, 17, 32, 0.62);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .loading-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .loading-card {
+        width: min(420px, 100%);
+        border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        padding: 26px;
+        text-align: center;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .loading-card strong,
+    .loading-card span {
+        display: block;
+    }
+
+    .loading-card strong {
+        margin-top: 14px;
+        font-size: 1.2rem;
+        font-weight: 950;
+    }
+
+    .loading-card span {
+        margin-top: 6px;
+        color: var(--muted);
+        font-weight: 750;
+    }
+
+    .loading-ring {
+        width: 54px;
+        height: 54px;
+        margin: 0 auto;
+        border: 5px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    .loading-progress {
+        height: 8px;
+        margin-top: 18px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--primary) 12%, var(--border));
+    }
+
+    .loading-progress span {
+        display: block;
+        width: var(--loading-progress, 0%);
+        height: 100%;
+        margin: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--primary), var(--success));
+        transition: width 0.7s ease;
+    }
+
+    .loading-card small {
+        display: block;
+        margin-top: 8px;
+        color: var(--primary);
+        font-weight: 950;
+    }
+
+    @@keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    @@keyframes stepIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @@media (max-width: 992px) {
+        .master-profile-form {
+            grid-template-columns: 1fr;
+        }
+
+        .step-rail {
+            position: relative;
+            top: 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .personal-layout,
+        .avatar-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .profile-heading,
+        .form-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .action-group,
+        .action-group .btn,
+        .form-actions > .btn {
+            width: 100%;
+        }
+
+        .step-rail {
+            grid-template-columns: 1fr;
+        }
+
+        .choice-grid,
+        .skill-level-grid,
+        .review-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .skill-level-row {
+            grid-template-columns: 1fr;
+        }
+
+        .phone-field {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const form = document.getElementById("masterProfileForm");
+            const steps = Array.from(document.querySelectorAll(".form-step"));
+            const dots = Array.from(document.querySelectorAll(".step-dot"));
+            const prevButton = document.getElementById("prevStep");
+            const nextButton = document.getElementById("nextStep");
+            const submitButton = document.getElementById("submitProfile");
+            const stepCounter = document.getElementById("stepCounter");
+            const stepTitle = document.getElementById("stepTitle");
+            const progressFill = document.getElementById("progressFill");
+            const alertBox = document.getElementById("formAlert");
+            const reviewGrid = document.getElementById("reviewGrid");
+            const photoInput = document.getElementById("StudentPhoto");
+            const photoData = document.getElementById("StudentPhotoDataUrl");
+            const photoFileName = document.getElementById("StudentPhotoFileName");
+            const photoContentType = document.getElementById("StudentPhotoContentType");
+            const photoPreview = document.getElementById("photoPreview");
+            const loadingOverlay = document.getElementById("loadingOverlay");
+            const dateOfBirthInput = document.getElementById("DateOfBirth");
+            const ageInput = document.getElementById("Age");
+            const phoneLocalInput = document.getElementById("PhoneLocalNumber");
+            const phoneNumberInput = document.getElementById("PhoneNumber");
+            const phoneCountryIsoInput = document.getElementById("PhoneCountryIso");
+            const phoneCountryDialInput = document.getElementById("PhoneCountryDialCode");
+            const loadingTitle = document.getElementById("loadingTitle");
+            const loadingSubtitle = document.getElementById("loadingSubtitle");
+            const loadingProgress = document.getElementById("loadingProgress");
+            const loadingProgressFill = document.getElementById("loadingProgressFill");
+            const loadingProgressValue = document.getElementById("loadingProgressValue");
+            let loadingProgressTimer = null;
+            const isPhase0Edit = form.dataset.phase0Edit === "true";
+            const isTwinEdit = form.dataset.twinEdit === "true";
+            const lockedFieldWarning = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(lockedFieldWarning));
+            const reviewLockMessage = "Please complete all required sections before reviewing your information.";
+            const countries = @Html.Raw(countriesJson);
+            const preferredRolesByCareerPath = @Html.Raw(preferredRolesJson);
+            const goals6MonthsByCareerPath = @Html.Raw(goals6MonthsJson);
+            const goals2YearsByCareerPath = @Html.Raw(goals2YearsJson);
+            const serverErrors = @Html.Raw(serverErrorsJson);
+            const searchableSelectIds = new Set(["CurrentResidence", "Nationality", "Country", "PreferredLocation"]);
+            const dialCodeByIso = {
+                AF:"+93", AL:"+355", DZ:"+213", AS:"+1", AD:"+376", AO:"+244", AI:"+1", AG:"+1", AR:"+54", AM:"+374", AW:"+297", AU:"+61", AT:"+43", AZ:"+994",
+                BS:"+1", BH:"+973", BD:"+880", BB:"+1", BY:"+375", BE:"+32", BZ:"+501", BJ:"+229", BM:"+1", BT:"+975", BO:"+591", BA:"+387", BW:"+267", BR:"+55", IO:"+246", BN:"+673", BG:"+359", BF:"+226", BI:"+257",
+                KH:"+855", CM:"+237", CA:"+1", CV:"+238", KY:"+1", CF:"+236", TD:"+235", CL:"+56", CN:"+86", CX:"+61", CC:"+61", CO:"+57", KM:"+269", CD:"+243", CG:"+242", CK:"+682", CR:"+506", CI:"+225", HR:"+385", CU:"+53", CY:"+357", CZ:"+420",
+                DK:"+45", DJ:"+253", DM:"+1", DO:"+1", EC:"+593", EG:"+20", SV:"+503", GQ:"+240", ER:"+291", EE:"+372", SZ:"+268", ET:"+251",
+                FK:"+500", FO:"+298", FJ:"+679", FI:"+358", FR:"+33", GF:"+594", PF:"+689", GA:"+241", GM:"+220", GE:"+995", DE:"+49", GH:"+233", GI:"+350", GR:"+30", GL:"+299", GD:"+1", GP:"+590", GU:"+1", GT:"+502", GG:"+44", GN:"+224", GW:"+245", GY:"+592",
+                HT:"+509", HN:"+504", HK:"+852", HU:"+36", IS:"+354", IN:"+91", ID:"+62", IR:"+98", IQ:"+964", IE:"+353", IM:"+44", IT:"+39",
+                JM:"+1", JP:"+81", JE:"+44", JO:"+962", KZ:"+7", KE:"+254", KI:"+686", KP:"+850", KR:"+82", KW:"+965", KG:"+996",
+                LA:"+856", LV:"+371", LB:"+961", LS:"+266", LR:"+231", LY:"+218", LI:"+423", LT:"+370", LU:"+352",
+                MO:"+853", MG:"+261", MW:"+265", MY:"+60", MV:"+960", ML:"+223", MT:"+356", MH:"+692", MQ:"+596", MR:"+222", MU:"+230", YT:"+262", MX:"+52", FM:"+691", MD:"+373", MC:"+377", MN:"+976", ME:"+382", MS:"+1", MA:"+212", MZ:"+258", MM:"+95",
+                NA:"+264", NR:"+674", NP:"+977", NL:"+31", NC:"+687", NZ:"+64", NI:"+505", NE:"+227", NG:"+234", NU:"+683", NF:"+672", MK:"+389", MP:"+1", NO:"+47",
+                OM:"+968", PK:"+92", PW:"+680", PS:"+970", PA:"+507", PG:"+675", PY:"+595", PE:"+51", PH:"+63", PL:"+48", PT:"+351", PR:"+1",
+                QA:"+974", RE:"+262", RO:"+40", RU:"+7", RW:"+250",
+                BL:"+590", SH:"+290", KN:"+1", LC:"+1", MF:"+590", PM:"+508", VC:"+1", WS:"+685", SM:"+378", ST:"+239", SA:"+966", SN:"+221", RS:"+381", SC:"+248", SL:"+232", SG:"+65", SX:"+1", SK:"+421", SI:"+386", SB:"+677", SO:"+252", ZA:"+27", SS:"+211", ES:"+34", LK:"+94", SD:"+249", SR:"+597", SJ:"+47", SE:"+46", CH:"+41", SY:"+963",
+                TW:"+886", TJ:"+992", TZ:"+255", TH:"+66", TL:"+670", TG:"+228", TK:"+690", TO:"+676", TT:"+1", TN:"+216", TR:"+90", TM:"+993", TC:"+1", TV:"+688",
+                UG:"+256", UA:"+380", AE:"+971", GB:"+44", US:"+1", UY:"+598", UZ:"+998", VU:"+678", VA:"+39", VE:"+58", VN:"+84", VG:"+1", VI:"+1",
+                WF:"+681", EH:"+212", YE:"+967", ZM:"+260", ZW:"+263"
+            };
+            const lockedFields = new Set([
+                "Email", "University",
+                "Department", "AcademicYear", "GradYear", "GPA",
+                "ProgrammingLanguages",
+                "SoftSkills", "Languages", "Certifications", "PreferredLearningPlatforms",
+                "LearningStyle", "LearningSpeed", "DesiredCareerPath", "PreferredJobRoles",
+                "PreferredWorkType", "PreferredLocation", "PreferredCompanyType", "Projects",
+                "InternshipExperience", "Volunteering", "WorkExperienceLevel", "InterestsAndHobbies",
+                "ProblemSolvingPreference", "CreativityLevel", "Goal6Months",
+                "Goal2Years", "DailyLearningHours", "DaysPerWeek"
+            ]);
+            let currentStep = 0;
+            const completedSteps = new Set();
+            const stepByServerField = new Map([
+                ["StudentPhoto", 0], ["StudentPhotoDataUrl", 0], ["FullName", 0], ["DateOfBirth", 0], ["Gender", 0],
+                ["PlaceOfBirth", 0], ["CurrentResidence", 0], ["Nationality", 0], ["PhoneNumber", 0], ["PhoneCountryIso", 0],
+                ["PhoneCountryDialCode", 0], ["Address", 0], ["CityGovernorate", 0], ["Country", 0],
+                ["Department", 1], ["AcademicYear", 1], ["GradYear", 1], ["GPA", 1],
+                ["HeightCm", 2], ["WeightKg", 2], ["HairStyle", 2], ["HairColor", 2], ["EyeColor", 2], ["SkinTone", 2],
+                ["CompletedCourses", 3], ["FavoriteSubjects", 3], ["AttendanceLevel", 3],
+                ["ProgrammingLanguages", 4], ["SelectedTechnicalSkills", 4],
+                ["SoftSkills", 5],
+                ["Languages", 6], ["LanguageLevelsByLanguage", 6],
+                ["Certifications", 7], ["PreferredLearningPlatforms", 7], ["LearningStyle", 7], ["LearningSpeed", 7],
+                ["DesiredCareerPath", 8], ["PreferredWorkType", 8], ["PreferredLocation", 8], ["PreferredCompanyType", 8], ["PreferredJobRoles", 8],
+                ["Projects", 9], ["InternshipExperience", 9], ["Volunteering", 9], ["WorkExperienceLevel", 9],
+                ["InterestsAndHobbies", 10], ["ProblemSolvingPreference", 10], ["CreativityLevel", 10], ["Goal6Months", 10], ["Goal2Years", 10],
+                ["DailyLearningHours", 11], ["DaysPerWeek", 11]
+            ]);
+
+            function showAlert(message) {
+                alertBox.textContent = message;
+                alertBox.classList.add("show");
+            }
+
+            function clearAlert() {
+                alertBox.textContent = "";
+                alertBox.classList.remove("show");
+            }
+
+            function validationContainer(target) {
+                return target.closest?.(".photo-panel, .field-block, .col-md-12, .col-md-6, .col-md-4, .col-md-3")
+                    || target.parentElement
+                    || target;
+            }
+
+            function clearValidation(scope = document) {
+                scope.querySelectorAll(".client-validation-message").forEach(message => message.remove());
+                scope.querySelectorAll(".client-invalid").forEach(element => element.classList.remove("client-invalid"));
+                scope.querySelectorAll(".client-invalid-container").forEach(element => element.classList.remove("client-invalid-container"));
+            }
+
+            function clearValidationFor(target) {
+                const container = validationContainer(target);
+                container.querySelectorAll(".client-validation-message").forEach(message => message.remove());
+                container.querySelectorAll(".client-invalid").forEach(element => element.classList.remove("client-invalid"));
+                container.classList.remove("client-invalid-container");
+                target.classList?.remove("client-invalid");
+            }
+
+            function validationError(target, message) {
+                return { target, message };
+            }
+
+            function showValidationError(error) {
+                if (!error) return;
+                showAlert(error.message);
+                const target = error.target;
+                const container = validationContainer(target);
+                clearValidationFor(target);
+                target.classList?.add("client-invalid");
+                container.classList.add("client-invalid-container");
+
+                const message = document.createElement("div");
+                message.className = "client-validation-message";
+                message.textContent = error.message;
+                container.appendChild(message);
+
+                container.scrollIntoView({ behavior: "smooth", block: "center" });
+                const focusTarget = target.closest?.(".custom-select")?.querySelector(".custom-select-button") || target;
+                if (typeof focusTarget.focus === "function" && !focusTarget.matches?.("[readonly], [aria-disabled='true']")) {
+                    setTimeout(() => focusTarget.focus({ preventScroll: true }), 220);
+                }
+            }
+
+            function reviewStepIndex() {
+                return steps.length - 1;
+            }
+
+            function canOpenReview() {
+                for (let stepIndex = 0; stepIndex < reviewStepIndex(); stepIndex++) {
+                    if (validateStep(stepIndex, { silent: true })) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function setStep(index) {
+                const requestedStep = Math.max(0, Math.min(steps.length - 1, index));
+                if (requestedStep === reviewStepIndex() && !canOpenReview()) {
+                    showAlert(reviewLockMessage);
+                    return;
+                }
+                updateCompletedSteps();
+                currentStep = requestedStep;
+                steps.forEach((step, stepIndex) => step.classList.toggle("active", stepIndex === currentStep));
+                dots.forEach((dot, dotIndex) => {
+                    dot.classList.toggle("active", dotIndex === currentStep);
+                    dot.classList.toggle("done", dotIndex < currentStep || completedSteps.has(dotIndex));
+                });
+                stepCounter.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+                stepTitle.textContent = steps[currentStep].dataset.stepTitle || "";
+                progressFill.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+                prevButton.style.display = currentStep === 0 ? "none" : "inline-flex";
+                nextButton.style.display = currentStep === steps.length - 1 ? "none" : "inline-flex";
+                submitButton.style.display = (isPhase0Edit || isTwinEdit || currentStep === steps.length - 1) ? "inline-flex" : "none";
+                if (currentStep === reviewStepIndex()) {
+                    buildReview();
+                }
+                clearAlert();
+            }
+
+            function fieldLabel(field) {
+                return field.dataset.reviewLabel || field.getAttribute("name") || field.id || "Field";
+            }
+
+            function validateField(field) {
+                if (field.type === "hidden") return true;
+                if (field.id === "StudentPhoto") {
+                    return !field.required || Boolean(field.files.length || photoData.value.trim());
+                }
+                if (!field.required) return true;
+                return String(field.value || "").trim() !== "";
+            }
+
+            function isPastDateValue(value) {
+                if (!value) return false;
+                const date = new Date(`${value}T00:00:00`);
+                if (Number.isNaN(date.getTime())) return false;
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                return date < today;
+            }
+
+            function validatePersonalRequired(step) {
+                if (photoInput && step.contains(photoInput) && !photoInput.files.length && !photoData.value.trim()) {
+                    return validationError(photoInput, "Please upload an image.");
+                }
+
+                if (dateOfBirthInput && step.contains(dateOfBirthInput)) {
+                    if (!dateOfBirthInput.value.trim()) {
+                        return validationError(dateOfBirthInput, "Please enter your Date of Birth.");
+                    }
+
+                    if (!isPastDateValue(dateOfBirthInput.value)) {
+                        return validationError(dateOfBirthInput, "Date must be in the past.");
+                    }
+                }
+
+                return null;
+            }
+
+            function formatCountryOption(option) {
+                return (option.textContent || "").trim();
+            }
+
+            function countryFlagUrl(iso) {
+                const code = String(iso || "").trim().toLowerCase();
+                return code.length === 2 ? `https://flagcdn.com/w40/${code}.png` : "";
+            }
+
+            function renderOptionContent(container, option, select) {
+                container.textContent = "";
+                const label = option?.textContent || `Select ${select.dataset.reviewLabel || "option"}`;
+                const iso = option?.dataset.iso2 || "";
+                if (select.id === "Country" && option?.value && countryFlagUrl(iso)) {
+                    const image = document.createElement("img");
+                    image.className = "country-flag-icon";
+                    image.src = countryFlagUrl(iso);
+                    image.alt = `${label} flag`;
+                    image.loading = "lazy";
+                    container.appendChild(image);
+                }
+
+                const text = document.createElement("span");
+                text.textContent = label;
+                container.appendChild(text);
+            }
+
+            function enhanceSelect(select) {
+                if (!select || select.dataset.enhanced === "true") return;
+                select.dataset.enhanced = "true";
+                const searchable = searchableSelectIds.has(select.id);
+                const wrapper = document.createElement("div");
+                wrapper.className = "custom-select";
+                select.parentNode.insertBefore(wrapper, select);
+                wrapper.appendChild(select);
+
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "custom-select-button";
+                button.setAttribute("aria-haspopup", "listbox");
+                button.setAttribute("aria-expanded", "false");
+                button.innerHTML = `<span class="custom-select-value"></span><span aria-hidden="true">v</span>`;
+
+                const panel = document.createElement("div");
+                panel.className = "custom-select-panel";
+                panel.hidden = true;
+
+                const search = searchable ? document.createElement("input") : null;
+                if (search) {
+                    search.type = "search";
+                    search.className = "dropdown-search";
+                    search.placeholder = "Search";
+                    search.autocomplete = "off";
+                }
+
+                const optionsBox = document.createElement("div");
+                optionsBox.className = "custom-select-options";
+                optionsBox.setAttribute("role", "listbox");
+
+                wrapper.appendChild(button);
+                wrapper.appendChild(panel);
+                if (search) {
+                    panel.appendChild(search);
+                }
+                panel.appendChild(optionsBox);
+
+                function syncButton() {
+                    const selected = select.selectedOptions[0];
+                    renderOptionContent(button.querySelector(".custom-select-value"), selected, select);
+                }
+
+                function renderOptions() {
+                    const query = search ? search.value.trim().toLowerCase() : "";
+                    optionsBox.innerHTML = "";
+                    Array.from(select.options).forEach(option => {
+                        if (!option.value || option.disabled || option.hidden) return;
+                        const text = formatCountryOption(option);
+                        if (query && !text.toLowerCase().includes(query)) return;
+                        const item = document.createElement("button");
+                        item.type = "button";
+                        item.className = `custom-option${option.selected ? " active" : ""}`;
+                        renderOptionContent(item, option, select);
+                        item.addEventListener("click", () => {
+                            select.value = option.value;
+                            select.dispatchEvent(new Event("change", { bubbles: true }));
+                            panel.hidden = true;
+                            button.setAttribute("aria-expanded", "false");
+                            syncButton();
+                        });
+                        optionsBox.appendChild(item);
+                    });
+                }
+
+                button.addEventListener("click", () => {
+                    panel.hidden = !panel.hidden;
+                    button.setAttribute("aria-expanded", String(!panel.hidden));
+                    if (!panel.hidden) {
+                        if (search) search.value = "";
+                        renderOptions();
+                        if (search) {
+                            setTimeout(() => search.focus(), 40);
+                        }
+                    }
+                });
+                search?.addEventListener("input", renderOptions);
+                select.addEventListener("change", () => {
+                    const codeTarget = select.dataset.countryCodeTarget;
+                    if (codeTarget) {
+                        const hidden = document.getElementById(codeTarget);
+                        if (hidden) hidden.value = select.selectedOptions[0]?.dataset.iso2 || "";
+                    }
+                    syncButton();
+                    renderOptions();
+                });
+                document.addEventListener("click", event => {
+                    if (!wrapper.contains(event.target)) {
+                        panel.hidden = true;
+                        button.setAttribute("aria-expanded", "false");
+                    }
+                });
+                syncButton();
+                renderOptions();
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+
+            function addChoiceSearches() {
+                document.querySelectorAll("[data-required-group]").forEach(group => {
+                    if (!["Languages", "ProgrammingLanguages"].includes(group.dataset.requiredGroup) || group.dataset.searchReady === "true") return;
+                    group.dataset.searchReady = "true";
+                    const search = document.createElement("input");
+                    search.type = "search";
+                    search.className = "choice-search";
+                    search.placeholder = `Search ${group.dataset.reviewLabel || "options"}`;
+                    group.parentElement.insertBefore(search, group);
+                    search.addEventListener("input", () => {
+                        const query = search.value.trim().toLowerCase();
+                        group.querySelectorAll(".choice-pill").forEach(pill => {
+                            pill.hidden = query && !pill.textContent.toLowerCase().includes(query);
+                        });
+                    });
+                });
+            }
+
+            function calculateAge(value) {
+                if (!value) return "";
+                const birthDate = new Date(`${value}T00:00:00`);
+                if (Number.isNaN(birthDate.getTime())) return "";
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age -= 1;
+                }
+                return age >= 0 ? String(age) : "";
+            }
+
+            function syncAge() {
+                if (ageInput) ageInput.value = calculateAge(dateOfBirthInput?.value);
+            }
+
+            function syncPhoneNumber() {
+                if (!phoneLocalInput || !phoneNumberInput) return;
+                const digits = phoneLocalInput.value.replace(/\D/g, "");
+                if (phoneLocalInput.value !== digits) phoneLocalInput.value = digits;
+                const dial = phoneCountryDialInput?.value || "+20";
+                phoneNumberInput.value = digits ? `${dial}${digits}` : "";
+            }
+
+            function parseExistingPhone() {
+                if (!phoneNumberInput || !phoneLocalInput) return;
+                const full = phoneNumberInput.value.trim();
+                if (!full.startsWith("+")) return;
+                const match = Object.entries(dialCodeByIso)
+                    .sort((a, b) => b[1].length - a[1].length)
+                    .find(([, dial]) => full.startsWith(dial));
+                if (match) {
+                    phoneCountryIsoInput.value = phoneCountryIsoInput.value || match[0];
+                    phoneCountryDialInput.value = phoneCountryDialInput.value || match[1];
+                    phoneLocalInput.value = full.slice(match[1].length).replace(/\D/g, "");
+                }
+            }
+
+            function initPhoneSelector() {
+                const widget = document.querySelector("[data-phone-widget]");
+                const button = document.getElementById("PhoneCountryButton");
+                const panel = document.getElementById("PhoneCountryPanel");
+                const search = document.getElementById("PhoneCountrySearch");
+                const list = document.getElementById("PhoneCountryList");
+                if (!widget || !button || !panel || !search || !list) return;
+                const dialText = button.querySelector("[data-phone-dial]");
+
+                function updateButton() {
+                    const iso = phoneCountryIsoInput.value || "EG";
+                    const dial = phoneCountryDialInput.value || dialCodeByIso[iso] || "+20";
+                    dialText.textContent = dial;
+                }
+
+                function renderPhoneCountries() {
+                    const query = search.value.trim().toLowerCase();
+                    list.innerHTML = "";
+                    countries.forEach(country => {
+                        const dial = dialCodeByIso[country.iso2] || "";
+                        const text = `${country.name} ${dial}`.trim();
+                        if (query && !text.toLowerCase().includes(query)) return;
+                        const item = document.createElement("button");
+                        item.type = "button";
+                        item.className = `phone-country-option${country.iso2 === phoneCountryIsoInput.value ? " active" : ""}`;
+                        item.textContent = text;
+                        item.addEventListener("click", () => {
+                            phoneCountryIsoInput.value = country.iso2;
+                            phoneCountryDialInput.value = dial || "+";
+                            updateButton();
+                            syncPhoneNumber();
+                            panel.hidden = true;
+                            button.setAttribute("aria-expanded", "false");
+                        });
+                        list.appendChild(item);
+                    });
+                }
+
+                parseExistingPhone();
+                updateButton();
+                renderPhoneCountries();
+                button.addEventListener("click", () => {
+                    panel.hidden = !panel.hidden;
+                    button.setAttribute("aria-expanded", String(!panel.hidden));
+                    if (!panel.hidden) {
+                        search.value = "";
+                        renderPhoneCountries();
+                        setTimeout(() => search.focus(), 40);
+                    }
+                });
+                search.addEventListener("input", renderPhoneCountries);
+                phoneLocalInput.addEventListener("input", syncPhoneNumber);
+                document.addEventListener("click", event => {
+                    if (!widget.contains(event.target)) {
+                        panel.hidden = true;
+                        button.setAttribute("aria-expanded", "false");
+                    }
+                });
+                syncPhoneNumber();
+            }
+
+            function selectedValues(group) {
+                return Array.from(group.querySelectorAll("input[type='checkbox']:checked")).map(input => input.value);
+            }
+
+            function validateGroups(step) {
+                for (const group of step.querySelectorAll("[data-required-group]")) {
+                    if (isTwinEdit && group.classList.contains("roadmap-locked")) {
+                        continue;
+                    }
+                    const values = selectedValues(group);
+                    if (!values.length) {
+                        return validationError(group, `${group.dataset.reviewLabel || "This field"} is required.`);
+                    }
+                    if (values.includes("None") && values.length > 1) {
+                        return validationError(group, `Choose None only when no other option applies for ${group.dataset.reviewLabel || "this field"}.`);
+                    }
+                }
+                return null;
+            }
+
+            function validatePhone() {
+                syncPhoneNumber();
+                const value = phoneNumberInput?.value || "";
+                if (!/^\+[1-9]\d{6,14}$/.test(value)) {
+                    return validationError(phoneLocalInput || phoneNumberInput, "Enter a valid numeric phone number with country code.");
+                }
+                return null;
+            }
+
+            function selectedLanguageNames(scope = document) {
+                const group = scope.querySelector("[data-required-group='Languages']") || document.querySelector("[data-required-group='Languages']");
+                return group ? selectedValues(group).filter(value => value !== "None") : [];
+            }
+
+            function validateLanguageLevels(step) {
+                if (!step.querySelector("[data-required-group='Languages']")) return null;
+                const selected = selectedLanguageNames(document);
+                for (const language of selected) {
+                    const select = document.querySelector(`[data-language-level-for="${CSS.escape(language)}"]`);
+                    if (!select || !select.value) {
+                        return validationError(select || step, `Select a language level for ${language}.`);
+                    }
+                }
+                return null;
+            }
+
+            function validatePreferredRoles(step) {
+                const select = step.querySelector("#PreferredJobRoles");
+                if (!select) return null;
+                const selected = String(select.value || "").trim();
+                const career = document.getElementById("DesiredCareerPath")?.value || "";
+                const allowed = new Set(preferredRolesByCareerPath[career] || []);
+                if (!selected) {
+                    return validationError(select, "Direction is required.");
+                }
+                if (allowed.size && !allowed.has(selected)) {
+                    return validationError(select, "Direction must match the selected Career.");
+                }
+                return null;
+            }
+
+            function validateCareerGoal(step, selector, optionsByCareerPath, message) {
+                const select = step.querySelector(selector);
+                if (!select) return null;
+                const selected = String(select.value || "").trim();
+                const career = document.getElementById("DesiredCareerPath")?.value || "";
+                const allowed = new Set(optionsByCareerPath[career] || []);
+                if (selected && allowed.size && !allowed.has(selected)) {
+                    return validationError(select, message);
+                }
+                return null;
+            }
+
+            function validateStep(index, options = {}) {
+                const step = steps[index];
+                if (!options.silent) {
+                    clearValidation(step);
+                }
+                const personalError = validatePersonalRequired(step);
+                if (personalError) {
+                    return personalError;
+                }
+                for (const field of step.querySelectorAll("input.master-input, select.master-input")) {
+                    if (isTwinEdit && field.classList.contains("roadmap-locked")) {
+                        continue;
+                    }
+                    if (!validateField(field)) {
+                        return validationError(field, `${fieldLabel(field)} is required.`);
+                    }
+                    if (field.type === "number") {
+                        const value = Number(field.value);
+                        const min = field.min === "" ? -Infinity : Number(field.min);
+                        const max = field.max === "" ? Infinity : Number(field.max);
+                        if (!Number.isFinite(value) || value < min || value > max) {
+                            return validationError(field, `${fieldLabel(field)} is outside the allowed range.`);
+                        }
+                    }
+                }
+
+                const phoneError = phoneLocalInput && step.contains(phoneLocalInput) ? validatePhone() : null;
+                return phoneError
+                    || validateGroups(step)
+                    || validateLanguageLevels(step)
+                    || validatePreferredRoles(step)
+                    || validateCareerGoal(step, "#Goal6Months", goals6MonthsByCareerPath, "6-Month Goal must match the selected Career.")
+                    || validateCareerGoal(step, "#Goal2Years", goals2YearsByCareerPath, "2-Year Goal must match the selected Career.");
+            }
+
+            function validateThrough(index) {
+                for (let stepIndex = 0; stepIndex <= index; stepIndex++) {
+                    const error = validateStep(stepIndex);
+                    if (error) {
+                        setStep(stepIndex);
+                        showValidationError(error);
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function serverFieldName(field) {
+                return String(field || "").split(".")[0].split("[")[0];
+            }
+
+            function serverErrorStep() {
+                for (const error of serverErrors) {
+                    const step = stepByServerField.get(serverFieldName(error.field));
+                    if (Number.isInteger(step)) return step;
+                }
+                return reviewStepIndex();
+            }
+
+            function targetForServerField(field) {
+                const name = serverFieldName(field);
+                if (!name) return null;
+                return document.getElementById(name)
+                    || document.querySelector(`[name="${CSS.escape(name)}"]`)
+                    || document.querySelector(`[data-required-group="${CSS.escape(name)}"]`)
+                    || document.querySelector(`[data-language-level-for]`);
+            }
+
+            function showServerErrors() {
+                if (!serverErrors.length) return;
+                const first = serverErrors[0];
+                const firstMessage = first.messages?.[0] || "Please review the highlighted fields and submit again.";
+                showAlert(firstMessage);
+
+                for (const error of serverErrors) {
+                    const target = targetForServerField(error.field);
+                    if (!target) continue;
+                    showValidationError(validationError(target, error.messages?.[0] || "Please review this field."));
+                    showAlert(firstMessage);
+                    break;
+                }
+            }
+
+            function updateCompletedSteps() {
+                completedSteps.clear();
+                steps.forEach((_, index) => {
+                    if (index === reviewStepIndex()) {
+                        if (canOpenReview()) {
+                            completedSteps.add(index);
+                        }
+                    } else if (!validateStep(index, { silent: true })) {
+                        completedSteps.add(index);
+                    }
+                });
+                dots.forEach((dot, index) => dot.classList.toggle("done", index < currentStep || completedSteps.has(index)));
+            }
+
+            function buildReview() {
+                const sections = new Map();
+
+                function sectionNameFor(element) {
+                    return element.dataset.reviewSection
+                        || element.closest(".form-step")?.dataset.stepTitle
+                        || "Profile Details";
+                }
+
+                function addItem(section, item) {
+                    if (!sections.has(section)) {
+                        sections.set(section, []);
+                    }
+                    sections.get(section).push(item);
+                }
+
+                document.querySelectorAll("[data-review-field]").forEach(field => {
+                    if (field.type === "hidden") return;
+                    const section = sectionNameFor(field);
+                    let value = "";
+                    if (field.id === "StudentPhoto") {
+                        if (photoData.value) {
+                            addItem(section, { label: fieldLabel(field), value: photoData.value, type: "photo" });
+                        }
+                        return;
+                    } else if (field.id === "PhoneLocalNumber") {
+                        value = phoneNumberInput?.value || "";
+                    } else {
+                        value = field.value;
+                    }
+                    addItem(section, { label: fieldLabel(field), value });
+                });
+
+                document.querySelectorAll("[data-review-group]").forEach(group => {
+                    const values = selectedValues(group);
+                    if (group.dataset.requiredGroup === "Languages") {
+                        const languageValues = values.map(value => {
+                            const level = document.querySelector(`[data-language-level-for="${CSS.escape(value)}"]`)?.value;
+                            return level ? `${value} (${level})` : value;
+                        });
+                        addItem(sectionNameFor(group), { label: group.dataset.reviewLabel, value: languageValues.join(", ") });
+                    } else {
+                        addItem(sectionNameFor(group), { label: group.dataset.reviewLabel, value: values.join(", ") });
+                    }
+                });
+
+                reviewGrid.innerHTML = Array.from(sections.entries())
+                    .map(([section, items]) => {
+                        const cards = items
+                            .filter(item => String(item.value || "").trim())
+                            .map(item => {
+                                if (item.type === "photo") {
+                                    return `
+                                        <div class="review-item review-photo">
+                                            <strong>${escapeHtml(item.label)}</strong>
+                                            <img src="${escapeHtml(item.value)}" alt="Student photo preview">
+                                        </div>
+                                    `;
+                                }
+
+                                return `
+                                    <div class="review-item">
+                                        <strong>${escapeHtml(item.label)}</strong>
+                                        <span>${escapeHtml(item.value)}</span>
+                                    </div>
+                                `;
+                            })
+                            .join("");
+                        if (!cards) return "";
+
+                        return `
+                            <section class="review-section">
+                                <h3>${escapeHtml(section)}</h3>
+                                <div class="review-grid">${cards}</div>
+                            </section>
+                        `;
+                    })
+                    .join("");
+            }
+
+            function escapeHtml(value) {
+                return String(value ?? "")
+                    .replaceAll("&", "&amp;")
+                    .replaceAll("<", "&lt;")
+                    .replaceAll(">", "&gt;")
+                    .replaceAll('"', "&quot;")
+                    .replaceAll("'", "&#39;");
+            }
+
+            function syncLanguageLevelRows() {
+                const selected = new Set(selectedLanguageNames(document));
+                document.querySelectorAll("[data-language-level-row]").forEach(row => {
+                    const visible = selected.has(row.dataset.languageLevelRow);
+                    row.classList.toggle("visible", visible);
+                    const select = row.querySelector("select");
+                    if (select) {
+                        select.required = visible;
+                        if (!visible) select.value = "";
+                        select.dispatchEvent(new Event("change", { bubbles: true }));
+                    }
+                });
+            }
+
+            function syncPreferredJobRoles() {
+                const career = document.getElementById("DesiredCareerPath")?.value || "";
+                const allowed = new Set(preferredRolesByCareerPath[career] || []);
+                const select = document.getElementById("PreferredJobRoles");
+                if (!select) return;
+                Array.from(select.options).forEach(option => {
+                    if (!option.value) return;
+                    const visible = !career || allowed.has(option.value);
+                    option.hidden = !visible;
+                    option.disabled = !visible;
+                });
+                if (select.value && allowed.size && !allowed.has(select.value) && !isTwinEdit) {
+                    select.value = "";
+                }
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+
+            function syncCareerGoalSelect(selectId, optionsByCareerPath) {
+                const career = document.getElementById("DesiredCareerPath")?.value || "";
+                const allowed = new Set(optionsByCareerPath[career] || []);
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                Array.from(select.options).forEach(option => {
+                    if (!option.value) return;
+                    const visible = !career || allowed.has(option.value);
+                    option.hidden = !visible;
+                    option.disabled = !visible;
+                });
+                if (select.value && allowed.size && !allowed.has(select.value) && !isTwinEdit) {
+                    select.value = "";
+                }
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+
+            function syncCareerDependentOptions() {
+                syncPreferredJobRoles();
+                syncCareerGoalSelect("Goal6Months", goals6MonthsByCareerPath);
+                syncCareerGoalSelect("Goal2Years", goals2YearsByCareerPath);
+            }
+
+            function lockRoadmapFields() {
+                if (!isTwinEdit) return;
+                document.querySelectorAll("input, select").forEach(control => {
+                    const name = control.name || control.id || "";
+                    const baseName = name.split("[")[0].split(".")[0];
+                    if (!lockedFields.has(baseName)) return;
+                    const wrap = control.closest("[data-required-group], .field-block, .col-md-12, .col-md-6, .col-md-4, .col-md-3") || control;
+                    const customButton = control.closest(".custom-select")?.querySelector(".custom-select-button");
+                    control.classList.add("roadmap-locked");
+                    wrap.classList.add("roadmap-locked");
+                    control.setAttribute("aria-disabled", "true");
+                    if (customButton) {
+                        customButton.classList.add("roadmap-locked");
+                        customButton.setAttribute("aria-disabled", "true");
+                        customButton.addEventListener("click", event => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            showAlert(lockedFieldWarning);
+                        }, true);
+                    }
+                    control.dataset.lockedValue = control.type === "checkbox" ? String(control.checked) : control.value;
+                    ["mousedown", "click", "keydown"].forEach(eventName => {
+                        control.addEventListener(eventName, event => {
+                            event.preventDefault();
+                            showAlert(lockedFieldWarning);
+                        });
+                    });
+                    control.addEventListener("change", event => {
+                        if (control.type === "checkbox") {
+                            control.checked = control.dataset.lockedValue === "true";
+                        } else {
+                            control.value = control.dataset.lockedValue || "";
+                        }
+                        event.preventDefault();
+                        showAlert(lockedFieldWarning);
+                    });
+                });
+            }
+
+            function openRequestedField() {
+                const params = new URLSearchParams(window.location.search);
+                const field = params.get("field");
+                if (!field) return;
+
+                const target = document.getElementById(field)
+                    || document.querySelector(`[name="${CSS.escape(field)}"]`)
+                    || document.querySelector(`[data-required-group="${CSS.escape(field)}"]`);
+                if (!target) return;
+
+                const targetStep = target.closest(".form-step");
+                const stepIndex = steps.indexOf(targetStep);
+                if (stepIndex >= 0) {
+                    setStep(stepIndex);
+                }
+
+                const highlightTarget = target.closest(".field-block")
+                    || target.closest(".col-md-12")
+                    || target.closest(".col-md-6")
+                    || target.closest(".col-md-4")
+                    || target.closest(".col-md-3")
+                    || target;
+                highlightTarget.classList.add("field-highlight");
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                if (typeof target.focus === "function" && !target.matches("[readonly]")) {
+                    setTimeout(() => target.focus({ preventScroll: true }), 260);
+                }
+                setTimeout(() => highlightTarget.classList.remove("field-highlight"), 2400);
+            }
+
+            document.querySelectorAll("[data-required-group]").forEach(group => {
+                group.addEventListener("change", event => {
+                    const target = event.target;
+                    if (!(target instanceof HTMLInputElement)) return;
+                    const noneInput = group.querySelector("input[value='None']");
+                    if (target.value === "None" && target.checked) {
+                        group.querySelectorAll("input[type='checkbox']").forEach(input => {
+                            if (input !== target) input.checked = false;
+                        });
+                    } else if (target.checked && noneInput) {
+                        noneInput.checked = false;
+                    }
+                    clearValidationFor(group);
+                    syncLanguageLevelRows();
+                    syncCareerDependentOptions();
+                });
+            });
+
+            document.getElementById("DesiredCareerPath")?.addEventListener("change", () => {
+                syncCareerDependentOptions();
+                clearValidationFor(document.getElementById("PreferredJobRoles") || document.getElementById("DesiredCareerPath"));
+                clearValidationFor(document.getElementById("Goal6Months") || document.getElementById("DesiredCareerPath"));
+                clearValidationFor(document.getElementById("Goal2Years") || document.getElementById("DesiredCareerPath"));
+            });
+
+            dateOfBirthInput?.addEventListener("change", syncAge);
+            ageInput?.addEventListener("focus", () => {
+                if (!dateOfBirthInput?.value) {
+                    showValidationError(validationError(dateOfBirthInput || ageInput, "Please enter your Date of Birth first so your age can be calculated automatically."));
+                }
+            });
+
+            form.addEventListener("input", event => {
+                if (event.target instanceof HTMLElement) {
+                    clearValidationFor(event.target);
+                    clearAlert();
+                }
+            });
+
+            form.addEventListener("change", event => {
+                if (event.target instanceof HTMLElement) {
+                    clearValidationFor(event.target);
+                    clearAlert();
+                }
+            });
+
+            document.getElementById("GPA")?.addEventListener("input", event => {
+                const input = event.target;
+                if (input.value === "") return;
+                const value = Number(input.value);
+                if (value < 0) input.value = "0";
+                if (value > 4) input.value = "4";
+            });
+
+            photoInput?.addEventListener("change", () => {
+                const file = photoInput.files[0];
+                if (!file) return;
+
+                photoFileName.value = file.name;
+                photoContentType.value = file.type || "image/png";
+
+                const reader = new FileReader();
+                reader.onload = event => {
+                    photoData.value = String(event.target?.result || "");
+                    photoPreview.innerHTML = `<img src="${photoData.value}" alt="Selected student photo preview">`;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            prevButton.addEventListener("click", () => setStep(currentStep - 1));
+            const backToFirstStepButton = document.getElementById("backToFirstStep");
+            if (backToFirstStepButton) {
+                backToFirstStepButton.addEventListener("click", () => setStep(0));
+            }
+            nextButton.addEventListener("click", () => {
+                const error = validateStep(currentStep);
+                if (error) {
+                    showValidationError(error);
+                    return;
+                }
+                setStep(currentStep + 1);
+            });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener("click", () => {
+                    updateCompletedSteps();
+                    if (index === reviewStepIndex() && !canOpenReview()) {
+                        showAlert(reviewLockMessage);
+                        return;
+                    }
+                    if (isTwinEdit && completedSteps.has(index)) {
+                        setStep(index);
+                        return;
+                    }
+                    if (index <= currentStep || completedSteps.has(index) || validateThrough(index - 1)) {
+                        setStep(index);
+                    }
+                });
+            });
+
+            function prepareProfileSubmit() {
+                syncPhoneNumber();
+                syncAge();
+                if (!validateThrough(steps.length - 1)) {
+                    submitButton.disabled = false;
+                    loadingOverlay.classList.remove("open");
+                    loadingOverlay.setAttribute("aria-hidden", "true");
+                    stopLoadingProgress();
+                    return false;
+                }
+                if (isTwinEdit) {
+                    loadingTitle.textContent = "Saving changes...";
+                    loadingSubtitle.textContent = "Updating your profile details.";
+                } else {
+                    loadingTitle.textContent = "Creating your digital twin";
+                    loadingSubtitle.textContent = "This may take a few minutes. Please keep this page open while your 3D avatar is generated.";
+                }
+                if (photoInput?.files.length) {
+                    photoData.value = "";
+                }
+                startLoadingProgress();
+                loadingOverlay.classList.add("open");
+                loadingOverlay.setAttribute("aria-hidden", "false");
+                submitButton.disabled = true;
+                return true;
+            }
+
+            function setLoadingProgress(value) {
+                const progress = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+                loadingProgress?.style.setProperty("--loading-progress", `${progress}%`);
+                loadingProgress?.setAttribute("aria-valuenow", String(progress));
+                if (loadingProgressValue) {
+                    loadingProgressValue.textContent = `${progress}%`;
+                }
+            }
+
+            function startLoadingProgress() {
+                stopLoadingProgress();
+                setLoadingProgress(0);
+                const steps = [
+                    [700, 25],
+                    [7000, 50],
+                    [22000, 75],
+                    [60000, 90],
+                    [120000, 95]
+                ];
+                let index = 0;
+                const tick = () => {
+                    if (index >= steps.length) return;
+                    const [delay, value] = steps[index];
+                    loadingProgressTimer = window.setTimeout(() => {
+                        setLoadingProgress(value);
+                        index += 1;
+                        tick();
+                    }, delay);
+                };
+                tick();
+            }
+
+            function stopLoadingProgress() {
+                if (loadingProgressTimer) {
+                    window.clearTimeout(loadingProgressTimer);
+                    loadingProgressTimer = null;
+                }
+                setLoadingProgress(0);
+            }
+
+            submitButton.addEventListener("click", event => {
+                event.preventDefault();
+                if (submitButton.disabled) return;
+                if (!prepareProfileSubmit()) return;
+                HTMLFormElement.prototype.submit.call(form);
+            });
+
+            form.addEventListener("submit", event => {
+                if (!prepareProfileSubmit()) {
+                    event.preventDefault();
+                }
+            });
+
+            window.addEventListener("pageshow", () => {
+                submitButton.disabled = false;
+                loadingOverlay.classList.remove("open");
+                loadingOverlay.setAttribute("aria-hidden", "true");
+                stopLoadingProgress();
+            });
+
+            document.querySelectorAll("select.form-select").forEach(enhanceSelect);
+            addChoiceSearches();
+            initPhoneSelector();
+            syncAge();
+            syncLanguageLevelRows();
+            syncCareerDependentOptions();
+            lockRoadmapFields();
+            setStep(serverErrors.length ? serverErrorStep() : 0);
+            showServerErrors();
+            openRequestedField();
+        })();
+    </script>
+}
+

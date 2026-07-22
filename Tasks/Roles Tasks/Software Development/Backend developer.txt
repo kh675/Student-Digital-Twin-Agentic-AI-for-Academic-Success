@@ -1,0 +1,464 @@
+const BACKEND_DEVELOPER_ROLE_TASKS = {
+  "Backend Developer": {
+    phase_1: [
+      {
+        title: "Understand backend development basics such as servers, requests, responses, APIs, databases, and authentication.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a backend development environment with Node.js, npm, VS Code, and a clean project folder.",
+        type: "role",
+        skillLamp: "Backend Frameworks",
+        resources: [
+          { title: "Express Hello World", url: "https://expressjs.com/en/starter/hello-world.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" },
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a simple Node.js server that returns text or JSON responses.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a basic Express server with one home route and one JSON API route.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand HTTP methods such as GET, POST, PUT, PATCH, and DELETE.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create REST API routes for a simple resource such as users, products, or tasks.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use Postman or Thunder Client to test backend API endpoints.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a backend GitHub repository with clean folders, README, and basic API documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple backend API project that returns sample data from memory.",
+        type: "role",
+        skillLamp: "Backend Development",
+        resources: [
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" },
+          { title: "Express Getting Started", url: "https://expressjs.com/en/starter/installing.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Connect a backend project to a database such as MongoDB, PostgreSQL, or SQLite.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create database models or tables for a simple backend resource.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Implement CRUD operations for create, read, update, and delete actions.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Validate request body data before saving or processing it.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Add proper HTTP status codes and error messages to API responses.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Organize backend code into routes, controllers, services, models, and config files.",
+        type: "role",
+        skillLamp: "Programming Fundamentals",
+        resources: [
+          { title: "freeCodeCamp Programming Basics", url: "https://www.freecodecamp.org/news/what-is-programming/", type: "Guide" },
+          { title: "Khan Academy Programming", url: "https://www.khanacademy.org/computing/computer-programming", type: "Course" },
+          { title: "Programiz Python Basics", url: "https://www.programiz.com/python-programming", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use environment variables for secrets, database URLs, ports, and configuration values.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a backend CRUD API with database persistence and organized project structure.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Document all API endpoints with request examples, response examples, and status codes.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Implement user registration with password hashing.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Implement login and token-based authentication using JWT or sessions.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Protect private API routes using authentication middleware.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Add role-based access control for simple roles such as admin and user.",
+        type: "role",
+        skillLamp: "Authorization",
+        resources: [
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Handle file uploads or image uploads safely in a backend project.",
+        type: "role",
+        skillLamp: "Backend Development",
+        resources: [
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" },
+          { title: "Express Getting Started", url: "https://expressjs.com/en/starter/installing.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Implement pagination, sorting, and filtering for database results.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use API documentation tools such as Swagger or Postman collections.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build an authenticated backend API with users, protected routes, and CRUD features.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write clean project documentation explaining setup, environment variables, endpoints, and authentication flow.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Add logging for requests, errors, and important backend events.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Add basic backend security practices such as CORS, Helmet, input validation, and safe error responses.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Implement rate limiting to protect APIs from too many requests.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write basic backend tests for routes, controllers, or services.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use database indexes or query improvements to make common backend queries faster.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple background job or scheduled task for cleanup, emails, or reports.",
+        type: "role",
+        skillLamp: "Backend Development",
+        resources: [
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" },
+          { title: "Express Getting Started", url: "https://expressjs.com/en/starter/installing.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Deploy a backend API to a platform such as Render, Railway, Fly.io, or a cloud service.",
+        type: "role",
+        skillLamp: "Deployment Basics",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "Netlify Deploys", url: "https://docs.netlify.com/site-deploys/overview/", type: "Documentation" },
+          { title: "Render Deploys", url: "https://render.com/docs/deploys", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Connect the deployed backend to a hosted database and test all API endpoints live.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a complete backend project with authentication, database, validation, security, and deployment.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor backend code by improving folder structure, naming, repeated logic, and service separation.",
+        type: "role",
+        skillLamp: "Clean Code",
+        resources: [
+          { title: "freeCodeCamp Clean Code", url: "https://www.freecodecamp.org/news/clean-coding-for-beginners/", type: "Guide" },
+          { title: "Refactoring Guru Code Smells", url: "https://refactoring.guru/refactoring/smells", type: "Guide" },
+          { title: "Google Engineering Practices", url: "https://google.github.io/eng-practices/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write complete API documentation with endpoint list, auth flow, request bodies, responses, and errors.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a backend portfolio project with live API URL, GitHub link, database explanation, and README.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a backend project case study explaining the problem, architecture, database, endpoints, security, and deployment.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice backend interview questions about HTTP, REST, databases, authentication, security, and deployment.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve backend coding challenges involving data validation, API logic, database queries, and error handling.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Review all backend projects for security, environment variables, clear errors, and working live endpoints.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final backend demo showing API testing, database records, authentication, and deployed endpoint.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready backend portfolio with at least three strong APIs and professional documentation.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

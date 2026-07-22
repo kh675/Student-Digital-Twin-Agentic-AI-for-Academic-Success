@@ -1,0 +1,603 @@
+@using System.Text.Json
+@model JsonElement?
+
+@functions {
+    private static JsonElement Child(JsonElement element, string name) =>
+        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
+
+    private static JsonElement JsonPath(JsonElement element, params string[] names)
+    {
+        var current = element;
+        foreach (var name in names)
+        {
+            current = Child(current, name);
+            if (current.ValueKind == JsonValueKind.Undefined)
+            {
+                return default;
+            }
+        }
+        return current;
+    }
+
+    private static string Text(JsonElement element, string name, string fallback = "Not provided")
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static string PathText(JsonElement element, string fallback, params string[] names)
+    {
+        var value = JsonPath(element, names);
+        if (value.ValueKind == JsonValueKind.String)
+        {
+            var text = value.GetString();
+            return string.IsNullOrWhiteSpace(text) ? fallback : text!;
+        }
+        return value.ValueKind is JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False ? value.ToString() : fallback;
+    }
+
+    private static int IntValue(JsonElement element, string name, int fallback = 0)
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var number))
+        {
+            return number;
+        }
+        return int.TryParse(value.ToString(), out number) ? number : fallback;
+    }
+
+    private static IEnumerable<string> Strings(JsonElement element, string name, int take = 8)
+    {
+        var value = Child(element, name);
+        if (value.ValueKind == JsonValueKind.Array)
+        {
+            return value.EnumerateArray()
+                .Select(item => item.ValueKind == JsonValueKind.Object ? Text(item, "name", Text(item, "skill", "")) : item.ToString())
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .Take(take);
+        }
+        return Enumerable.Empty<string>();
+    }
+}
+
+@{
+    ViewData["Title"] = "Home";
+    if (!Model.HasValue)
+    {
+        ViewData["FullBleedAuth"] = true;
+        ViewData["HideFooter"] = true;
+    }
+}
+
+@if (!Model.HasValue)
+{
+    <section class="auth-stage landing-stage" aria-label="Welcome to Digital Twin Student">
+        <div class="landing-grid">
+            <div class="landing-copy">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                <span class="landing-eyebrow"><span class="dot"></span> Welcome to Digital Twin Student</span>
+                <h1 class="landing-title">Build Your Future with Your Digital Twin</h1>
+                <p class="landing-subtitle">Shape your academic journey with a smart, personalized companion.</p>
+                <p class="landing-lead">
+                    A smart student platform that helps you see your progress, discover your strengths,
+                    improve your skills, and follow a clear path toward your future career.
+                </p>
+                <ul class="landing-highlights" aria-label="What you get">
+                    <li><span class="check">&#10003;</span> Shape Your Academic Journey with Your Digital Twin</li>
+                    <li><span class="check">&#10003;</span> Track Your Skills and Grow with Your Digital Twin</li>
+                    <li><span class="check">&#10003;</span> Discover Your Potential Through Your Digital Twin</li>
+                </ul>
+                <div class="landing-actions" aria-label="Authentication actions">
+                    <a asp-controller="Auth" asp-action="Login" class="btn btn-primary btn-lg">Login</a>
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-outline-primary btn-lg">Register</a>
+                </div>
+            </div>
+            <aside class="landing-visual" aria-hidden="true">
+                <div class="landing-visual-card">
+                    <p class="lvc-title">Your Digital Twin Snapshot</p>
+                    <div class="lvc-row">
+                        <span class="lvc-icon">&#9733;</span>
+                        <div style="flex:1;">
+                            <div style="font-size:.78rem;opacity:.75;font-weight:700;text-transform:uppercase;letter-spacing:.08em;">Career Track</div>
+                            <div>Artificial Intelligence</div>
+                        </div>
+                    </div>
+                    <div class="lvc-row">
+                        <span class="lvc-icon">&#9881;</span>
+                        <div style="flex:1;">
+                            <div style="font-size:.78rem;opacity:.75;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;">Skills Progress</div>
+                            <div class="lvc-progress"><span style="width:72%"></span></div>
+                        </div>
+                    </div>
+                    <div class="lvc-row">
+                        <span class="lvc-icon">&#10162;</span>
+                        <div style="flex:1;">
+                            <div style="font-size:.78rem;opacity:.75;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;">Roadmap</div>
+                            <div class="lvc-progress"><span style="width:48%"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+}
+else
+{
+    var root = Model.Value;
+    var input = Child(root, "input_summary");
+    var twin = Child(root, "digital_twin");
+    var name = Text(input, "full_name", Text(twin, "student_name", "Student"));
+    var photo = PathText(input, "", "student_photo", "data_url");
+    var goal6 = Text(input, "goal_6_months", "Set your 6-Month Goal in your Digital Twin profile to unlock a personalized short-term plan.");
+    var goal2 = Text(input, "goal_2_years", "Set your 2-Year Goal in your Digital Twin profile to align your long-term career path.");
+    var initial = !string.IsNullOrWhiteSpace(name) ? name.Trim().Substring(0, 1).ToUpper() : "S";
+
+    <section class="home-page" aria-label="Home">
+
+        <section class="home-welcome glass-card" aria-label="Welcome">
+            <div class="welcome-photo">
+                @if (!string.IsNullOrWhiteSpace(photo))
+                {
+                    <img src="@photo" alt="@name" />
+                }
+                else
+                {
+                    <span class="welcome-initial">@initial</span>
+                }
+                <span class="welcome-photo-ring" aria-hidden="true"></span>
+            </div>
+            <div class="welcome-copy">
+                <span class="welcome-eyebrow"><span class="dot"></span> Home</span>
+                <h1>Welcome, <span class="welcome-name">@name</span></h1>
+                <p class="welcome-lead">Your Digital Twin is ready to guide your learning journey.</p>
+            </div>
+        </section>
+
+        <section class="home-section" aria-label="Your Goals">
+            <header class="section-head">
+                <span class="section-eyebrow">Student Goals</span>
+                <h2>Where you&rsquo;re heading</h2>
+                <p>The compass for your Digital Twin journey &mdash; near and far.</p>
+            </header>
+            <div class="goals-grid">
+                <article class="goal-card glass-card goal-card--short">
+                    <div class="goal-head">
+                        <span class="goal-icon" aria-hidden="true">&#127919;</span>
+                        <span class="goal-tag">6-Month Goal</span>
+                    </div>
+                    <p class="goal-text">@goal6</p>
+                    <span class="goal-ribbon" aria-hidden="true">Short&nbsp;Term</span>
+                </article>
+                <article class="goal-card glass-card goal-card--long">
+                    <div class="goal-head">
+                        <span class="goal-icon" aria-hidden="true">&#128640;</span>
+                        <span class="goal-tag">2-Year Goal</span>
+                    </div>
+                    <p class="goal-text">@goal2</p>
+                    <span class="goal-ribbon" aria-hidden="true">Long&nbsp;Term</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-status glass-card" aria-label="Digital Twin status">
+            <div class="status-pulse" aria-hidden="true"><span></span></div>
+            <div class="status-copy">
+                <span class="section-eyebrow">Digital Twin Status</span>
+                <h3>Your Digital Twin is active</h3>
+                <p>Your profile, goals, skills, and roadmap are connected together.</p>
+            </div>
+            <div class="status-chips" aria-hidden="true">
+                <span>Profile</span>
+                <span class="chip-link">&mdash;</span>
+                <span>Goals</span>
+                <span class="chip-link">&mdash;</span>
+                <span>Skills</span>
+                <span class="chip-link">&mdash;</span>
+                <span>Roadmap</span>
+            </div>
+        </section>
+
+        <section class="home-cta glass-card" aria-label="Continue your journey">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <div class="cta-copy">
+                <span class="section-eyebrow">Continue Journey</span>
+                <h2>Continue Your Journey</h2>
+                <p>Pick up your roadmap from where you stopped and keep building your skills step by step.</p>
+            </div>
+            <div class="cta-actions">
+                <a class="btn btn-cta-primary" asp-controller="Student" asp-action="Roadmap">
+                    <span>Continue Roadmap</span>
+                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a class="btn btn-cta-outline" asp-controller="Student" asp-action="Skills">View Skills Progress</a>
+            </div>
+        </section>
+
+        <section class="home-section home-quick" aria-label="Quick access">
+            <header class="section-head">
+                <span class="section-eyebrow">Quick Access</span>
+                <h2>Jump back in</h2>
+                <p>Reach the tools that power your Digital Twin in one click.</p>
+            </header>
+            <nav class="quick-grid" aria-label="Quick links">
+                <a class="quick-card glass-card" asp-controller="Student" asp-action="Skills">
+                    <span class="quick-icon" aria-hidden="true">&#9889;</span>
+                    <strong>Skills</strong>
+                    <span class="quick-sub">Track learned &amp; missing skills</span>
+                </a>
+                <a class="quick-card glass-card" asp-controller="Student" asp-action="Roadmap">
+                    <span class="quick-icon" aria-hidden="true">&#128506;</span>
+                    <strong>Roadmap</strong>
+                    <span class="quick-sub">Step-by-step learning path</span>
+                </a>
+                <a class="quick-card glass-card" asp-controller="Student" asp-action="MyDigitalTwin">
+                    <span class="quick-icon" aria-hidden="true">&#10022;</span>
+                    <strong>My Digital Twin</strong>
+                    <span class="quick-sub">Open your full profile</span>
+                </a>
+                <a class="quick-card glass-card" asp-controller="Student" asp-action="Guide">
+                    <span class="quick-icon" aria-hidden="true">&#128218;</span>
+                    <strong>Guide</strong>
+                    <span class="quick-sub">How to use your Twin</span>
+                </a>
+            </nav>
+        </section>
+    </section>
+}
+
+<style>
+    /* ===== Home page (logged-in) ===== */
+    .home-page {
+        display: grid;
+        gap: clamp(1rem, 2.4vw, 1.6rem);
+        padding: .25rem 0 1.25rem;
+    }
+
+    /* Shared glass surface, theme-aware */
+    .home-page .glass-card {
+        position: relative;
+        border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+        border-radius: 18px;
+        background:
+            linear-gradient(135deg,
+                color-mix(in srgb, var(--surface) 92%, var(--primary) 8%),
+                color-mix(in srgb, var(--surface-soft) 88%, transparent));
+        box-shadow: 0 18px 42px color-mix(in srgb, var(--primary) 10%, transparent);
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+    }
+
+    html[data-theme="dark"] .home-page .glass-card {
+        background:
+            linear-gradient(135deg,
+                color-mix(in srgb, var(--surface) 78%, #071327 22%),
+                color-mix(in srgb, var(--surface-soft) 80%, #071327 20%));
+        box-shadow: 0 22px 50px rgba(2, 8, 22, 0.45);
+    }
+
+    /* Section heads */
+    .section-head { display: grid; gap: .25rem; margin: 0 0 1rem; }
+    .section-head h2 { margin: 0; font-weight: 900; color: var(--text); font-size: clamp(1.35rem, 2.4vw, 1.8rem); letter-spacing: -0.01em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .section-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        font-size: .74rem;
+        font-weight: 850;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--primary);
+    }
+
+    /* ===== 1. Welcome ===== */
+    .home-welcome {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: clamp(1.1rem, 2.4vw, 1.8rem);
+        align-items: center;
+        padding: clamp(1.25rem, 2.8vw, 1.9rem);
+    }
+    .home-welcome::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 55%);
+        pointer-events: none;
+    }
+    .welcome-photo {
+        position: relative;
+        width: clamp(96px, 13vw, 132px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid; place-items: center;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 26%, var(--surface-soft)), var(--surface));
+        border: 2px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+        box-shadow: 0 14px 32px color-mix(in srgb, var(--primary) 26%, transparent);
+        z-index: 1;
+    }
+    .welcome-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .welcome-initial {
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        font-weight: 900;
+        color: var(--primary);
+        letter-spacing: -.02em;
+    }
+    .welcome-photo-ring {
+        position: absolute; inset: -6px;
+        border-radius: 50%;
+        border: 1px dashed color-mix(in srgb, var(--primary) 50%, transparent);
+        animation: dt-spin 22s linear infinite;
+        pointer-events: none;
+    }
+    @@keyframes dt-spin { to { transform: rotate(360deg); } }
+    .welcome-copy { position: relative; z-index: 1; min-width: 0; }
+    .welcome-eyebrow {
+        display: inline-flex; align-items: center; gap: .5rem;
+        padding: .3rem .75rem;
+        border-radius: 999px;
+        font-size: .72rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+        margin-bottom: .55rem;
+    }
+    .welcome-eyebrow .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: linear-gradient(135deg, #2a6df4, #74abff);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .home-welcome h1 {
+        margin: 0 0 .35rem;
+        font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+        font-weight: 900;
+        color: var(--text);
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+    }
+    .welcome-name {
+        background: linear-gradient(135deg, #2a6df4, #74abff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .welcome-lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(.98rem, 1.4vw, 1.05rem);
+        font-weight: 600;
+        max-width: 640px;
+    }
+
+    /* ===== 2. Goals ===== */
+    .goals-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(.85rem, 2vw, 1.25rem);
+    }
+    .goal-card {
+        position: relative;
+        padding: clamp(1.1rem, 2.2vw, 1.6rem);
+        display: grid;
+        gap: .8rem;
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+        min-height: 170px;
+    }
+    .goal-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+        box-shadow: 0 26px 54px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+    .goal-card::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 55%);
+        pointer-events: none;
+    }
+    .goal-card--long::before {
+        background: radial-gradient(circle at 100% 0%, color-mix(in srgb, #20b486 28%, transparent), transparent 55%);
+    }
+    .goal-head { display: flex; align-items: center; gap: .7rem; position: relative; }
+    .goal-icon {
+        width: 44px; height: 44px;
+        border-radius: 12px;
+        display: grid; place-items: center;
+        font-size: 1.25rem;
+        background: linear-gradient(135deg, #2a6df4, #74abff);
+        color: #fff;
+        box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 32%, transparent);
+    }
+    .goal-card--long .goal-icon {
+        background: linear-gradient(135deg, #20b486, #74abff);
+        box-shadow: 0 10px 22px rgba(32, 180, 134, 0.32);
+    }
+    .goal-tag {
+        font-size: .76rem; font-weight: 850;
+        letter-spacing: .1em; text-transform: uppercase;
+        color: var(--primary);
+    }
+    .goal-card--long .goal-tag { color: #1f9a73; }
+    html[data-theme="dark"] .goal-card--long .goal-tag { color: #5fd6ad; }
+    .goal-text {
+        margin: 0;
+        color: var(--text);
+        font-size: 1.02rem;
+        font-weight: 650;
+        line-height: 1.55;
+        position: relative;
+    }
+    .goal-ribbon {
+        position: absolute;
+        top: 14px; right: -34px;
+        transform: rotate(35deg);
+        font-size: .62rem; font-weight: 900;
+        letter-spacing: .14em; text-transform: uppercase;
+        color: #fff;
+        padding: .25rem 2.4rem;
+        background: linear-gradient(135deg, #2a6df4, #74abff);
+        opacity: .92;
+        pointer-events: none;
+    }
+    .goal-card--long .goal-ribbon { background: linear-gradient(135deg, #20b486, #74abff); }
+
+    /* ===== 3. Status ===== */
+    .home-status {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: clamp(.9rem, 2vw, 1.4rem);
+        padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    }
+    .status-pulse {
+        position: relative;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        display: grid; place-items: center;
+        background: color-mix(in srgb, #20b486 18%, transparent);
+        border: 1px solid color-mix(in srgb, #20b486 50%, transparent);
+    }
+    .status-pulse span {
+        width: 14px; height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #20b486, #74abff);
+        box-shadow: 0 0 0 0 rgba(32, 180, 134, 0.55);
+        animation: dt-pulse 2.2s ease-out infinite;
+    }
+    @@keyframes dt-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(32, 180, 134, 0.55); }
+        70% { box-shadow: 0 0 0 14px rgba(32, 180, 134, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(32, 180, 134, 0); }
+    }
+    .status-copy { min-width: 0; }
+    .status-copy h3 { margin: .2rem 0 .25rem; font-weight: 900; color: var(--text); font-size: clamp(1.15rem, 2vw, 1.4rem); }
+    .status-copy p { margin: 0; color: var(--muted); }
+    .status-chips { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; justify-content: flex-end; }
+    .status-chips > span {
+        font-size: .78rem; font-weight: 800;
+        padding: .35rem .7rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--primary) 12%, var(--surface-soft));
+        border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+        color: var(--text);
+    }
+    .status-chips .chip-link {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 0 .15rem;
+        font-weight: 900;
+    }
+
+    /* ===== 4. Continue Journey ===== */
+    .home-cta {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: clamp(1rem, 2.4vw, 1.8rem);
+        align-items: center;
+        padding: clamp(1.4rem, 3vw, 2.1rem);
+    }
+    .cta-glow {
+        position: absolute; inset: 0;
+        background:
+            radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 55%),
+            radial-gradient(circle at 12% 90%, color-mix(in srgb, #20b486 22%, transparent), transparent 60%);
+        pointer-events: none;
+    }
+    .cta-copy { position: relative; z-index: 1; min-width: 0; }
+    .cta-copy h2 { margin: .25rem 0 .35rem; font-weight: 900; color: var(--text); font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.01em; }
+    .cta-copy p { margin: 0; color: var(--muted); max-width: 640px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: .65rem; position: relative; z-index: 1; }
+    .home-cta .btn { min-height: 46px; padding: .75rem 1.35rem; border-radius: 12px; font-weight: 800; letter-spacing: .01em; display: inline-flex; align-items: center; gap: .55rem; }
+    .home-cta .btn-cta-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #2a6df4, #74abff);
+        border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+        box-shadow: 0 14px 30px color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .home-cta .btn-cta-primary:hover {
+        background: linear-gradient(135deg, #2360e0, #5e9bff);
+        transform: translateY(-1px);
+        box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 48%, transparent);
+        color: #fff;
+    }
+    .home-cta .btn-cta-primary .btn-arrow { transition: transform .2s ease; }
+    .home-cta .btn-cta-primary:hover .btn-arrow { transform: translateX(3px); }
+    .home-cta .btn-cta-outline {
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface) 85%, transparent);
+        border: 1.5px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+    }
+    .home-cta .btn-cta-outline:hover {
+        background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+        border-color: var(--primary);
+        color: var(--text);
+    }
+
+    /* ===== 5. Quick access ===== */
+    .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(.7rem, 1.6vw, 1rem);
+    }
+    .quick-card {
+        display: grid;
+        gap: .35rem;
+        padding: 1rem 1.1rem;
+        text-decoration: none;
+        color: var(--text);
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .quick-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+        box-shadow: 0 22px 46px color-mix(in srgb, var(--primary) 18%, transparent);
+        color: var(--text);
+    }
+    .quick-icon {
+        width: 38px; height: 38px;
+        border-radius: 10px;
+        display: grid; place-items: center;
+        font-size: 1.1rem;
+        background: color-mix(in srgb, var(--primary) 16%, var(--surface-soft));
+        border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+        color: var(--primary);
+        margin-bottom: .35rem;
+    }
+    .quick-card strong { font-weight: 900; font-size: 1.02rem; color: var(--text); }
+    .quick-sub { color: var(--muted); font-size: .86rem; font-weight: 600; }
+
+    /* ===== Responsive ===== */
+    @@media (max-width: 980px) {
+        .home-cta { grid-template-columns: 1fr; }
+        .home-status { grid-template-columns: auto minmax(0, 1fr); }
+        .status-chips { grid-column: 1 / -1; justify-content: flex-start; }
+        .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @@media (max-width: 640px) {
+        .home-welcome { grid-template-columns: 1fr; text-align: left; }
+        .welcome-photo { justify-self: start; }
+        .goals-grid { grid-template-columns: 1fr; }
+        .home-status { grid-template-columns: 1fr; }
+        .status-chips { justify-content: flex-start; }
+        .home-cta .btn { flex: 1 1 100%; justify-content: center; }
+    }
+</style>

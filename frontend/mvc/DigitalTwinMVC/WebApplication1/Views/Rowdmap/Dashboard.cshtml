@@ -1,0 +1,389 @@
+@{
+    Layout = null;
+    var studentId = ViewBag.StudentId;
+    var pythonApiUrl = ViewBag.PythonApiUrl;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Student Twin - Roadmap</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CDNs -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/recharts/umd/Recharts.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        .glow-node {
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.1);
+        }
+        .glow-node:hover {
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.3);
+        }
+        
+        .line-glow {
+            box-shadow: 0 0 15px #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        const { motion, AnimatePresence } = Motion;
+        const { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } = Recharts;
+
+        // Simple Lucide Icon Component Helper
+        const Icon = ({ name, size = 20, className = "" }) => {
+            const [iconHtml, setIconHtml] = useState("");
+            
+            useEffect(() => {
+                if (window.lucide) {
+                    const icon = window.lucide.icons[name];
+                    if (icon) {
+                        setIconHtml(icon.toSvg({ size, class: className }));
+                    }
+                }
+            }, [name, size, className]);
+
+            return <span dangerouslySetInnerHTML={{ __html: iconHtml }} />;
+        };
+
+        const DigitalTwinRoadmap = () => {
+            const [studentData, setStudentData] = useState(null);
+            const [loading, setLoading] = useState(true);
+            const [activeNode, setActiveNode] = useState(null);
+            const [error, setError] = useState(null);
+
+            const studentId = "@studentId";
+            const apiUrl = "@pythonApiUrl";
+
+            useEffect(() => {
+                const fetchData = async () => {
+                    try {
+                        const response = await axios.get(`${apiUrl}/get-profile/${studentId}`);
+                        setStudentData(response.data);
+                        setLoading(false);
+                    } catch (err) {
+                        console.error("Error fetching student data:", err);
+                        setError("Failed to load your digital twin data. Please ensure the AI service is running.");
+                        setLoading(false);
+                    }
+                };
+                fetchData();
+            }, []);
+
+            const nodes = useMemo(() => {
+                if (!studentData) return {};
+
+                return {
+                    discovery: {
+                        id: 'discovery',
+                        title: "Phase 0 - Discovery",
+                        subtitle: "Profile DNA",
+                        description: `Analyzing GPA (${studentData.gpa}) and your academic background in ${studentData.department}.`,
+                        content: {
+                            learn: ["GPA Performance Tracking", "Technical Skill Baseline", "Department Analysis"],
+                            why: "Provides the raw data needed for ML career prediction accuracy.",
+                            stats: [
+                                { label: "GPA", value: studentData.gpa },
+                                { label: "Department", value: studentData.department }
+                            ]
+                        }
+                    },
+                    prediction: {
+                        id: 'prediction',
+                        title: "Phase 1 - Career Fit",
+                        subtitle: "AI Prediction",
+                        description: `Predicting your most successful career path as a ${studentData.predicted_career} with ${(studentData.confidence * 100).toFixed(1)}% confidence.`,
+                        content: {
+                            learn: ["Primary Career Path", "Confidence Scoring", "Industry Alignment"],
+                            why: "Eliminates career uncertainty by aligning traits with industry demand.",
+                            stats: [
+                                { label: "Predicted Career", value: studentData.predicted_career },
+                                { label: "Confidence", value: (studentData.confidence * 100).toFixed(0) + "%" }
+                            ]
+                        }
+                    },
+                    skills: {
+                        id: 'skills',
+                        title: "Phase 2 - Skill Gap",
+                        subtitle: "DNA Analysis",
+                        description: "Identifying missing technical skills and prioritizing your learning curve.",
+                        content: {
+                            learn: ["Learned Skills", "Missing Skills", "Skill Progress"],
+                            why: "Focuses your energy on the most critical skills needed for high-paying roles.",
+                            radar: studentData.skill_gaps.priority_skills.map(s => ({ subject: s.skill, value: s.priority_score * 10 }))
+                        }
+                    },
+                    learning: {
+                        id: 'learning',
+                        title: "Phase 3 - Roadmap",
+                        subtitle: "Course Path",
+                        description: `Curating ${studentData.recommended_courses.length} high-impact courses to bridge your skill gaps.`,
+                        content: {
+                            learn: studentData.recommended_courses.slice(0, 5).map(c => c.course_name),
+                            why: "Saves hundreds of hours by pointing you to exact, high-quality learning resources.",
+                            courses: studentData.recommended_courses
+                        }
+                    },
+                    career: {
+                        id: 'career',
+                        title: "Phase 4 - Launch",
+                        subtitle: "Market Ready",
+                        description: "Matching your profile with live job opportunities and industry benchmarks.",
+                        content: {
+                            learn: studentData.recommended_jobs.map(j => `${j.job_title} @@ ${j.company}`),
+                            why: "Connects your digital twin to the real-world job market for immediate impact.",
+                            jobs: studentData.recommended_jobs
+                        }
+                    }
+                };
+            }, [studentData]);
+
+            if (loading) return (
+                <div className="min-h-screen bg-[#020617] flex items-center justify-center">
+                    <div className="flex flex-col items-center">
+                        <div className="w-16 h-16 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin mb-4"></div>
+                        <p className="text-indigo-400 font-bold animate-pulse">SYNCHRONIZING TWIN...</p>
+                    </div>
+                </div>
+            );
+
+            if (error) return (
+                <div className="min-h-screen bg-[#020617] flex items-center justify-center p-8">
+                    <div className="max-w-md w-full bg-red-500/10 border border-red-500/20 p-8 rounded-3xl text-center">
+                        <Icon name="AlertTriangle" size={48} className="text-red-500 mx-auto mb-4" />
+                        <h2 className="text-white text-xl font-bold mb-2">Sync Error</h2>
+                        <p className="text-slate-400 mb-6">{error}</p>
+                        <button onClick={() => window.location.reload()} className="px-6 py-2 bg-red-500 text-white rounded-xl font-bold">Try Again</button>
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="min-h-screen bg-[#020617] text-slate-300 overflow-x-hidden selection:bg-indigo-500/30">
+                    {/* Header */}
+                    <div className="pt-24 pb-16 text-center relative">
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-600/10 blur-[120px] pointer-events-none"></div>
+                        <motion.h1 
+                            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+                            className="text-6xl font-black text-white mb-4 tracking-tighter"
+                        >
+                            2026 STUDENT TWIN
+                        </motion.h1>
+                        <p className="text-indigo-400 font-bold text-lg uppercase tracking-[0.3em]">
+                            {studentData.full_name}'s Career DNA
+                        </p>
+                    </div>
+
+                    {/* The Roadmap Tree */}
+                    <div className="flex flex-col items-center pb-32">
+                        {Object.values(nodes).map((node, index) => (
+                            <React.Fragment key={node.id}>
+                                <RoadmapNode 
+                                    node={node} 
+                                    isLocked={false} 
+                                    isActive={activeNode?.id === node.id} 
+                                    onClick={() => setActiveNode(node)} 
+                                />
+                                {index < Object.values(nodes).length - 1 && (
+                                    <div className="h-16 w-[2px] bg-indigo-500/20 relative">
+                                        <div className="absolute inset-0 bg-indigo-500 line-glow animate-pulse" />
+                                    </div>
+                                )}
+                            </React.Fragment>
+                        ))}
+
+                        {/* Tracks */}
+                        <div className="mt-12 flex gap-4 opacity-40">
+                           {['Software Development', 'Artificial Intelligence', 'Data Science', 'Cloud Computing'].map(t => (
+                             <div key={t} className="px-5 py-2 border border-slate-800 rounded-full font-bold text-[10px] uppercase tracking-widest text-slate-500">{t}</div>
+                           ))}
+                        </div>
+                    </div>
+
+                    {/* Sidebar Reveal */}
+                    <AnimatePresence>
+                        {activeNode && (
+                            <motion.div 
+                                initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
+                                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                                className="fixed inset-y-0 right-0 w-full max-w-[500px] bg-[#0f172a] border-l border-slate-800/50 p-12 z-50 shadow-[-50px_0_100px_rgba(0,0,0,0.7)] overflow-y-auto"
+                            >
+                                <button 
+                                    onClick={() => setActiveNode(null)} 
+                                    className="absolute top-8 right-8 text-slate-500 hover:text-white transition-colors p-2"
+                                >
+                                    <Icon name="X" />
+                                </button>
+                                
+                                <header className="mb-10">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center border border-indigo-500/30 text-indigo-400">
+                                            <Icon name={getIconForPhase(activeNode.id)} />
+                                        </div>
+                                        <h2 className="text-3xl font-bold text-white">{activeNode.title}</h2>
+                                    </div>
+                                    <div className="inline-block px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-black uppercase tracking-widest rounded">
+                                        {activeNode.subtitle}
+                                    </div>
+                                </header>
+
+                                <div className="space-y-10">
+                                    {/* Data Visuals */}
+                                    {activeNode.id === 'skills' && (
+                                        <div className="h-64 bg-black/20 rounded-3xl p-6 border border-slate-800/50 relative group">
+                                            <div className="absolute inset-0 bg-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl pointer-events-none"></div>
+                                            <p className="text-[10px] font-bold text-slate-500 uppercase mb-4 tracking-widest">Skill DNA Coverage</p>
+                                            <ResponsiveContainer width="100%" height="100%">
+                                                <RadarChart data={activeNode.content.radar}>
+                                                    <PolarGrid stroke="#1e293b" />
+                                                    <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 10 }} />
+                                                    <Radar dataKey="value" stroke="#4f46e5" fill="#4f46e5" fillOpacity={0.5} />
+                                                </RadarChart>
+                                            </ResponsiveContainer>
+                                        </div>
+                                    )}
+
+                                    {activeNode.content.stats && (
+                                        <div className="grid grid-cols-2 gap-4">
+                                            {activeNode.content.stats.map(s => (
+                                                <div key={s.label} className="bg-slate-900/50 border border-slate-800/50 p-6 rounded-2xl">
+                                                    <p className="text-[10px] font-bold text-slate-500 uppercase mb-1 tracking-widest">{s.label}</p>
+                                                    <p className="text-white font-bold text-lg truncate">{s.value}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    <section>
+                                        <h3 className="text-white font-bold mb-6 flex items-center gap-2">
+                                            <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full shadow-[0_0_8px_#4f46e5]" /> 
+                                            Expert Insights
+                                        </h3>
+                                        <div className="space-y-6">
+                                            <div className="p-5 bg-indigo-500/5 border border-indigo-500/10 rounded-2xl">
+                                                <p className="text-xs text-indigo-300 font-medium leading-relaxed italic">
+                                                    "{activeNode.content.why}"
+                                                </p>
+                                            </div>
+                                            
+                                            <div>
+                                                <p className="text-[10px] font-black text-slate-500 uppercase mb-4 tracking-widest">Key Takeaways</p>
+                                                <ul className="space-y-4">
+                                                    {activeNode.content.learn.map(item => (
+                                                        <li key={item} className="flex items-start gap-3 text-slate-300 text-sm">
+                                                            <div className="mt-1.5 w-1 h-1 bg-indigo-500 rounded-full shrink-0 line-glow" /> 
+                                                            {item}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                    {activeNode.id === 'learning' && (
+                                        <div className="space-y-3">
+                                            <p className="text-[10px] font-black text-slate-500 uppercase mb-4 tracking-widest">Top Recommendations</p>
+                                            {activeNode.content.courses.slice(0, 3).map(course => (
+                                                <a key={course.course_name} href={course.url} target="_blank" className="block p-4 bg-slate-900/50 border border-slate-800/50 rounded-xl hover:border-indigo-500/50 transition-all group">
+                                                    <div className="flex justify-between items-center">
+                                                        <div>
+                                                            <p className="text-white font-bold text-sm mb-1">{course.course_name}</p>
+                                                            <p className="text-slate-500 text-[10px] font-bold uppercase">{course.provider}</p>
+                                                        </div>
+                                                        <Icon name="ExternalLink" size={14} className="text-slate-600 group-hover:text-indigo-400" />
+                                                    </div>
+                                                </a>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    <button 
+                                        onClick={() => setActiveNode(null)}
+                                        className="w-full py-5 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-2xl transition-all shadow-[0_20px_40px_-10px_rgba(79,70,229,0.3)] mt-8"
+                                    >
+                                        RETURN TO TWIN ROADMAP
+                                    </button>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            );
+        };
+
+        const RoadmapNode = ({ node, isLocked, isActive, onClick }) => (
+            <motion.div 
+                whileHover={{ y: -5 }}
+                onClick={onClick}
+                className={`relative z-10 w-[360px] p-8 rounded-3xl border-2 transition-all duration-500 cursor-pointer group glow-node
+                  ${isActive ? 'bg-[#1e293b] border-indigo-500 shadow-[0_0_50px_rgba(79,70,229,0.2)]' : 'bg-[#0f172a] border-slate-800/50 hover:border-indigo-500/30'}`}
+            >
+                <div className="flex justify-center mb-5">
+                    <div className={`p-3 rounded-xl transition-all duration-500 ${isActive ? 'bg-indigo-500 text-white shadow-[0_0_20px_rgba(79,70,229,0.4)]' : 'bg-slate-900 text-slate-500 group-hover:text-indigo-400'}`}>
+                        {isLocked ? <Icon name="Lock" size={24} /> : <Icon name={getIconForPhase(node.id)} size={24} />}
+                    </div>
+                </div>
+                <h3 className={`text-center font-black text-xl mb-3 tracking-tight ${isLocked ? 'text-slate-600' : 'text-white'}`}>{node.title}</h3>
+                <p className="text-center text-xs text-slate-500 leading-relaxed font-medium px-4">{node.description}</p>
+                
+                {isActive && (
+                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-12 h-1 bg-indigo-500 rounded-full blur-[2px]"></div>
+                )}
+            </motion.div>
+        );
+
+        function getIconForPhase(id) {
+            switch(id) {
+                case 'discovery': return 'Search';
+                case 'prediction': return 'Target';
+                case 'skills': return 'Activity';
+                case 'learning': return 'BookOpen';
+                case 'career': return 'Briefcase';
+                default: return 'Circle';
+            }
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<DigitalTwinRoadmap />);
+    </script>
+</body>
+</html>

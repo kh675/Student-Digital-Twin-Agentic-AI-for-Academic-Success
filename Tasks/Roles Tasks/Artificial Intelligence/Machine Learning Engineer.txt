@@ -1,0 +1,464 @@
+const MACHINE_LEARNING_ENGINEER_ROLE_TASKS = {
+  "Machine Learning Engineer": {
+    phase_1: [
+      {
+        title: "Understand the role of a Machine Learning Engineer and how ML models are trained, evaluated, and used in applications.",
+        type: "role",
+        skillLamp: "Model Evaluation",
+        resources: [
+          { title: "Scikit Learn Model Evaluation", url: "https://scikit-learn.org/stable/modules/model_evaluation.html", type: "Documentation" },
+          { title: "Google Classification Metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", type: "Course" },
+          { title: "Scikit Learn Cross Validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a machine learning workspace using Python, Jupyter or Colab, GitHub, and organized project folders.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Practice Python basics needed for machine learning such as functions, lists, dictionaries, loops, and files.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn NumPy basics for arrays, shapes, indexing, broadcasting, and numerical operations.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Use Pandas to load datasets, inspect rows and columns, check data types, and find missing values.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create simple visualizations to understand distributions, relationships, and outliers in data.",
+        type: "role",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Understand supervised learning, unsupervised learning, classification, regression, and clustering.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for ML notebooks, datasets notes, experiments, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple ML notebook that loads a dataset, explores it, visualizes it, and explains initial observations.",
+        type: "role",
+        skillLamp: "Jupyter Notebook",
+        resources: [
+          { title: "Jupyter Docs", url: "https://docs.jupyter.org/en/latest/", type: "Documentation" },
+          { title: "Google Colab", url: "https://colab.research.google.com/", type: "Tool" },
+          { title: "Google Colab Intro", url: "https://colab.research.google.com/notebooks/intro.ipynb", type: "Tool" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Clean a dataset by handling missing values, duplicated rows, wrong formats, and irrelevant columns.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare features and target variables for a supervised machine learning problem.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      },
+      {
+        title: "Split a dataset into training and testing sets for model validation.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Train a baseline regression model and evaluate it with MAE, MSE, or RMSE.",
+        type: "role",
+        skillLamp: "Model Evaluation",
+        resources: [
+          { title: "Scikit Learn Model Evaluation", url: "https://scikit-learn.org/stable/modules/model_evaluation.html", type: "Documentation" },
+          { title: "Google Classification Metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", type: "Course" },
+          { title: "Scikit Learn Cross Validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Train a baseline classification model and evaluate it with accuracy, precision, recall, and F1 score.",
+        type: "role",
+        skillLamp: "Model Evaluation",
+        resources: [
+          { title: "Scikit Learn Model Evaluation", url: "https://scikit-learn.org/stable/modules/model_evaluation.html", type: "Documentation" },
+          { title: "Google Classification Metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", type: "Course" },
+          { title: "Scikit Learn Cross Validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Compare multiple models and explain which model performs better using clear metrics.",
+        type: "role",
+        skillLamp: "Model Evaluation",
+        resources: [
+          { title: "Scikit Learn Model Evaluation", url: "https://scikit-learn.org/stable/modules/model_evaluation.html", type: "Documentation" },
+          { title: "Google Classification Metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", type: "Course" },
+          { title: "Scikit Learn Cross Validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Use cross-validation to make model evaluation more reliable.",
+        type: "role",
+        skillLamp: "Model Evaluation",
+        resources: [
+          { title: "Scikit Learn Model Evaluation", url: "https://scikit-learn.org/stable/modules/model_evaluation.html", type: "Documentation" },
+          { title: "Google Classification Metrics", url: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", type: "Course" },
+          { title: "Scikit Learn Cross Validation", url: "https://scikit-learn.org/stable/modules/cross_validation.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a supervised machine learning project with data cleaning, training, evaluation, and conclusion.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document the ML project with dataset description, preprocessing steps, model choice, metrics, and limitations.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Build a Scikit-learn pipeline for preprocessing and model training.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Handle categorical features using encoding techniques such as one-hot encoding or ordinal encoding.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      },
+      {
+        title: "Scale numerical features using standardization or normalization when needed.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      },
+      {
+        title: "Tune model hyperparameters using GridSearchCV or RandomizedSearchCV.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Identify overfitting and underfitting by comparing training and validation performance.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Use feature importance or model explainability tools to explain model decisions.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      },
+      {
+        title: "Save and load a trained machine learning model using joblib or pickle.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Build an improved ML project using pipeline, preprocessing, model tuning, and explanation.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write professional ML documentation explaining pipeline, features, tuning, model results, and decisions.",
+        type: "role",
+        skillLamp: "Feature Engineering",
+        resources: [
+          { title: "Google ML Numerical Data", url: "https://developers.google.com/machine-learning/crash-course/numerical-data", type: "Course" },
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Scikit Learn Feature Extraction", url: "https://scikit-learn.org/stable/modules/feature_extraction.html", type: "Course" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Create a simple API endpoint that loads a trained model and returns predictions.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Validate prediction inputs before passing data to the trained model.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a small Streamlit or Gradio interface to test model predictions.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Track experiments using tables, notebooks, MLflow, or Weights & Biases.",
+        type: "role",
+        skillLamp: "Jupyter Notebook",
+        resources: [
+          { title: "Jupyter Docs", url: "https://docs.jupyter.org/en/latest/", type: "Documentation" },
+          { title: "Google Colab", url: "https://colab.research.google.com/", type: "Tool" },
+          { title: "Google Colab Intro", url: "https://colab.research.google.com/notebooks/intro.ipynb", type: "Tool" }
+        ]
+      },
+      {
+        title: "Add model monitoring notes for input quality, prediction errors, drift, and performance changes.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Test the ML API with normal inputs, invalid inputs, empty inputs, and edge cases.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Deploy or publish the machine learning demo using Streamlit Cloud, Hugging Face Spaces, or another platform.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build an end-to-end ML project with pipeline, model, API or demo, testing, and deployment.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the ML project with notebook, model file, API or demo link, screenshots, README, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor ML project code by organizing notebooks, scripts, data folders, model files, and deployment files.",
+        type: "role",
+        skillLamp: "Jupyter Notebook",
+        resources: [
+          { title: "Jupyter Docs", url: "https://docs.jupyter.org/en/latest/", type: "Documentation" },
+          { title: "Google Colab", url: "https://colab.research.google.com/", type: "Tool" },
+          { title: "Google Colab Intro", url: "https://colab.research.google.com/notebooks/intro.ipynb", type: "Tool" }
+        ]
+      },
+      {
+        title: "Write professional ML project documentation with setup, dataset, features, pipeline, metrics, demo, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Create an ML portfolio section with projects, datasets, models, metrics, demos, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create an ML case study explaining the problem, dataset, pipeline, model, evaluation, deployment, and business value.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice ML interview questions about preprocessing, feature engineering, metrics, overfitting, tuning, and deployment.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve ML practice tasks involving cleaning data, training models, tuning parameters, and explaining results.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review all ML projects for reproducible notebooks, correct metrics, clean code, and clear limitations.",
+        type: "role",
+        skillLamp: "Jupyter Notebook",
+        resources: [
+          { title: "Jupyter Docs", url: "https://docs.jupyter.org/en/latest/", type: "Documentation" },
+          { title: "Google Colab", url: "https://colab.research.google.com/", type: "Tool" },
+          { title: "Google Colab Intro", url: "https://colab.research.google.com/notebooks/intro.ipynb", type: "Tool" }
+        ]
+      },
+      {
+        title: "Prepare a final ML demo showing dataset, pipeline, model, prediction examples, metrics, and live demo.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Machine Learning Engineer portfolio with at least three strong ML projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

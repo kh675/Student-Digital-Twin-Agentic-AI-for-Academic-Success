@@ -1,0 +1,101 @@
+# .gitignore for Digital Twin AI Platform
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+
+# Environment Variables
+.env
+.env.local
+.postgres/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# Temporary Files
+*.log
+*.tmp
+.run_logs/
+charts_temp/*.png
+charts_temp/*.jpg
+charts_temp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large Files (optional - use Git LFS instead)
+# *.pkl
+# *.csv
+# embeddings/
+
+# PDF Reports (generated files)
+pdf_reports/
+reports/pdf_reports/
+reports/roadmaps/
+*.pdf
+
+# Temporary Charts
+charts_temp/
+
+# Generated student runtime records
+data/student_inputs.csv
+data/student_inputs/*.json
+data/student_results/*.json
+
+# Model Files (if too large)
+# models/*.pkl
+
+# TypeScript build info and Node builds
+*.tsbuildinfo
+node_modules/
+dist/
+dist-embed/
+frontend/skill-node-network/dist/
+frontend/skill-node-network/dist-embed/
+frontend/mvc/DigitalTwinMVC/WebApplication1/wwwroot/generated-avatars/
+
+# Deployment exclusions (never include in deployment ZIP)
+# .env            (already listed above)
+# .venv/          (already listed above)
+# .run_logs/      (already listed above)
+# .postgres/      (already listed above)
+# node_modules/   (already listed above)

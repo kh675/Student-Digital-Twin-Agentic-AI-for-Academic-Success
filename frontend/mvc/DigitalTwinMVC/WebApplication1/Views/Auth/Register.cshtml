@@ -1,0 +1,75 @@
+@model DigitalTwinMVC.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    ViewData["FullBleedAuth"] = true;
+    ViewData["HideFooter"] = true;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-stage" aria-label="Register for Digital Twin Student">
+    <div class="auth-split">
+        <div class="auth-info">
+            <span class="auth-info-eyebrow">Digital Twin Student</span>
+            <h2>Start your personalized academic journey.</h2>
+            <p>Create your account to unlock your Digital Twin, see your strengths, plan your roadmap, and grow with every step.</p>
+            <ul class="auth-info-points">
+                <li>Securely save your inputs, results, and reports</li>
+                <li>Get a tailored skills and roadmap experience</li>
+                <li>Follow a clear path toward your future career</li>
+            </ul>
+        </div>
+        <div class="auth-glass-wrap">
+            <div class="auth-glass-card">
+                <h1 class="auth-title">Create Your Account</h1>
+                <p class="auth-subtitle">Join Digital Twin Student and start building your personalized academic journey.</p>
+
+                <form asp-action="Register" method="post" id="registerForm" autocomplete="off">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Full name</label>
+                        <input asp-for="FullName" class="form-control" autocomplete="name" placeholder="Your full name" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" placeholder="Create a strong password" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                        <input asp-for="ConfirmPassword" class="form-control" type="password" autocomplete="new-password" placeholder="Repeat your password" />
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-2" type="submit">Register</button>
+                </form>
+
+                <div class="auth-links" style="justify-content:center;">
+                    <a asp-action="Login" asp-route-returnUrl="@returnUrl">Already have an account? Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            function clearRegisterInputs() {
+                var form = document.getElementById("registerForm");
+                if (!form) return;
+                form.querySelectorAll('input[type="email"], input[type="password"], input[type="text"]').forEach(function (input) {
+                    input.value = "";
+                });
+            }
+            clearRegisterInputs();
+            window.addEventListener("pageshow", clearRegisterInputs);
+        })();
+    </script>
+}

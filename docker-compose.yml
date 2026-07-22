@@ -1,0 +1,79 @@
+﻿version: '3.8'
+
+services:
+  # FastAPI Backend
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: digital-twin-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@db:5432/digitaltwin}
+      - SECRET_KEY=${SECRET_KEY:-change-me-use-a-long-random-value}
+      - JWT_EXPIRE_MINUTES=${JWT_EXPIRE_MINUTES:-10080}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-http://localhost:8000/auth/google/callback}
+      - FRONTEND_BASE_URL=${FRONTEND_BASE_URL:-http://localhost:8501}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - COURSERA_API_KEY=${COURSERA_API_KEY}
+      - UDEMY_RAPIDAPI_KEY=${UDEMY_RAPIDAPI_KEY}
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY}
+    volumes:
+      - ./ai/embeddings:/app/ai/embeddings
+      - ./reports/pdf_reports:/app/reports/pdf_reports
+      - ./cache:/app/cache
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    command: gunicorn backend.api.main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+
+  # Streamlit Dashboard (Optional)
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: digital-twin-ui
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+      - API_BASE_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+    command: streamlit run frontend/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: digital-twin-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: digital-twin-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=digitaltwin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+
+

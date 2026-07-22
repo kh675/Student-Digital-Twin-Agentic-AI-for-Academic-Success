@@ -1,0 +1,464 @@
+const TECHNICAL_SUPPORT_NETWORK_SPECIALIST_ROLE_TASKS = {
+  "Technical Support Network Specialist": {
+    phase_1: [
+      {
+        title: "Understand the role of a Technical Support Network Specialist and how they help users solve connectivity, device, and network issues.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic network concepts such as IP address, DNS, DHCP, gateway, Wi-Fi, LAN, WAN, and internet connectivity.",
+        type: "role",
+        skillLamp: "Wi-Fi Basics",
+        resources: [
+          { title: "Wireless Networking Basics", url: "https://www.geeksforgeeks.org/computer-networks/basics-of-wireless-networking/", type: "Guide" },
+          { title: "Wi-Fi Alliance Basics", url: "https://www.wi-fi.org/discover-wi-fi", type: "Guide" },
+          { title: "Microsoft Wi-Fi Troubleshooting", url: "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a network support learning workspace with notes, troubleshooting checklist, Packet Tracer, and screenshots folder.",
+        type: "role",
+        skillLamp: "Packet Tracer",
+        resources: [
+          { title: "Cisco Packet Tracer", url: "https://www.netacad.com/courses/packet-tracer", type: "Tool" },
+          { title: "Packet Tracer Course", url: "https://skillsforall.com/course/getting-started-cisco-packet-tracer", type: "Course" },
+          { title: "GNS3 Docs", url: "https://docs.gns3.com/docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice basic support commands such as ping, traceroute, ipconfig, ifconfig, nslookup, netstat, and arp.",
+        type: "role",
+        skillLamp: "Network Diagnostics",
+        resources: [
+          { title: "Microsoft Ping", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping", type: "Documentation" },
+          { title: "Microsoft Tracert", url: "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert", type: "Documentation" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand common user network problems such as no internet, slow connection, wrong Wi-Fi password, DNS failure, and weak signal.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic device support concepts such as network adapter, drivers, cables, router lights, access points, and restart steps.",
+        type: "role",
+        skillLamp: "Routing Basics",
+        resources: [
+          { title: "Practical Networking Routing", url: "https://www.practicalnetworking.net/series/packet-traveling/routing/", type: "Guide" },
+          { title: "TechTarget Router Definition", url: "https://www.techtarget.com/searchnetworking/definition/router", type: "Guide" },
+          { title: "GeeksforGeeks Networking Basics", url: "https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn support communication basics such as asking clear questions, confirming the issue, staying calm, and explaining steps simply.",
+        type: "role",
+        skillLamp: "Communication",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "Atlassian Working Agreements", url: "https://www.atlassian.com/team-playbook/plays/working-agreements", type: "Guide" },
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for network support notes, troubleshooting checklists, ticket examples, screenshots, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple network support notes project explaining common issues, basic commands, device checks, and first-response steps.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Create a step-by-step troubleshooting checklist for no internet, slow internet, Wi-Fi disconnects, and DNS problems.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Troubleshoot IP configuration issues by checking IP address, subnet mask, gateway, DNS server, and DHCP status.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Troubleshoot DNS issues using nslookup, browser tests, DNS server checks, and domain name verification.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Troubleshoot Wi-Fi issues by checking signal strength, SSID, password, adapter status, channel interference, and router placement.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic ticketing workflow such as opening a ticket, categorizing issue type, adding priority, recording steps, and closing correctly.",
+        type: "role",
+        skillLamp: "Time Management",
+        resources: [
+          { title: "MindTools Time Management", url: "https://www.mindtools.com/pages/article/newHTE_00.htm", type: "Guide" },
+          { title: "Todoist Productivity Methods", url: "https://todoist.com/productivity-methods", type: "Guide" },
+          { title: "Todoist Time Blocking", url: "https://todoist.com/productivity-methods/time-blocking", type: "Tool" }
+        ]
+      },
+      {
+        title: "Write clear support tickets with issue summary, user impact, troubleshooting steps, screenshots, result, and next action.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn escalation basics by knowing when to escalate to network admin, security team, ISP, or system administrator.",
+        type: "role",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a basic network support project with troubleshooting checklist, sample tickets, command outputs, and issue resolution notes.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Document the support project with issue types, troubleshooting flow, ticket samples, screenshots, and lessons learned.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand small office network structure including modem, router, switch, access point, printer, users, and internet service.",
+        type: "role",
+        skillLamp: "Switching Basics",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Network Direction VLANs", url: "https://networkdirection.net/articles/network-theory/taggeduntaggedandnativevlans/", type: "Guide" },
+          { title: "GeeksforGeeks Networking Basics", url: "https://www.geeksforgeeks.org/computer-networks/basics-computer-networking/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a basic network inventory with device name, IP address, MAC address, location, owner, and support notes.",
+        type: "role",
+        skillLamp: "IP Addressing",
+        resources: [
+          { title: "GeeksforGeeks IP Address", url: "https://www.geeksforgeeks.org/computer-science-fundamentals/what-is-an-ip-address/", type: "Guide" },
+          { title: "Cisco IP Addressing", url: "https://www.practicalnetworking.net/series/subnetting/subnetting/", type: "Guide" },
+          { title: "Subnetting Practice", url: "https://www.subnetting.net/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Learn printer and shared device troubleshooting such as IP address, driver, queue, access permission, and connectivity checks.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic remote support practices such as verifying identity, requesting permission, screen sharing safely, and documenting actions.",
+        type: "role",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use Wireshark or basic logs to observe safe network behavior and explain normal traffic patterns.",
+        type: "role",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic security awareness for support work such as phishing, password safety, MFA, suspicious links, and user verification.",
+        type: "role",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a knowledge base article for a common network issue with symptoms, cause, fix steps, screenshots, and prevention tips.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build an intermediate support project with network inventory, knowledge base articles, sample tickets, and troubleshooting evidence.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write professional support documentation with inventory, troubleshooting guides, ticket examples, escalation rules, and user instructions.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a realistic network support scenario with users, devices, common problems, support channels, escalation contacts, and service goals.",
+        type: "role",
+        skillLamp: "Networking Fundamentals",
+        resources: [
+          { title: "Cisco Networking Basics", url: "https://www.netacad.com/courses/networking-basics", type: "Course" },
+          { title: "TechTarget LAN Definition", url: "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN", type: "Guide" },
+          { title: "Practical Networking Fundamentals", url: "https://www.practicalnetworking.net/series/networking-fundamentals/networking-fundamentals/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a complete troubleshooting decision tree for common network problems from first check to escalation.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create an SLA awareness table with priority levels, response time, resolution target, and escalation path.",
+        type: "role",
+        skillLamp: "Time Management",
+        resources: [
+          { title: "MindTools Time Management", url: "https://www.mindtools.com/pages/article/newHTE_00.htm", type: "Guide" },
+          { title: "Todoist Productivity Methods", url: "https://todoist.com/productivity-methods", type: "Guide" },
+          { title: "Todoist Time Blocking", url: "https://todoist.com/productivity-methods/time-blocking", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create a user-facing guide for basic Wi-Fi and internet troubleshooting using simple language and screenshots.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a support dashboard or tracking sheet for open tickets, solved tickets, common issue categories, and average response time.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a basic outage communication plan with user update message, technical notes, escalation contact, and final closure message.",
+        type: "role",
+        skillLamp: "Communication",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "Atlassian Working Agreements", url: "https://www.atlassian.com/team-playbook/plays/working-agreements", type: "Guide" },
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a network support presentation explaining support process, troubleshooting flow, ticket handling, escalation, and common fixes.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real network support project with troubleshooting decision tree, ticket samples, SLA table, user guide, dashboard, and outage plan.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Publish the network support project with documentation, ticket examples, decision tree, dashboard screenshots, user guide, and README.",
+        type: "role",
+        skillLamp: "Support Ticket Writing",
+        resources: [
+          { title: "Atlassian Service Requests", url: "https://www.atlassian.com/itsm/service-request-management", type: "Guide" },
+          { title: "Zendesk Ticketing System", url: "https://www.zendesk.com/service/ticketing-system/", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor network support project files by organizing tickets, guides, screenshots, checklists, dashboard files, and references.",
+        type: "role",
+        skillLamp: "Support Ticket Writing",
+        resources: [
+          { title: "Atlassian Service Requests", url: "https://www.atlassian.com/itsm/service-request-management", type: "Guide" },
+          { title: "Zendesk Ticketing System", url: "https://www.zendesk.com/service/ticketing-system/", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Write professional network support documentation with troubleshooting flow, support commands, ticket templates, escalation rules, and user guides.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a Technical Support Network Specialist portfolio section with troubleshooting guides, ticket samples, dashboards, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a network support case study explaining the user problem, troubleshooting steps, root cause, solution, and prevention tips.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice Technical Support Network Specialist interview questions about DNS, DHCP, Wi-Fi, IP configuration, troubleshooting, tickets, and escalation.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve network support practice tasks involving IP checks, DNS troubleshooting, Wi-Fi issues, printer connectivity, ticket writing, and user guidance.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review all network support projects for clear troubleshooting logic, accurate tickets, simple user instructions, useful screenshots, and clean formatting.",
+        type: "role",
+        skillLamp: "Network Troubleshooting",
+        resources: [
+          { title: "TechTarget Network Switch", url: "https://www.techtarget.com/searchnetworking/definition/switch", type: "Guide" },
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "CompTIA Troubleshooting Methodology", url: "https://www.comptia.org/content/guides/a-guide-to-network-troubleshooting", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final Technical Support Network Specialist demo showing troubleshooting flow, sample tickets, user guide, dashboard, and escalation plan.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Technical Support Network Specialist portfolio with at least three strong support projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

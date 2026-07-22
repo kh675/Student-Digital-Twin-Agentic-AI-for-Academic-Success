@@ -1,0 +1,464 @@
+const BUSINESS_INTELLIGENCE_ANALYST_ROLE_TASKS = {
+  "Business Intelligence Analyst": {
+    phase_1: [
+      {
+        title: "Understand the role of a Business Intelligence Analyst and how BI supports reporting, dashboards, KPIs, and business decisions.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a BI workspace using Excel, Power BI or Tableau, SQL tools, and organized project folders.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn business reporting basics such as KPIs, metrics, dimensions, measures, filters, and drill-downs.",
+        type: "role",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Practice spreadsheet analysis using formulas, sorting, filtering, charts, and pivot tables.",
+        type: "role",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn basic SQL queries for selecting, filtering, sorting, grouping, and aggregating business data.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand common business areas such as sales, marketing, finance, operations, customers, and performance tracking.",
+        type: "role",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create simple charts that show trends, comparisons, categories, and performance changes.",
+        type: "role",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for BI reports, dashboard screenshots, SQL queries, datasets notes, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple BI report that summarizes a small dataset with KPIs, charts, and short insights.",
+        type: "role",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Clean business data by handling missing values, duplicates, wrong formats, inconsistent categories, and unnecessary columns.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Use Power Query or spreadsheet tools to transform columns, split data, merge tables, and prepare reporting data.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a simple data model with fact tables, dimension tables, relationships, and clear field names.",
+        type: "role",
+        skillLamp: "Data Modeling Basics",
+        resources: [
+          { title: "Power BI Relationships", url: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand", type: "Documentation" },
+          { title: "Kimball Dimensional Modeling", url: "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" }
+        ]
+      },
+      {
+        title: "Create calculated fields or measures for totals, averages, percentages, growth, and ratios.",
+        type: "role",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Build KPI cards for business metrics such as revenue, profit, orders, customers, conversion, or satisfaction.",
+        type: "role",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create charts for trends, ranking, comparison, contribution, and category performance.",
+        type: "role",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Use SQL joins to combine business tables such as customers, orders, products, and payments.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a BI dashboard project with cleaned data, data model, KPIs, charts, and basic insights.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document the BI project with data source, cleaning steps, model explanation, KPIs, dashboard screenshots, and insights.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Design a dashboard layout with clear sections for KPIs, filters, trends, comparisons, and detailed tables.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Add dashboard filters, slicers, date ranges, and drill-down interactions.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create time-based analysis such as monthly trends, year-over-year changes, and moving averages.",
+        type: "role",
+        skillLamp: "Data Analysis",
+        resources: [
+          { title: "Pandas Getting Started", url: "https://pandas.pydata.org/docs/getting_started/index.html", type: "Documentation" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" },
+          { title: "Pandas User Guide", url: "https://pandas.pydata.org/docs/user_guide/index.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write SQL queries that answer specific business questions using joins, aggregation, filtering, and sorting.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create executive summary pages that show high-level business performance in a simple visual format.",
+        type: "role",
+        skillLamp: "Business Reporting",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "IBM Data Visualization", url: "https://www.ibm.com/think/topics/data-visualization", type: "Guide" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create insight notes that explain what changed, why it matters, and what action is recommended.",
+        type: "role",
+        skillLamp: "Project Documentation",
+        resources: [
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Write the Docs Beginners Guide", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Validate dashboard numbers by checking formulas, filters, data model relationships, totals, and source data.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build an interactive BI dashboard with filters, KPIs, trend analysis, executive page, and written insights.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write professional dashboard documentation with business questions, data model, formulas, filters, screenshots, and insights.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a real BI problem with business context, target audience, key questions, KPIs, and expected dashboard output.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Collect and combine BI data from multiple sources such as CSV, Excel, database tables, and APIs.",
+        type: "role",
+        skillLamp: "Data Analysis",
+        resources: [
+          { title: "Pandas Getting Started", url: "https://pandas.pydata.org/docs/getting_started/index.html", type: "Documentation" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" },
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a repeatable BI data preparation workflow that can refresh when source data changes.",
+        type: "role",
+        skillLamp: "Data Analysis",
+        resources: [
+          { title: "Pandas Getting Started", url: "https://pandas.pydata.org/docs/getting_started/index.html", type: "Documentation" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" },
+          { title: "Pandas User Guide", url: "https://pandas.pydata.org/docs/user_guide/index.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a complete business dashboard with overview page, detail page, filters, KPIs, and clear chart hierarchy.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a final BI report with executive summary, dashboard screenshots, key findings, recommendations, and limitations.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review dashboard usability by checking readability, colors, labels, filters, chart choices, and audience needs.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Present BI findings to a non-technical audience using simple language, visuals, and recommended actions.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real BI project with data integration, cleaning, modeling, dashboard, report, and presentation.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the BI project with dashboard screenshots, report, SQL queries, README, and final recommendations.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor BI project files by organizing raw data, cleaned data, SQL queries, dashboard files, reports, and screenshots.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write professional BI documentation with setup, data source, data model, measures, dashboard pages, insights, and limitations.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a BI Analyst portfolio section with dashboards, reports, SQL queries, screenshots, and project explanations.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a BI case study explaining business problem, data sources, data model, dashboard, insights, and decisions supported.",
+        type: "role",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice BI interview questions about SQL, dashboards, KPIs, data modeling, Power BI or Tableau, and business insights.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve BI practice tasks involving SQL queries, KPI design, dashboard layout, filters, and insight writing.",
+        type: "role",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review all BI projects for accurate numbers, clear KPI definitions, useful filters, clean design, and professional formatting.",
+        type: "role",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a final BI demo showing business problem, dashboard pages, filters, KPIs, insights, and recommendations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Business Intelligence Analyst portfolio with at least three strong dashboard projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

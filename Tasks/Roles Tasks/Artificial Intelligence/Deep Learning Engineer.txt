@@ -1,0 +1,464 @@
+const DEEP_LEARNING_ENGINEER_ROLE_TASKS = {
+  "Deep Learning Engineer": {
+    phase_1: [
+      {
+        title: "Understand deep learning basics such as neural networks, layers, weights, activation functions, and training.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Set up a deep learning workspace using Python, Jupyter or Colab, GPU runtime, and GitHub.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Practice Python, NumPy, and Pandas basics needed for deep learning experiments.",
+        type: "role",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Understand tensors and how they store data for deep learning models.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn the basic structure of a neural network with input layer, hidden layers, and output layer.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Understand activation functions such as ReLU, sigmoid, tanh, and softmax.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Understand loss functions and optimizers used to train deep learning models.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for deep learning notebooks, datasets notes, models, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple deep learning notebook that creates and trains a small neural network on sample data.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Load and prepare a dataset for deep learning training.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Split data into training, validation, and testing sets for a deep learning experiment.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a feedforward neural network for classification or regression.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Train a neural network and track training loss and validation loss.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Evaluate a deep learning model using accuracy, loss, precision, recall, or F1 score.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Identify overfitting and underfitting from training and validation curves.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Apply regularization techniques such as dropout, early stopping, or weight decay.",
+        type: "role",
+        skillLamp: "AI Fundamentals",
+        resources: [
+          { title: "Elements of AI", url: "https://www.elementsofai.com/", type: "Course" },
+          { title: "IBM Artificial Intelligence", url: "https://www.ibm.com/topics/artificial-intelligence", type: "Guide" },
+          { title: "Google AI Education", url: "https://ai.google/education/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a basic deep learning classification project with training, validation, evaluation, and charts.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Document the deep learning project with dataset, architecture, training settings, metrics, and limitations.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand convolutional neural networks and why they are useful for image data.",
+        type: "role",
+        skillLamp: "CNN Basics",
+        resources: [
+          { title: "TensorFlow CNN Tutorial", url: "https://www.tensorflow.org/tutorials/images/cnn", type: "Tutorial" },
+          { title: "PyTorch CIFAR10 Tutorial", url: "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html", type: "Tutorial" },
+          { title: "CS231n Convolutional Networks", url: "https://cs231n.github.io/convolutional-networks/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a simple CNN for image classification.",
+        type: "role",
+        skillLamp: "Image Classification",
+        resources: [
+          { title: "TensorFlow CNN Tutorial", url: "https://www.tensorflow.org/tutorials/images/cnn", type: "Tutorial" },
+          { title: "PyTorch CIFAR10 Tutorial", url: "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html", type: "Tutorial" },
+          { title: "CS231n Convolutional Networks", url: "https://cs231n.github.io/convolutional-networks/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use data augmentation to improve image model generalization.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand embeddings and sequence models for text or sequential data.",
+        type: "role",
+        skillLamp: "RNN Basics",
+        resources: [
+          { title: "TensorFlow RNN Tutorial", url: "https://www.tensorflow.org/text/tutorials/text_classification_rnn", type: "Tutorial" },
+          { title: "PyTorch Sequence Models", url: "https://pytorch.org/tutorials/beginner/nlp/sequence_models_tutorial.html", type: "Tutorial" },
+          { title: "IBM Recurrent Neural Networks", url: "https://www.ibm.com/topics/recurrent-neural-networks", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a simple text classification model using deep learning.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Use transfer learning with a pre-trained model for image or text tasks.",
+        type: "role",
+        skillLamp: "Model Training",
+        resources: [
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" }
+        ]
+      },
+      {
+        title: "Save and load deep learning models for reuse or deployment.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a deep learning project using CNN, text model, or transfer learning.",
+        type: "role",
+        skillLamp: "CNN Basics",
+        resources: [
+          { title: "TensorFlow CNN Tutorial", url: "https://www.tensorflow.org/tutorials/images/cnn", type: "Tutorial" },
+          { title: "PyTorch CIFAR10 Tutorial", url: "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html", type: "Tutorial" },
+          { title: "CS231n Convolutional Networks", url: "https://cs231n.github.io/convolutional-networks/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write professional documentation explaining model architecture, dataset, training curves, metrics, and examples.",
+        type: "role",
+        skillLamp: "Data Preprocessing",
+        resources: [
+          { title: "Scikit Learn Preprocessing", url: "https://scikit-learn.org/stable/modules/preprocessing.html", type: "Documentation" },
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Create an inference script that loads a trained deep learning model and returns predictions.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Create a FastAPI or Flask endpoint that serves a deep learning model prediction.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a simple Streamlit or Gradio interface to test the deep learning model.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Track deep learning experiments using TensorBoard, MLflow, or Weights & Biases.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Optimize model performance by adjusting architecture, batch size, learning rate, or regularization.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Test the deep learning app with normal inputs, invalid inputs, edge cases, and unclear examples.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Review responsible AI risks such as bias, privacy, wrong predictions, and model limitations.",
+        type: "role",
+        skillLamp: "Machine Learning Basics",
+        resources: [
+          { title: "Google ML Crash Course", url: "https://developers.google.com/machine-learning/crash-course", type: "Course" },
+          { title: "Scikit Learn Supervised Learning", url: "https://scikit-learn.org/stable/supervised_learning.html", type: "Course" },
+          { title: "Scikit Learn Getting Started", url: "https://scikit-learn.org/stable/getting_started.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build an end-to-end deep learning project with model training, inference API, demo UI, and testing.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Publish the deep learning project with notebook, model explanation, demo link, screenshots, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor deep learning project code by organizing notebooks, scripts, data folders, models, and deployment files.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Write professional deep learning documentation with setup, dataset, architecture, training, metrics, demo, and limitations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a deep learning portfolio section with projects, datasets, architectures, metrics, demos, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a deep learning case study explaining the problem, data, architecture, training, results, deployment, and risks.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Practice deep learning interview questions about neural networks, CNNs, transfer learning, overfitting, metrics, and deployment.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve deep learning practice tasks involving image classification, text classification, transfer learning, and model evaluation.",
+        type: "role",
+        skillLamp: "Image Classification",
+        resources: [
+          { title: "TensorFlow CNN Tutorial", url: "https://www.tensorflow.org/tutorials/images/cnn", type: "Tutorial" },
+          { title: "PyTorch CIFAR10 Tutorial", url: "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html", type: "Tutorial" },
+          { title: "CS231n Convolutional Networks", url: "https://cs231n.github.io/convolutional-networks/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review all deep learning projects for reproducible notebooks, correct metrics, clean code, and clear limitations.",
+        type: "role",
+        skillLamp: "Neural Networks Basics",
+        resources: [
+          { title: "Google Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks", type: "Course" },
+          { title: "TensorFlow Keras", url: "https://www.tensorflow.org/guide/keras", type: "Documentation" },
+          { title: "PyTorch Neural Networks", url: "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Prepare a final deep learning demo showing dataset, architecture, prediction examples, training curves, and live demo.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Deep Learning Engineer portfolio with at least three strong deep learning projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

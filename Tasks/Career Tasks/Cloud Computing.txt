@@ -1,0 +1,214 @@
+const CLOUD_COMPUTING_CAREER_TASKS = {
+  "Cloud Computing": {
+    phase_1: [
+      {
+        title: "Understand cloud computing basics such as servers, storage, networking, regions, and scalability.",
+        type: "career",
+        skillLamp: "Cloud Storage",
+        resources: [
+          { title: "AWS S3 Guide", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", type: "Documentation" },
+          { title: "Azure Blob Storage", url: "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction", type: "Documentation" },
+          { title: "Google Cloud Storage", url: "https://cloud.google.com/storage/docs/introduction", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn the difference between public cloud, private cloud, hybrid cloud, and multi-cloud.",
+        type: "career",
+        skillLamp: "Cloud Computing Fundamentals",
+        resources: [
+          { title: "AWS Cloud Computing", url: "https://aws.amazon.com/what-is-cloud-computing/", type: "Guide" },
+          { title: "Azure Cloud Concepts", url: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/", type: "Course" },
+          { title: "Google Cloud Overview", url: "https://cloud.google.com/docs/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a basic cloud learning workspace with notes, terminal tools, GitHub, and documentation folders.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository to document cloud notes, diagrams, commands, screenshots, and practice results.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Understand cloud service models such as IaaS, PaaS, SaaS, and serverless computing.",
+        type: "career",
+        skillLamp: "Cloud Computing Fundamentals",
+        resources: [
+          { title: "AWS Cloud Computing", url: "https://aws.amazon.com/what-is-cloud-computing/", type: "Guide" },
+          { title: "Azure Cloud Concepts", url: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/", type: "Course" },
+          { title: "Google Cloud Overview", url: "https://cloud.google.com/docs/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn basic cloud storage concepts such as object storage, block storage, file storage, and backups.",
+        type: "career",
+        skillLamp: "Cloud Storage",
+        resources: [
+          { title: "AWS S3 Guide", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", type: "Documentation" },
+          { title: "Azure Blob Storage", url: "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction", type: "Documentation" },
+          { title: "Google Cloud Storage", url: "https://cloud.google.com/storage/docs/introduction", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn basic cloud networking concepts such as VPC, subnets, IP addresses, DNS, and security groups.",
+        type: "career",
+        skillLamp: "Cloud Networking",
+        resources: [
+          { title: "AWS VPC", url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html", type: "Documentation" },
+          { title: "Azure Virtual Network", url: "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview", type: "Documentation" },
+          { title: "Google VPC", url: "https://cloud.google.com/vpc/docs/vpc", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a simple cloud architecture diagram showing users, application, storage, database, and network flow.",
+        type: "career",
+        skillLamp: "Cloud Storage",
+        resources: [
+          { title: "AWS S3 Guide", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", type: "Documentation" },
+          { title: "Azure Blob Storage", url: "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction", type: "Documentation" },
+          { title: "Google Cloud Storage", url: "https://cloud.google.com/storage/docs/introduction", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Deploy a simple static website or sample application using a cloud or hosting platform.",
+        type: "career",
+        skillLamp: "Simple Deployment",
+        resources: [
+          { title: "Netlify Deploys", url: "https://docs.netlify.com/site-deploys/overview/", type: "Documentation" },
+          { title: "Render Deploys", url: "https://render.com/docs/deploys", type: "Documentation" },
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn basic identity and access management concepts such as users, roles, permissions, and least privilege.",
+        type: "career",
+        skillLamp: "Cloud Security Basics",
+        resources: [
+          { title: "AWS Security Pillar", url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", type: "Documentation" },
+          { title: "Azure Security Fundamentals", url: "https://learn.microsoft.com/en-us/azure/security/fundamentals/overview", type: "Documentation" },
+          { title: "Google Cloud Security", url: "https://cloud.google.com/security/best-practices", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand basic cloud monitoring concepts such as logs, metrics, alerts, and service health.",
+        type: "career",
+        skillLamp: "Monitoring Basics",
+        resources: [
+          { title: "AWS CloudWatch", url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html", type: "Documentation" },
+          { title: "Azure Monitor", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/overview", type: "Documentation" },
+          { title: "Google Cloud Monitoring", url: "https://cloud.google.com/monitoring/docs", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document a cloud deployment with architecture diagram, setup steps, screenshots, and final result.",
+        type: "career",
+        skillLamp: "Cloud Architecture Basics",
+        resources: [
+          { title: "AWS Architecture Center", url: "https://aws.amazon.com/architecture/", type: "Guide" },
+          { title: "Azure Architecture Center", url: "https://learn.microsoft.com/en-us/azure/architecture/", type: "Guide" },
+          { title: "Google Cloud Architecture", url: "https://cloud.google.com/architecture", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Build a small cloud project that includes hosting, storage, database, or API service.",
+        type: "career",
+        skillLamp: "Cloud Storage",
+        resources: [
+          { title: "AWS S3 Guide", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", type: "Documentation" },
+          { title: "Azure Blob Storage", url: "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction", type: "Documentation" },
+          { title: "Google Cloud Storage", url: "https://cloud.google.com/storage/docs/introduction", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review basic cloud security concepts such as encryption, private access, secrets, IAM, and safe configuration.",
+        type: "career",
+        skillLamp: "Cloud Security Basics",
+        resources: [
+          { title: "AWS Security Pillar", url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", type: "Documentation" },
+          { title: "Azure Security Fundamentals", url: "https://learn.microsoft.com/en-us/azure/security/fundamentals/overview", type: "Documentation" },
+          { title: "Google Cloud Security", url: "https://cloud.google.com/security/best-practices", type: "Guide" }
+        ]
+      },
+      {
+        title: "Test and troubleshoot a deployed cloud service using browser, logs, terminal commands, and documentation.",
+        type: "career",
+        skillLamp: "Monitoring Basics",
+        resources: [
+          { title: "AWS CloudWatch", url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html", type: "Documentation" },
+          { title: "Azure Monitor", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/overview", type: "Documentation" },
+          { title: "Google Cloud Monitoring", url: "https://cloud.google.com/monitoring/docs", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Publish the cloud project with README, architecture diagram, setup steps, screenshots, and live link if available.",
+        type: "career",
+        skillLamp: "Cloud Architecture Basics",
+        resources: [
+          { title: "AWS Architecture Center", url: "https://aws.amazon.com/architecture/", type: "Guide" },
+          { title: "Azure Architecture Center", url: "https://learn.microsoft.com/en-us/azure/architecture/", type: "Guide" },
+          { title: "Google Cloud Architecture", url: "https://cloud.google.com/architecture", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare a Cloud Computing CV that highlights deployments, cloud services, diagrams, tools, and troubleshooting skills.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve GitHub and LinkedIn profiles with cloud projects, architecture diagrams, and deployment notes.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common cloud interview questions about IAM, storage, networking, deployment, monitoring, and security.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a Cloud Computing portfolio plan with deployments, diagrams, service explanations, screenshots, and live links.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

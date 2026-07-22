@@ -1,0 +1,464 @@
+const CYBERSECURITY_ANALYST_ROLE_TASKS = {
+  "Cybersecurity Analyst": {
+    phase_1: [
+      {
+        title: "Understand the role of a Cybersecurity Analyst and how analysts protect systems, networks, data, and users.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic security concepts such as confidentiality, integrity, availability, threats, vulnerabilities, and risk.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Set up a cybersecurity learning workspace with a browser, notes, virtual machine, and safe practice accounts.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand common cyber threats such as malware, phishing, brute force attacks, ransomware, and social engineering.",
+        type: "role",
+        skillLamp: "Common Cyber Attacks",
+        resources: [
+          { title: "MITRE ATT&CK", url: "https://attack.mitre.org/", type: "Guide" },
+          { title: "Microsoft Security 101", url: "https://www.microsoft.com/en-us/security/business/security-101", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn basic networking concepts used in cybersecurity such as IP addresses, ports, DNS, HTTP, HTTPS, and firewalls.",
+        type: "role",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice basic command-line skills such as navigating files, checking network info, and reading logs.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn basic Linux security concepts such as users, permissions, files, processes, and services.",
+        type: "role",
+        skillLamp: "System Security",
+        resources: [
+          { title: "Linux Permissions", url: "https://www.redhat.com/en/blog/linux-file-permissions-explained", type: "Guide" },
+          { title: "Microsoft Windows Security", url: "https://learn.microsoft.com/en-us/windows/security/", type: "Documentation" },
+          { title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for cybersecurity notes, lab screenshots, reports, commands, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple cybersecurity notes project explaining basic threats, risks, networking terms, and safe security practices.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Understand common vulnerabilities such as weak passwords, outdated software, misconfiguration, and insecure access.",
+        type: "role",
+        skillLamp: "Vulnerability Management",
+        resources: [
+          { title: "NIST Vulnerability Database", url: "https://nvd.nist.gov/vuln", type: "Reference" },
+          { title: "OWASP Vulnerability Management", url: "https://owasp.org/www-project-vulnerability-management-guide/", type: "Guide" },
+          { title: "NIST NVD", url: "https://nvd.nist.gov/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn basic web security concepts such as authentication, sessions, cookies, input validation, and HTTPS.",
+        type: "role",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice identifying phishing emails and suspicious messages using safe examples.",
+        type: "role",
+        skillLamp: "Common Cyber Attacks",
+        resources: [
+          { title: "MITRE ATT&CK", url: "https://attack.mitre.org/", type: "Guide" },
+          { title: "Microsoft Security 101", url: "https://www.microsoft.com/en-us/security/business/security-101", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn password security basics such as strong passwords, hashing, MFA, password managers, and account protection.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Use basic network tools such as ping, traceroute, nslookup, netstat, and ipconfig or ifconfig.",
+        type: "role",
+        skillLamp: "Security Tools Basics",
+        resources: [
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "Nmap Reference", url: "https://nmap.org/book/man.html", type: "Documentation" },
+          { title: "OWASP ZAP Getting Started", url: "https://www.zaproxy.org/getting-started/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Capture and inspect simple network traffic using Wireshark in a safe lab environment.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Read basic system logs and identify normal events, warnings, errors, and suspicious activity.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Build a basic security checklist for personal devices, accounts, browsers, passwords, updates, and backups.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a basic cybersecurity report explaining threats, vulnerabilities, logs, network observations, and recommendations.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand security monitoring and how alerts are generated from logs, network activity, and endpoint events.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn SIEM basics such as log collection, correlation rules, alerts, dashboards, and incident queues.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice writing simple log search queries to find failed logins, suspicious IPs, and unusual activity.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Understand incident response basics such as detection, triage, containment, eradication, recovery, and lessons learned.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Classify security alerts by severity, affected asset, possible impact, and required response action.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Use MITRE ATT&CK to understand attacker tactics, techniques, and procedures.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write a simple incident ticket with alert summary, evidence, affected system, severity, and recommended action.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a small security monitoring project using sample logs, search queries, alerts, and incident notes.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document the monitoring project with log source, detection logic, screenshots, alert explanation, and response steps.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a real cybersecurity analysis scenario with assets, threats, logs, possible impact, and investigation goals.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Investigate a suspicious login or network event using logs, timestamps, IP addresses, and user activity.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Perform basic vulnerability assessment by identifying weak configurations, outdated software, and exposed services.",
+        type: "role",
+        skillLamp: "Vulnerability Management",
+        resources: [
+          { title: "NIST Vulnerability Database", url: "https://nvd.nist.gov/vuln", type: "Reference" },
+          { title: "OWASP Vulnerability Management", url: "https://owasp.org/www-project-vulnerability-management-guide/", type: "Guide" },
+          { title: "NIST NVD", url: "https://nvd.nist.gov/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a risk matrix that rates threats by likelihood, impact, severity, and recommended controls.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Recommend basic security controls such as MFA, patching, least privilege, backups, firewall rules, and monitoring.",
+        type: "role",
+        skillLamp: "Vulnerability Management",
+        resources: [
+          { title: "NIST Vulnerability Database", url: "https://nvd.nist.gov/vuln", type: "Reference" },
+          { title: "OWASP Vulnerability Management", url: "https://owasp.org/www-project-vulnerability-management-guide/", type: "Guide" },
+          { title: "NIST NVD", url: "https://nvd.nist.gov/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Prepare an incident response report with timeline, evidence, affected assets, impact, actions, and lessons learned.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Present cybersecurity findings to a non-technical audience using simple language, visuals, risks, and recommendations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real cybersecurity analyst project with scenario, logs, investigation, risk matrix, controls, and final report.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Publish the cybersecurity analyst project with screenshots, investigation notes, risk matrix, report, and README file.",
+        type: "role",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor cybersecurity project files by organizing notes, screenshots, logs, reports, diagrams, and references.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Write professional cybersecurity documentation with scenario, tools, evidence, analysis, findings, recommendations, and limitations.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a Cybersecurity Analyst portfolio section with lab reports, investigations, risk analysis, screenshots, and GitHub links.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a cybersecurity case study explaining the incident, evidence, investigation process, impact, response, and lessons learned.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice Cybersecurity Analyst interview questions about networking, logs, SIEM, incidents, vulnerabilities, and risk.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve cybersecurity practice labs involving logs, network analysis, phishing, vulnerability review, and incident triage.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review all cybersecurity projects for clear evidence, accurate findings, safe wording, useful recommendations, and professional formatting.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a final Cybersecurity Analyst demo showing scenario, logs, investigation steps, findings, risk level, and recommendations.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Cybersecurity Analyst portfolio with at least three strong security analysis projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

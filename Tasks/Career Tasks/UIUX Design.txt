@@ -1,0 +1,214 @@
+const UI_UX_DESIGN_CAREER_TASKS = {
+  "UI/UX Design": {
+    phase_1: [
+      {
+        title: "Understand basic UI/UX concepts such as users, needs, usability, visual design, and product goals.",
+        type: "career",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman UX Basics", url: "https://www.nngroup.com/articles/definition-user-experience/", type: "Guide" },
+          { title: "Material Design Foundations", url: "https://m3.material.io/foundations", type: "Guide" },
+          { title: "Figma Get Started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a design workspace using Figma and organize files for practice projects.",
+        type: "career",
+        skillLamp: "Figma",
+        resources: [
+          { title: "Figma Get Started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", type: "Documentation" },
+          { title: "Figma Design Basics", url: "https://www.figma.com/resource-library/design-basics/", type: "Guide" },
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn basic visual design principles such as alignment, spacing, contrast, hierarchy, and consistency.",
+        type: "career",
+        skillLamp: "Visual Hierarchy",
+        resources: [
+          { title: "Nielsen Norman Visual Hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", type: "Guide" },
+          { title: "Material Design Foundations", url: "https://m3.material.io/foundations", type: "Guide" },
+          { title: "Figma Design Basics", url: "https://www.figma.com/resource-library/design-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple UI style board with colors, fonts, buttons, cards, and layout examples.",
+        type: "career",
+        skillLamp: "Design Systems Basics",
+        resources: [
+          { title: "Material Design", url: "https://m3.material.io/", type: "Guide" },
+          { title: "Figma Components", url: "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma", type: "Documentation" },
+          { title: "Design Systems Handbook", url: "https://www.designbetter.co/design-systems-handbook", type: "Guide" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Create simple user personas based on user goals, problems, needs, and behavior.",
+        type: "career",
+        skillLamp: "User Research Basics",
+        resources: [
+          { title: "Nielsen Norman UX Research", url: "https://www.nngroup.com/articles/which-ux-research-methods/", type: "Guide" },
+          { title: "Google Forms", url: "https://www.google.com/forms/about/", type: "Tool" },
+          { title: "Nielsen Norman UX Definition", url: "https://www.nngroup.com/articles/definition-user-experience/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple user flow for a small app or website feature.",
+        type: "career",
+        skillLamp: "User Flows",
+        resources: [
+          { title: "Lucidchart User Flow", url: "https://www.lucidchart.com/blog/how-to-make-a-user-flow-diagram", type: "Guide" },
+          { title: "Figma FigJam", url: "https://www.figma.com/figjam/", type: "Tool" },
+          { title: "Nielsen Norman Journey Mapping", url: "https://www.nngroup.com/articles/journey-mapping-101/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design low-fidelity wireframes for the main screens of a small product idea.",
+        type: "career",
+        skillLamp: "Wireframing",
+        resources: [
+          { title: "Figma Wireframing", url: "https://www.figma.com/resource-library/what-is-wireframing/", type: "Guide" },
+          { title: "Balsamiq Wireframes", url: "https://balsamiq.com/learn/articles/what-are-wireframes/", type: "Guide" },
+          { title: "Nielsen Norman Wireflows", url: "https://www.nngroup.com/articles/wireflows/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Turn a low-fidelity wireframe into a simple high-fidelity screen using colors, typography, and spacing.",
+        type: "career",
+        skillLamp: "Wireframing",
+        resources: [
+          { title: "Figma Wireframing", url: "https://www.figma.com/resource-library/what-is-wireframing/", type: "Guide" },
+          { title: "Balsamiq Wireframes", url: "https://balsamiq.com/learn/articles/what-are-wireframes/", type: "Guide" },
+          { title: "Nielsen Norman Wireflows", url: "https://www.nngroup.com/articles/wireflows/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Learn basic usability principles and common UI mistakes that reduce user experience quality.",
+        type: "career",
+        skillLamp: "UI Design Principles",
+        resources: [
+          { title: "Nielsen Norman UX Basics", url: "https://www.nngroup.com/articles/definition-user-experience/", type: "Guide" },
+          { title: "Material Design Foundations", url: "https://m3.material.io/foundations", type: "Guide" },
+          { title: "Figma Get Started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create reusable design components such as buttons, cards, inputs, navigation, and forms.",
+        type: "career",
+        skillLamp: "Design Components",
+        resources: [
+          { title: "Figma Components", url: "https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma", type: "Documentation" },
+          { title: "Material Components", url: "https://m3.material.io/components", type: "Guide" },
+          { title: "Apple HIG", url: "https://developer.apple.com/design/human-interface-guidelines/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a clickable prototype to show how users move between screens.",
+        type: "career",
+        skillLamp: "Prototyping",
+        resources: [
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" },
+          { title: "NN/g UX Prototyping", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", type: "Guide" },
+          { title: "Figma Share Prototypes", url: "https://help.figma.com/hc/en-us/articles/360040531773-Share-files-and-prototypes", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document a UI/UX design project with problem, users, wireframes, final screens, and design decisions.",
+        type: "career",
+        skillLamp: "Wireframing",
+        resources: [
+          { title: "Figma Wireframing", url: "https://www.figma.com/resource-library/what-is-wireframing/", type: "Guide" },
+          { title: "Balsamiq Wireframes", url: "https://balsamiq.com/learn/articles/what-are-wireframes/", type: "Guide" },
+          { title: "Nielsen Norman Wireflows", url: "https://www.nngroup.com/articles/wireflows/", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Run a simple usability test by asking users to complete one task and observing problems.",
+        type: "career",
+        skillLamp: "Usability Testing",
+        resources: [
+          { title: "Nielsen Norman Usability Testing", url: "https://www.nngroup.com/articles/usability-testing-101/", type: "Guide" },
+          { title: "Maze Usability Testing", url: "https://maze.co/guides/usability-testing/", type: "Guide" },
+          { title: "Usability.gov Testing", url: "https://www.usability.gov/how-to-and-tools/methods/usability-testing.html", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve a design based on user feedback and explain what changed.",
+        type: "career",
+        skillLamp: "UX Fundamentals",
+        resources: [
+          { title: "Nielsen Norman UX Definition", url: "https://www.nngroup.com/articles/definition-user-experience/", type: "Guide" },
+          { title: "Google UX Design", url: "https://grow.google/certificates/ux-design/", type: "Course" },
+          { title: "Nielsen Norman UX Research Methods", url: "https://www.nngroup.com/articles/which-ux-research-methods/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Design a complete small product flow with consistent screens, components, and prototype links.",
+        type: "career",
+        skillLamp: "Prototyping",
+        resources: [
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" },
+          { title: "NN/g UX Prototyping", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", type: "Guide" },
+          { title: "Figma Share Prototypes", url: "https://help.figma.com/hc/en-us/articles/360040531773-Share-files-and-prototypes", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Publish a design case study with screenshots, user problem, process, and final prototype.",
+        type: "career",
+        skillLamp: "Prototyping",
+        resources: [
+          { title: "Figma Prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", type: "Documentation" },
+          { title: "NN/g UX Prototyping", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", type: "Guide" },
+          { title: "Figma Share Prototypes", url: "https://help.figma.com/hc/en-us/articles/360040531773-Share-files-and-prototypes", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare a UI/UX Design CV that highlights design tools, case studies, research, and prototypes.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve LinkedIn, Behance, Dribbble, or portfolio profiles with design work and clear descriptions.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common UI/UX interview questions about users, design decisions, feedback, and case studies.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a UI/UX portfolio plan with case studies, prototypes, screenshots, design process, and final outcomes.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

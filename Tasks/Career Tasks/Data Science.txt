@@ -1,0 +1,214 @@
+const DATA_SCIENCE_CAREER_TASKS = {
+  "Data Science": {
+    phase_1: [
+      {
+        title: "Understand the data science workflow from collecting data to cleaning, analysis, visualization, and reporting.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Set up a basic data science workspace using Python, notebooks, and organized project folders.",
+        type: "career",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn basic Python libraries for data science such as NumPy, Pandas, and Matplotlib.",
+        type: "career",
+        skillLamp: "Python",
+        resources: [
+          { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", type: "Documentation" },
+          { title: "Python Getting Started", url: "https://www.python.org/about/gettingstarted/", type: "Course" },
+          { title: "W3Schools Python", url: "https://www.w3schools.com/python/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for data notebooks, datasets notes, charts, and README documentation.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Load a simple dataset and inspect rows, columns, data types, and missing values.",
+        type: "career",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Clean missing, duplicated, or incorrect values in a small dataset.",
+        type: "career",
+        skillLamp: "Data Cleaning",
+        resources: [
+          { title: "Pandas Missing Data", url: "https://pandas.pydata.org/docs/user_guide/missing_data.html", type: "Course" },
+          { title: "IBM Data Cleaning", url: "https://www.ibm.com/think/topics/data-cleaning", type: "Guide" },
+          { title: "Pandas Duplicate Labels", url: "https://pandas.pydata.org/docs/user_guide/duplicates.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice basic statistics such as mean, median, mode, distribution, correlation, and outliers.",
+        type: "career",
+        skillLamp: "Statistics Basics",
+        resources: [
+          { title: "Khan Academy Statistics and Probability", url: "https://www.khanacademy.org/math/statistics-probability", type: "Course" },
+          { title: "Google ML Terminology", url: "https://developers.google.com/machine-learning/crash-course/framing/ml-terminology", type: "Course" },
+          { title: "Pandas Getting Started", url: "https://pandas.pydata.org/docs/getting_started/index.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create simple charts to explore patterns, relationships, and trends in data.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Build an exploratory data analysis notebook with questions, charts, observations, and conclusions.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Learn basic SQL for selecting, filtering, sorting, grouping, and joining data.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a simple data report that explains the problem, dataset, charts, and key findings.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Document a data science notebook with clear sections, comments, charts, and final conclusion.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Build a complete data science project from dataset selection to final insights.",
+        type: "career",
+        skillLamp: "Data Storytelling",
+        resources: [
+          { title: "HBS Data Storytelling", url: "https://online.hbs.edu/blog/post/data-storytelling", type: "Guide" },
+          { title: "Power BI Reports", url: "https://learn.microsoft.com/en-us/power-bi/create-reports/", type: "Documentation" },
+          { title: "Google Data Analytics", url: "https://grow.google/certificates/data-analytics/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a simple dashboard or visual report using a data visualization tool.",
+        type: "career",
+        skillLamp: "Dashboard Building",
+        resources: [
+          { title: "Power BI Fundamentals", url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/", type: "Documentation" },
+          { title: "Microsoft Power BI Learning", url: "https://learn.microsoft.com/en-us/power-bi/guided-learning/", type: "Course" },
+          { title: "Looker Studio Help", url: "https://cloud.google.com/looker-studio", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review data project quality by checking cleaning steps, charts, conclusions, and README explanation.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Publish the final data science project with notebook, dataset notes, charts, README, and summary.",
+        type: "career",
+        skillLamp: "Data Visualization",
+        resources: [
+          { title: "Matplotlib Tutorials", url: "https://matplotlib.org/stable/tutorials/index.html", type: "Course" },
+          { title: "Seaborn Tutorial", url: "https://seaborn.pydata.org/tutorial.html", type: "Documentation" },
+          { title: "Data Visualization Catalogue", url: "https://datavizcatalogue.com/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare a Data Science CV that highlights datasets, tools, analysis, dashboards, and project outcomes.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve GitHub, Kaggle, and LinkedIn profiles with data projects and clear descriptions.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common data science interview questions about SQL, statistics, cleaning, charts, and project explanation.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a data science portfolio plan with notebooks, dashboards, datasets, findings, and business conclusions.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

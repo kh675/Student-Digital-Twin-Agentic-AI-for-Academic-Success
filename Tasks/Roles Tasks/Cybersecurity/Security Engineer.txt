@@ -1,0 +1,464 @@
+const SECURITY_ENGINEER_ROLE_TASKS = {
+  "Security Engineer": {
+    phase_1: [
+      {
+        title: "Understand the role of a Security Engineer and how security engineering protects applications, systems, networks, and cloud environments.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn security principles such as confidentiality, integrity, availability, least privilege, defense in depth, and secure by design.",
+        type: "role",
+        skillLamp: "Access Control",
+        resources: [
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a security engineering learning workspace with notes, virtual machines, security tools, and safe lab environments.",
+        type: "role",
+        skillLamp: "Security Tools Basics",
+        resources: [
+          { title: "Wireshark User Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", type: "Documentation" },
+          { title: "Nmap Reference", url: "https://nmap.org/book/man.html", type: "Documentation" },
+          { title: "OWASP ZAP Getting Started", url: "https://www.zaproxy.org/getting-started/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review networking basics such as IP addresses, ports, DNS, HTTP, HTTPS, TLS, VPNs, and firewalls.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn Linux and Windows security basics such as users, permissions, services, updates, logs, and secure configuration.",
+        type: "role",
+        skillLamp: "Log Analysis",
+        resources: [
+          { title: "Microsoft Log Analytics", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial", type: "Tutorial" },
+          { title: "Google Cloud Logs Explorer", url: "https://cloud.google.com/logging/docs/view/logs-explorer-interface", type: "Documentation" },
+          { title: "Microsoft Log Query Tutorial", url: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Understand common security threats such as phishing, malware, misconfiguration, weak access control, and data exposure.",
+        type: "role",
+        skillLamp: "Access Control",
+        resources: [
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand basic cryptography concepts such as hashing, encryption, TLS, certificates, keys, and secure storage.",
+        type: "role",
+        skillLamp: "File System Basics",
+        resources: [
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" },
+          { title: "Sleuth Kit Tools", url: "https://www.sleuthkit.org/sleuthkit/", type: "Tool" },
+          { title: "Microsoft File Systems", url: "https://learn.microsoft.com/en-us/windows/win32/fileio/file-systems", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository for security engineering notes, diagrams, configuration examples, checklists, and README documentation.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple security engineering notes project explaining principles, threats, controls, and secure configuration basics.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Learn secure system hardening basics for operating systems, user accounts, services, updates, and access permissions.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a basic access control plan using least privilege, strong passwords, MFA, account review, and role separation.",
+        type: "role",
+        skillLamp: "Access Control",
+        resources: [
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Understand network security controls such as firewalls, segmentation, VPNs, IDS, IPS, and secure remote access.",
+        type: "role",
+        skillLamp: "Firewall Basics",
+        resources: [
+          { title: "Fortinet Firewall Guide", url: "https://www.fortinet.com/resources/cyberglossary/firewall", type: "Guide" },
+          { title: "Microsoft Firewall", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/", type: "Documentation" },
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a simple firewall rule plan that explains allowed traffic, blocked traffic, ports, sources, and destinations.",
+        type: "role",
+        skillLamp: "Firewall Basics",
+        resources: [
+          { title: "Fortinet Firewall Guide", url: "https://www.fortinet.com/resources/cyberglossary/firewall", type: "Guide" },
+          { title: "Microsoft Firewall", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/", type: "Documentation" },
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn application security basics such as input validation, authentication, authorization, secure sessions, and safe errors.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review secure coding practices such as validation, output encoding, secret handling, error handling, and dependency safety.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a basic vulnerability management workflow for discovering, prioritizing, assigning, fixing, and verifying issues.",
+        type: "role",
+        skillLamp: "Time Management",
+        resources: [
+          { title: "MindTools Time Management", url: "https://www.mindtools.com/pages/article/newHTE_00.htm", type: "Guide" },
+          { title: "Todoist Productivity Methods", url: "https://todoist.com/productivity-methods", type: "Guide" },
+          { title: "Todoist Time Blocking", url: "https://todoist.com/productivity-methods/time-blocking", type: "Tool" }
+        ]
+      },
+      {
+        title: "Build a basic security hardening checklist for a small server, web app, or internal system.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a security baseline report with controls, risks, current gaps, and recommended improvements.",
+        type: "role",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Understand cloud security basics such as identity, permissions, storage security, logging, network rules, and shared responsibility.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Learn identity and access management basics such as users, groups, roles, policies, service accounts, and permission review.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Review logging and monitoring requirements for security events, authentication activity, system changes, and alerts.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a basic detection plan for suspicious logins, privilege changes, configuration changes, and unusual network activity.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Understand DevSecOps basics such as secure CI/CD, dependency scanning, secrets scanning, and security gates.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a dependency security review process for checking vulnerable packages and updating unsafe dependencies.",
+        type: "role",
+        skillLamp: "Vulnerability Management",
+        resources: [
+          { title: "NIST Vulnerability Database", url: "https://nvd.nist.gov/vuln", type: "Reference" },
+          { title: "OWASP Vulnerability Management", url: "https://owasp.org/www-project-vulnerability-management-guide/", type: "Guide" },
+          { title: "NIST NVD", url: "https://nvd.nist.gov/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Create a secrets management plan for API keys, tokens, passwords, environment variables, and rotation practices.",
+        type: "role",
+        skillLamp: "Cybersecurity Fundamentals",
+        resources: [
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "IBM Cybersecurity", url: "https://www.ibm.com/topics/cybersecurity", type: "Guide" },
+          { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build an intermediate security engineering project with IAM review, logging plan, detection logic, and hardening checklist.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document the security engineering project with architecture diagram, controls, risks, detection logic, and recommendations.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Define a realistic security engineering scenario with assets, risks, controls, user needs, and security requirements.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a secure architecture diagram showing users, application, database, network boundaries, access control, and logging.",
+        type: "role",
+        skillLamp: "Access Control",
+        resources: [
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Perform basic threat modeling by identifying assets, entry points, threats, mitigations, and remaining risks.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a security control matrix that maps risks to controls, owners, evidence, and verification steps.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create an incident readiness plan with logging, alerting, escalation contacts, response steps, and evidence collection.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review compliance and governance basics such as policies, standards, risk acceptance, audit evidence, and security reviews.",
+        type: "role",
+        skillLamp: "Evidence Handling",
+        resources: [
+          { title: "NIST Digital Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-86/final", type: "Guide" },
+          { title: "NIST Mobile Forensics", url: "https://csrc.nist.gov/publications/detail/sp/800-101/rev-1/final", type: "Guide" },
+          { title: "Autopsy User Docs", url: "https://sleuthkit.org/autopsy/docs/user-docs/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Prepare a security engineering presentation explaining risks, architecture, controls, monitoring, and recommended improvements.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Build a real security engineering project with secure architecture, threat model, control matrix, logging plan, and incident readiness plan.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Publish the security engineering project with diagrams, control matrix, threat model, incident plan, README, and screenshots.",
+        type: "role",
+        skillLamp: "Incident Response Basics",
+        resources: [
+          { title: "NIST Incident Handling", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", type: "Guide" },
+          { title: "NIST Incident Handling Guide", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", type: "Guide" },
+          { title: "Microsoft Incident Response", url: "https://learn.microsoft.com/en-us/security/operations/incident-response-overview", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor security engineering project files by organizing diagrams, notes, policies, control matrix, reports, and references.",
+        type: "role",
+        skillLamp: "Network Security Basics",
+        resources: [
+          { title: "Fortinet Network Security", url: "https://www.fortinet.com/resources/cyberglossary/network-security", type: "Guide" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" }
+        ]
+      },
+      {
+        title: "Write professional security engineering documentation with architecture, risks, controls, monitoring, response plan, and limitations.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a Security Engineer portfolio section with architecture diagrams, hardening checklists, threat models, control matrices, and reports.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a security engineering case study explaining system risks, architecture decisions, controls, monitoring, and final recommendations.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice Security Engineer interview questions about networking, IAM, hardening, cloud security, DevSecOps, logging, and threat modeling.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve security engineering practice tasks involving access review, hardening, threat modeling, logging design, and control mapping.",
+        type: "role",
+        skillLamp: "Secure Configuration",
+        resources: [
+          { title: "CIS Controls", url: "https://www.cisecurity.org/controls", type: "Framework" },
+          { title: "OWASP Configuration Testing", url: "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/README", type: "Guide" },
+          { title: "Microsoft Security Baselines", url: "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review all security engineering projects for clear risks, realistic controls, strong diagrams, useful recommendations, and professional formatting.",
+        type: "role",
+        skillLamp: "Risk Assessment",
+        resources: [
+          { title: "NIST Risk Management", url: "https://csrc.nist.gov/projects/risk-management", type: "Framework" },
+          { title: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework", type: "Framework" },
+          { title: "OWASP Risk Rating", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final Security Engineer demo showing architecture, threat model, control matrix, logging plan, and incident readiness plan.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready Security Engineer portfolio with at least three strong security engineering projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

@@ -1,0 +1,214 @@
+const DATABASE_ADMINISTRATION_CAREER_TASKS = {
+  "Database Administration": {
+    phase_1: [
+      {
+        title: "Understand basic database concepts such as tables, records, columns, keys, relationships, and DBMS.",
+        type: "career",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Learn the role of a database administrator in managing data, users, security, backups, and performance.",
+        type: "career",
+        skillLamp: "Backup and Restore",
+        resources: [
+          { title: "PostgreSQL Backup", url: "https://www.postgresql.org/docs/current/backup.html", type: "Documentation" },
+          { title: "SQL Server Backup", url: "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases", type: "Documentation" },
+          { title: "pgAdmin Backup Restore", url: "https://www.pgadmin.org/docs/pgadmin4/latest/backup_and_restore.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a basic database workspace using a database server, client tool, and organized SQL scripts folder.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create a GitHub repository to store SQL scripts, database notes, diagrams, and README documentation.",
+        type: "career",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Create database tables with proper columns, data types, primary keys, and foreign keys.",
+        type: "career",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice SQL queries for selecting, filtering, sorting, inserting, updating, and deleting data.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Design a simple ERD for a small database system such as students, courses, employees, or orders.",
+        type: "career",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build a small database exercise with schema, sample data, and useful SQL queries.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Learn database normalization basics and apply 1NF, 2NF, and 3NF to a small schema.",
+        type: "career",
+        skillLamp: "Database Design Basics",
+        resources: [
+          { title: "Lucidchart ERD Guide", url: "https://www.lucidchart.com/pages/er-diagrams", type: "Guide" },
+          { title: "DBDiagram Tool", url: "https://dbdiagram.io/", type: "Tool" },
+          { title: "PostgreSQL Constraints", url: "https://www.postgresql.org/docs/current/ddl-constraints.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice joins, grouping, aggregation, subqueries, and views for reporting and analysis.",
+        type: "career",
+        skillLamp: "Views",
+        resources: [
+          { title: "PostgreSQL CREATE VIEW", url: "https://www.postgresql.org/docs/current/sql-createview.html", type: "Documentation" },
+          { title: "Microsoft SQL Views", url: "https://learn.microsoft.com/en-us/sql/relational-databases/views/views", type: "Documentation" },
+          { title: "W3Schools SQL View", url: "https://www.w3schools.com/sql/sql_view.asp", type: "Tutorial" }
+        ]
+      },
+      {
+        title: "Learn basic database user management, roles, permissions, and access control.",
+        type: "career",
+        skillLamp: "User Permissions",
+        resources: [
+          { title: "PostgreSQL Roles", url: "https://www.postgresql.org/docs/current/user-manag.html", type: "Documentation" },
+          { title: "Oracle MySQL Access Control", url: "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/access-control.html", type: "Documentation" },
+          { title: "SQL Server Permissions", url: "https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Document a database project with schema, ERD, SQL scripts, sample queries, and setup steps.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Create a backup and restore plan for a small database and test it safely.",
+        type: "career",
+        skillLamp: "Backup and Restore",
+        resources: [
+          { title: "PostgreSQL Backup", url: "https://www.postgresql.org/docs/current/backup.html", type: "Documentation" },
+          { title: "SQL Server Backup", url: "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases", type: "Documentation" },
+          { title: "pgAdmin Backup Restore", url: "https://www.pgadmin.org/docs/pgadmin4/latest/backup_and_restore.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Review database performance basics such as indexes, query plans, slow queries, and optimization.",
+        type: "career",
+        skillLamp: "Query Optimization",
+        resources: [
+          { title: "PostgreSQL EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", type: "Documentation" },
+          { title: "Use The Index Luke", url: "https://use-the-index-luke.com/", type: "Guide" },
+          { title: "SQL Server Execution Plans", url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Check database quality by reviewing relationships, constraints, duplicate data, security, and query results.",
+        type: "career",
+        skillLamp: "SQL",
+        resources: [
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "W3Schools SQL", url: "https://www.w3schools.com/sql/", type: "Tutorial" },
+          { title: "PostgreSQL SQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial-sql.html", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Publish the database administration project with ERD, scripts, backup notes, queries, and README file.",
+        type: "career",
+        skillLamp: "Backup and Restore",
+        resources: [
+          { title: "PostgreSQL Backup", url: "https://www.postgresql.org/docs/current/backup.html", type: "Documentation" },
+          { title: "SQL Server Backup", url: "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases", type: "Documentation" },
+          { title: "pgAdmin Backup Restore", url: "https://www.pgadmin.org/docs/pgadmin4/latest/backup_and_restore.html", type: "Documentation" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Prepare a Database Administration CV that highlights SQL, DBMS tools, backups, security, and performance skills.",
+        type: "career",
+        skillLamp: "Resume Building",
+        resources: [
+          { title: "Harvard Resume Guide", url: "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/", type: "Guide" },
+          { title: "Purdue OWL Resume Workshop", url: "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html", type: "Guide" },
+          { title: "MIT Resume Guide", url: "https://capd.mit.edu/resources/resumes/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Improve GitHub and LinkedIn profiles with database projects, ERDs, SQL scripts, and administration notes.",
+        type: "career",
+        skillLamp: "LinkedIn Profile",
+        resources: [
+          { title: "LinkedIn Profile Help", url: "https://www.linkedin.com/help/linkedin/answer/a554351", type: "Documentation" },
+          { title: "LinkedIn Profile Strength", url: "https://www.linkedin.com/help/linkedin/answer/a566229", type: "Documentation" },
+          { title: "LinkedIn Public Profile", url: "https://www.linkedin.com/help/linkedin/answer/a522735", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Practice common database administration interview questions about SQL, indexes, backups, users, permissions, and normalization.",
+        type: "career",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a Database Administration portfolio plan with ERDs, SQL scripts, backup examples, security notes, and performance checks.",
+        type: "career",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

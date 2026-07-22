@@ -1,0 +1,464 @@
+const FULL_STACK_DEVELOPER_ROLE_TASKS = {
+  "Full Stack Developer": {
+    phase_1: [
+      {
+        title: "Understand full stack development basics and how frontend, backend, APIs, and databases work together.",
+        type: "role",
+        skillLamp: "API Integration",
+        resources: [
+          { title: "MDN Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", type: "Documentation" },
+          { title: "JavaScript.info Fetch", url: "https://javascript.info/fetch", type: "Guide" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Set up a full stack workspace with frontend folder, backend folder, GitHub repository, and README file.",
+        type: "role",
+        skillLamp: "Git / GitHub",
+        resources: [
+          { title: "GitHub Hello World", url: "https://docs.github.com/en/get-started/start-your-journey/hello-world", type: "Documentation" },
+          { title: "GitHub About READMEs", url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes", type: "Documentation" },
+          { title: "Markdown Basic Syntax", url: "https://www.markdownguide.org/basic-syntax/", type: "Reference" }
+        ]
+      },
+      {
+        title: "Build a simple frontend page using HTML, CSS, and JavaScript.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a responsive layout using Flexbox, CSS Grid, and media queries.",
+        type: "role",
+        skillLamp: "CSS",
+        resources: [
+          { title: "MDN CSS Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics", type: "Documentation" },
+          { title: "MDN CSS Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout", type: "Documentation" },
+          { title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create a simple backend server that returns JSON data.",
+        type: "role",
+        skillLamp: "Backend Frameworks",
+        resources: [
+          { title: "Express Hello World", url: "https://expressjs.com/en/starter/hello-world.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" },
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Create simple API routes using GET and POST methods.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect frontend JavaScript to backend API data using Fetch API.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Test frontend and backend separately using browser, DevTools, and Postman.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a small full stack demo that displays backend data inside a frontend page.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      }
+    ],
+    phase_2: [
+      {
+        title: "Set up a React frontend project using Vite.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create reusable React components for layout, cards, forms, and buttons.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Use React state to manage interactive UI data.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Create an Express backend with organized routes and controllers.",
+        type: "role",
+        skillLamp: "Backend Frameworks",
+        resources: [
+          { title: "Express Hello World", url: "https://expressjs.com/en/starter/hello-world.html", type: "Documentation" },
+          { title: "FastAPI First Steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", type: "Documentation" },
+          { title: "Node.js Introduction", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Implement CRUD API endpoints for one resource such as tasks, products, or students.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Connect the backend to a database such as MongoDB, PostgreSQL, or SQLite.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Fetch backend CRUD data inside React and display it in a clean UI.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Build a React form that sends data to the backend API.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Build a full stack CRUD app with React frontend, Express backend, and database persistence.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      }
+    ],
+    phase_3: [
+      {
+        title: "Implement user registration in the backend with password hashing.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Implement user login using JWT or session-based authentication.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Protect backend routes using authentication middleware.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create frontend login and register pages connected to backend authentication APIs.",
+        type: "role",
+        skillLamp: "API Integration",
+        resources: [
+          { title: "MDN Fetch API", url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", type: "Documentation" },
+          { title: "JavaScript.info Fetch", url: "https://javascript.info/fetch", type: "Guide" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Store and manage authentication state on the frontend safely.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Add validation for frontend forms and backend request data.",
+        type: "role",
+        skillLamp: "JavaScript",
+        resources: [
+          { title: "MDN JavaScript First Steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", type: "Documentation" },
+          { title: "JavaScript.info", url: "https://javascript.info/", type: "Guide" },
+          { title: "freeCodeCamp JavaScript", url: "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", type: "Course" }
+        ]
+      },
+      {
+        title: "Add role-based access control for simple roles such as admin and user.",
+        type: "role",
+        skillLamp: "Authorization",
+        resources: [
+          { title: "OWASP Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", type: "Guide" },
+          { title: "OWASP Access Control", url: "https://owasp.org/www-community/Access_Control", type: "Guide" },
+          { title: "Microsoft RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Build authenticated pages that only logged-in users can access.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a full stack authentication project with register, login, protected routes, and user data.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      }
+    ],
+    phase_4: [
+      {
+        title: "Handle loading, error, empty, and success states across the full stack app.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Add search, filtering, sorting, and pagination to a full stack list page.",
+        type: "role",
+        skillLamp: "Full Stack Development",
+        resources: [
+          { title: "Full Stack Open", url: "https://fullstackopen.com/en/", type: "Course" },
+          { title: "MDN Client Server Overview", url: "https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Client-Server_overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Add image or file upload feature with frontend preview and backend handling.",
+        type: "role",
+        skillLamp: "Full Stack Development",
+        resources: [
+          { title: "Full Stack Open", url: "https://fullstackopen.com/en/", type: "Course" },
+          { title: "MDN Client Server Overview", url: "https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Client-Server_overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Add basic backend security such as CORS, Helmet, safe errors, and rate limiting.",
+        type: "role",
+        skillLamp: "Debugging",
+        resources: [
+          { title: "Chrome DevTools JavaScript Debugging", url: "https://developer.chrome.com/docs/devtools/javascript", type: "Guide" },
+          { title: "MDN Debugging CSS", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Debugging_CSS", type: "Guide" },
+          { title: "Microsoft Debugger Tour", url: "https://learn.microsoft.com/en-us/visualstudio/debugger/debugger-feature-tour", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Improve frontend accessibility using labels, semantic HTML, keyboard focus, and contrast.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Write basic tests for backend routes and manually test frontend flows.",
+        type: "role",
+        skillLamp: "Software Testing Basics",
+        resources: [
+          { title: "Atlassian Software Testing", url: "https://www.atlassian.com/continuous-delivery/software-testing", type: "Guide" },
+          { title: "Guru99 Software Testing", url: "https://www.guru99.com/software-testing.html", type: "Guide" },
+          { title: "Software Testing Help Basics", url: "https://www.softwaretestinghelp.com/software-testing-basics/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare separate deployment settings for frontend, backend, and database.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Deploy the frontend, backend, and database, then test the live full stack application.",
+        type: "role",
+        skillLamp: "Databases",
+        resources: [
+          { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", type: "Documentation" },
+          { title: "SQLBolt", url: "https://sqlbolt.com/", type: "Practice" },
+          { title: "IBM Database Basics", url: "https://www.ibm.com/topics/database", type: "Guide" }
+        ]
+      },
+      {
+        title: "Build a complete real full stack project with authentication, database, API, responsive UI, and deployment.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      }
+    ],
+    phase_5: [
+      {
+        title: "Refactor full stack code by improving folder structure, naming, repeated logic, and separation of concerns.",
+        type: "role",
+        skillLamp: "Clean Code",
+        resources: [
+          { title: "freeCodeCamp Clean Code", url: "https://www.freecodecamp.org/news/clean-coding-for-beginners/", type: "Guide" },
+          { title: "Refactoring Guru Code Smells", url: "https://refactoring.guru/refactoring/smells", type: "Guide" },
+          { title: "Google Engineering Practices", url: "https://google.github.io/eng-practices/", type: "Documentation" }
+        ]
+      },
+      {
+        title: "Write full project documentation with frontend setup, backend setup, environment variables, API endpoints, and live links.",
+        type: "role",
+        skillLamp: "HTML",
+        resources: [
+          { title: "MDN HTML Basics", url: "https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics", type: "Documentation" },
+          { title: "MDN Introduction to HTML", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML", type: "Documentation" },
+          { title: "freeCodeCamp Responsive Web Design", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/", type: "Course" }
+        ]
+      },
+      {
+        title: "Create a full stack portfolio project page with screenshots, GitHub links, live demo, and feature explanation.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Create a project case study explaining frontend, backend, database, authentication, challenges, and final result.",
+        type: "role",
+        skillLamp: "Authentication",
+        resources: [
+          { title: "OWASP Authentication Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", type: "Guide" },
+          { title: "MDN HTTP Authentication", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication", type: "Documentation" },
+          { title: "JWT Introduction", url: "https://jwt.io/introduction", type: "Guide" }
+        ]
+      },
+      {
+        title: "Practice full stack interview questions about frontend, backend, databases, APIs, authentication, and deployment.",
+        type: "role",
+        skillLamp: "Interview Preparation",
+        resources: [
+          { title: "Coursera Interviewing Skills", url: "https://www.coursera.org/articles/interviewing-skills", type: "Guide" },
+          { title: "The Muse STAR Method", url: "https://www.themuse.com/advice/star-interview-method", type: "Guide" },
+          { title: "MIT Interview Guide", url: "https://capd.mit.edu/channels/interview/", type: "Guide" }
+        ]
+      },
+      {
+        title: "Solve full stack practice tasks involving forms, APIs, database queries, auth flow, and UI states.",
+        type: "role",
+        skillLamp: "React",
+        resources: [
+          { title: "React Learn", url: "https://react.dev/learn", type: "Documentation" },
+          { title: "Vite Guide", url: "https://vite.dev/guide/", type: "Documentation" },
+          { title: "React Tic Tac Toe Tutorial", url: "https://react.dev/learn/tutorial-tic-tac-toe", type: "Practice" }
+        ]
+      },
+      {
+        title: "Review deployed full stack projects for mobile responsiveness, security, working API routes, and database connection.",
+        type: "role",
+        skillLamp: "REST APIs",
+        resources: [
+          { title: "MDN HTTP Overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", type: "Documentation" },
+          { title: "Postman API Basics", url: "https://learning.postman.com/docs/introduction/overview/", type: "Documentation" },
+          { title: "Microsoft API Guidelines", url: "https://github.com/microsoft/api-guidelines", type: "Guide" }
+        ]
+      },
+      {
+        title: "Prepare a final full stack demo showing user flow, API requests, database records, and deployed application.",
+        type: "role",
+        skillLamp: "Presentation Skills",
+        resources: [
+          { title: "Harvard Public Speaking Tips", url: "https://professional.dce.harvard.edu/blog/10-tips-for-improving-your-public-speaking-skills/", type: "Guide" },
+          { title: "Coursera Presentation Skills", url: "https://www.coursera.org/articles/presentation-skills", type: "Guide" },
+          { title: "Google Technical Writing", url: "https://developers.google.com/tech-writing", type: "Course" }
+        ]
+      },
+      {
+        title: "Finalize a job-ready full stack portfolio with at least three strong projects and clear contact information.",
+        type: "role",
+        skillLamp: "Portfolio Building",
+        resources: [
+          { title: "GitHub Pages", url: "https://docs.github.com/en/pages", type: "Documentation" },
+          { title: "freeCodeCamp Portfolio Project", url: "https://www.freecodecamp.org/learn/2022/responsive-web-design/build-a-personal-portfolio-webpage-project/build-a-personal-portfolio-webpage", type: "Practice" },
+          { title: "freeCodeCamp Developer Portfolio", url: "https://www.freecodecamp.org/news/how-to-build-a-developer-portfolio-website/", type: "Guide" }
+        ]
+      }
+    ]
+  }
+};

@@ -1,0 +1,485 @@
+@{
+    ViewData["Title"] = "Digital Twin Guide";
+
+    // Q&A content, transcribed from digital_twin_guide_all_questions_answers.txt
+    // Each entry: (Number, Question, AnswerHtml) where AnswerHtml may contain <p>, <ul>, <li>, <strong>.
+    var guideItems = new (int Number, string Question, string AnswerHtml)[]
+    {
+        (1, "What is the Digital Twin?",
+            "<p>The Digital Twin is your personalized smart profile inside the system. It represents you as a student based on your academic information, skills, goals, avatar data, career direction, roadmap progress, learned skills, and missing skills.</p>"),
+
+        (2, "Why do we create a Digital Twin for each student?",
+            "<p>We create a Digital Twin to understand each student individually. Every student has different skills, goals, academic level, and career interests. The system uses this information to build a personalized roadmap instead of giving the same plan to everyone.</p>"),
+
+        (3, "How does the system work?",
+            "<p>The system works step by step. First, the student signs in. Then the student fills the form with academic, skills, goals, and avatar information. After that, the system analyzes the data and creates a personalized Digital Twin with a roadmap, skills summary, learned skills, missing skills, and avatar progress.</p>"),
+
+        (4, "What information is used to build my Digital Twin?",
+            "<p>The system uses information such as your department, academic year, GPA, target career, preferred job role, technical skills, soft skills, completed courses, projects, internships, certifications, goals, study time, and avatar information.</p>"),
+
+        (5, "What is the roadmap?",
+            "<p>The roadmap is a personalized learning and career plan created for the student. It shows what tasks the student should complete to improve skills and become more ready for the selected career path.</p>"),
+
+        (6, "How is the roadmap generated?",
+            "<p>The roadmap is generated based on the student\u2019s department, target career, preferred job role, current technical skills, current soft skills, academic information, goals, and preferences.</p>"),
+
+        (7, "How long is the roadmap?",
+            "<p>The roadmap is designed to guide the student for around <strong>6 months to 2 years</strong>. The actual time depends on the student\u2019s effort, available study time, task difficulty, and commitment.</p>"),
+
+        (8, "What is Phase 0?",
+            "<p>Phase 0 is only for confirming the student\u2019s information before starting the real roadmap.</p>" +
+            "<p>In this phase, the student reviews the important data used to create the Digital Twin and roadmap, such as department, career direction, preferred job role, technical skills, soft skills, academic information, goals, and preferences.</p>" +
+            "<p>Phase 0 does not count as a learning phase. Its purpose is to make sure the roadmap is based on correct information before the student starts the actual tasks.</p>"),
+
+        (9, "What does each roadmap phase contain?",
+            "<p>Each phase contains a group of tasks related to a specific part of the student\u2019s learning journey.</p>" +
+            "<p>The general structure is:</p>" +
+            "<ul class=\"guide-bullets\">" +
+                "<li><strong>Phase 1 \u2014 Foundation:</strong> Basic concepts and required starting knowledge.</li>" +
+                "<li><strong>Phase 2 \u2014 Core Skills:</strong> Important technical and soft skills needed for the selected career.</li>" +
+                "<li><strong>Phase 3 \u2014 Practice:</strong> Exercises, training, and applied learning tasks.</li>" +
+                "<li><strong>Phase 4 \u2014 Projects:</strong> Practical projects that help the student build a portfolio.</li>" +
+                "<li><strong>Phase 5 \u2014 Career Readiness:</strong> CV, interview preparation, internships, job preparation, and professional skills.</li>" +
+                "<li><strong>Final Phase \u2014 Completion Review:</strong> Final progress check, completed skills review, missing skills check, and roadmap completion summary.</li>" +
+            "</ul>" +
+            "<p>This helps the student understand the purpose of each phase before moving through the roadmap.</p>"),
+
+        (10, "How many tasks are in the roadmap?",
+            "<p>The roadmap contains <strong>80 tasks</strong> in total.</p>" +
+            "<p>The roadmap has 5 main learning phases, and each phase contains 16 tasks.</p>" +
+            "<p>Each phase is divided like this:</p>" +
+            "<ul class=\"guide-bullets\">" +
+                "<li>9 tasks for the <strong>Preferred Job Role</strong></li>" +
+                "<li>4 tasks for the <strong>Target Career</strong></li>" +
+                "<li>2 tasks for the <strong>Department</strong></li>" +
+                "<li>1 task for <strong>Soft Skills</strong></li>" +
+            "</ul>" +
+            "<p>So each phase has:</p>" +
+            "<p class=\"guide-formula\">9 Role tasks + 4 Career tasks + 2 Department tasks + 1 Soft Skill task = <strong>16 tasks</strong></p>" +
+            "<p>The phase progress should be shown clearly, for example:</p>" +
+            "<p class=\"guide-formula\">4 of 16 tasks completed</p>" +
+            "<p>Across the full roadmap:</p>" +
+            "<p class=\"guide-formula\">16 tasks \u00d7 5 phases = <strong>80 total tasks</strong></p>" +
+            "<p>This structure makes the roadmap balanced between the student\u2019s role, career direction, department, and soft skills.</p>"),
+
+        (11, "Are roadmap tasks easy?",
+            "<p>Not always. Tasks are not just simple checkboxes. Some tasks may require learning, practice, research, projects, training, or studying before they can be completed.</p>"),
+
+        (12, "When should I mark a task as completed?",
+            "<p>You should mark a task as completed only after you actually finish the required work. If the task requires learning a topic, building something, practicing, or researching, you should do that first before marking it completed.</p>"),
+
+        (13, "What are the helpful resource links?",
+            "<p>Each task includes <strong>3 helpful resource links</strong>. These links are starting points to help the student understand and complete the task.</p>"),
+
+        (14, "Do I have to use only the 3 links?",
+            "<p>No. The 3 links are only helpful resources. You can also use videos, documentation, online courses, books, projects, training, or any other reliable learning source.</p>"),
+
+        (15, "What are skills in the system?",
+            "<p>Skills are the abilities the student needs for the selected career path. They can be <strong>technical skills</strong> like Python, SQL, Machine Learning, or React, and <strong>soft skills</strong> like communication, teamwork, problem solving, and leadership.</p>"),
+
+        (16, "What are skill lamps?",
+            "<p>Skill lamps are visual indicators around the avatar. Each lamp represents a real skill related to the student\u2019s roadmap. As the student completes tasks connected to that skill, the lamp progresses.</p>"),
+
+        (17, "How does the lamp color work?",
+            "<p>Each skill lamp changes color based on the student\u2019s progress in that skill:</p>" +
+            "<ul class=\"guide-bullets lamp-bullets\">" +
+                "<li><span class=\"lamp-dot lamp-red\" aria-hidden=\"true\"></span><strong>Red lamp:</strong> First third of progress, meaning the skill is still weak or just started.</li>" +
+                "<li><span class=\"lamp-dot lamp-yellow\" aria-hidden=\"true\"></span><strong>Yellow lamp:</strong> Second third of progress, meaning the student is improving but the skill is not completed yet.</li>" +
+                "<li><span class=\"lamp-dot lamp-green\" aria-hidden=\"true\"></span><strong>Green lamp:</strong> Final third of progress, meaning the student is close to completing the skill.</li>" +
+                "<li><span class=\"lamp-dot lamp-blue\" aria-hidden=\"true\"></span><strong>Blue lamp:</strong> The skill is fully completed and learned.</li>" +
+            "</ul>" +
+            "<p>So the lamp should gradually move from <strong>red \u2192 yellow \u2192 green \u2192 blue</strong> as the student completes roadmap tasks connected to that skill.</p>"),
+
+        (18, "What does the blue lamp mean?",
+            "<p>A blue lamp means the skill is <strong>completed or learned</strong>. It shows that the student has finished enough related tasks to consider that skill completed.</p>"),
+
+        (19, "What does a non-blue lamp mean?",
+            "<p>A non-blue lamp means the skill is still <strong>missing or in progress</strong>. The student still needs to complete more related tasks to finish that skill.</p>"),
+
+        (20, "What are Learned Skills?",
+            "<p>Learned Skills are the skills the student already has or completes through roadmap tasks. As the student completes tasks, the number of learned skills should increase.</p>"),
+
+        (21, "What are Missing Skills?",
+            "<p>Missing Skills are the skills the student still needs to learn for the selected career or job role. As the student completes tasks, missing skills should decrease.</p>"),
+
+        (22, "What happens when I complete tasks?",
+            "<p>When you complete tasks, your roadmap progress increases, your learned skills increase, your missing skills decrease, and the avatar lamps update. The <strong>Skills</strong> page, <strong>Roadmap</strong> page, <strong>My Digital Twin</strong> page, <strong>Results</strong> page, <strong>Avatar panel</strong>, and <strong>Global Avatar</strong> should stay synchronized.</p>"),
+
+        (23, "What happens if I seriously follow the roadmap?",
+            "<p>If you follow the roadmap seriously, learn before completing tasks, use the resources, practice, and build projects, you will gradually improve your skills and become more prepared for your chosen career path.</p>"),
+
+        (24, "What happens after completing the full roadmap?",
+            "<p>After completing the full roadmap, all roadmap-related skills should be completed, missing skills should become zero or fully resolved for that roadmap, avatar lamps should be completed, and My Digital Twin should show strong progress. The student should also have a clearer portfolio of completed learning tasks and projects.</p>"),
+
+        (25, "Does completing the roadmap mean I am fully ready for a job?",
+            "<p>Completing the roadmap means you are much more prepared, but real job readiness also depends on practice, project quality, interviews, communication, and continuous learning.</p>"),
+
+        (26, "Can I change my roadmap after creating the Digital Twin?",
+            "<p>The roadmap is created based on important student inputs like career, role, department, and skills. Changing these core inputs after creating the Digital Twin can break the roadmap logic. If the student wants a completely new roadmap, they should <strong>delete the current Digital Twin and create a new one</strong>.</p>"),
+
+        (27, "What is the purpose of the My Digital Twin page?",
+            "<p>The My Digital Twin page shows the student\u2019s complete profile in an organized way. It should display the student\u2019s information, avatar, skills summary, roadmap summary, learned skills, missing skills, progress, and important form data.</p>"),
+
+        (28, "What is the purpose of the Skills page?",
+            "<p>The Skills page shows the student\u2019s learned skills, missing skills, and progress. It helps the student understand what they already know and what they still need to learn.</p>"),
+
+        (29, "What is the purpose of the Roadmap page?",
+            "<p>The Roadmap page shows the personalized phases and tasks the student should complete. It is the main path the student follows to improve and progress.</p>"),
+
+        (30, "What is the purpose of the Avatar?",
+            "<p>The avatar is the visual representation of the student\u2019s Digital Twin. It helps make the system more personal and interactive. The skill lamps around the avatar show the student\u2019s progress visually.</p>"),
+
+        (31, "Why does the system use both learned and missing skills?",
+            "<p>The system uses learned and missing skills to show the student\u2019s current level clearly. Learned skills show progress, while missing skills show what still needs work.</p>"),
+
+        (32, "What should the student do if a task is difficult?",
+            "<p>The student should not rush to mark it completed. They should study the topic, use the helpful links, search for other resources, practice, and then complete the task when they truly understand it.</p>"),
+
+        (33, "Can students use outside resources?",
+            "<p>Yes. Students can use any reliable source, including YouTube videos, official documentation, online courses, books, tutorials, projects, internships, and training programs.</p>"),
+
+        (34, "What is the final goal of the system?",
+            "<p>The final goal is to help the student understand their current level, follow a clear roadmap, improve skills step by step, build stronger career readiness, and become more prepared for internships, jobs, or advanced specialization.</p>")
+    };
+}
+
+<section class="guide-page">
+    <header class="guide-hero">
+        <span class="guide-kicker">Student Handbook</span>
+        <h1>Digital Twin Guide</h1>
+        <p class="guide-subtitle">
+            Understand how your Digital Twin, roadmap, skills, lamps, and progress work.
+        </p>
+        <div class="guide-hero-meta">
+            <span class="guide-chip"><span class="guide-chip-dot" aria-hidden="true"></span>@guideItems.Length questions answered</span>
+            <span class="guide-chip">Click any question to expand</span>
+        </div>
+    </header>
+
+    <div class="accordion guide-accordion" id="guideAccordion">
+        @for (var i = 0; i < guideItems.Length; i++)
+        {
+            var item = guideItems[i];
+            var headingId = $"guideHeading{item.Number}";
+            var collapseId = $"guideCollapse{item.Number}";
+            <div class="accordion-item guide-accordion-item">
+                <h2 class="accordion-header" id="@headingId">
+                    <button class="accordion-button collapsed guide-accordion-button" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#@collapseId"
+                            aria-expanded="false" aria-controls="@collapseId">
+                        <span class="guide-q-number">@(item.Number.ToString("D2"))</span>
+                        <span class="guide-q-text">@item.Question</span>
+                        <span class="guide-q-chevron" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </button>
+                </h2>
+                <div id="@collapseId" class="accordion-collapse collapse" aria-labelledby="@headingId" data-bs-parent="#guideAccordion">
+                    <div class="accordion-body guide-answer">
+                        @Html.Raw(item.AnswerHtml)
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .guide-page {
+        display: grid;
+        gap: 1.25rem;
+        padding: 0.25rem 0 1.5rem;
+    }
+
+    .guide-hero {
+        position: relative;
+        padding: clamp(1.5rem, 3.5vw, 2.4rem);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background:
+            radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--primary) 22%, transparent) 0%, transparent 55%),
+            linear-gradient(135deg, color-mix(in srgb, var(--surface) 96%, var(--primary) 4%), color-mix(in srgb, var(--surface-soft) 92%, var(--primary) 8%));
+        box-shadow: 0 22px 48px color-mix(in srgb, var(--primary) 10%, transparent);
+        overflow: hidden;
+    }
+
+    .guide-kicker {
+        display: inline-block;
+        margin: 0 0 0.55rem;
+        color: var(--primary);
+        font-weight: 850;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+    }
+
+    .guide-hero h1 {
+        margin: 0 0 0.55rem;
+        color: var(--text);
+        font-size: clamp(1.85rem, 4.2vw, 2.7rem);
+        font-weight: 900;
+        letter-spacing: 0;
+    }
+
+    .guide-subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 650;
+        font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+        max-width: 760px;
+        line-height: 1.55;
+    }
+
+    .guide-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.1rem;
+    }
+
+    .guide-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.38rem 0.8rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--surface) 88%, var(--primary) 12%);
+        border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 750;
+    }
+
+    .guide-chip-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+
+    .guide-accordion {
+        display: grid;
+        gap: 0.75rem;
+        --bs-accordion-border-color: transparent;
+        --bs-accordion-bg: transparent;
+    }
+
+    .guide-accordion-item {
+        border: 1px solid var(--border);
+        border-radius: 14px !important;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 12px 28px color-mix(in srgb, var(--primary) 6%, transparent);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .guide-accordion-item:hover {
+        border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+        box-shadow: 0 18px 36px color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+
+    .guide-accordion-button {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        width: 100%;
+        padding: 1rem 1.15rem !important;
+        background: var(--surface) !important;
+        color: var(--text) !important;
+        font-weight: 800;
+        font-size: 1.02rem;
+        border: 0;
+        box-shadow: none !important;
+        text-align: left;
+    }
+
+    .guide-accordion-button::after {
+        display: none; /* using custom chevron */
+    }
+
+    .guide-accordion-button:not(.collapsed) {
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface)) !important;
+        color: var(--text) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+    }
+
+    .guide-accordion-button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent) !important;
+    }
+
+    .guide-q-number {
+        flex-shrink: 0;
+        display: inline-grid;
+        place-items: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 0.55rem;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--primary) 14%, var(--surface-soft));
+        color: var(--primary);
+        border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+        font-weight: 900;
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+    }
+
+    .guide-q-text {
+        flex: 1 1 auto;
+        color: var(--text);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .guide-q-chevron {
+        flex-shrink: 0;
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--primary) 12%, var(--surface-soft));
+        color: var(--primary);
+        border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+        transition: transform .25s ease, background-color .2s ease, border-color .2s ease;
+    }
+
+    .guide-accordion-button:not(.collapsed) .guide-q-chevron {
+        transform: rotate(180deg);
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+    }
+
+    .guide-answer {
+        padding: 1.05rem 1.25rem 1.3rem !important;
+        background: color-mix(in srgb, var(--surface) 92%, var(--primary) 4%);
+        color: var(--text);
+        font-size: 0.98rem;
+        line-height: 1.7;
+    }
+
+    .guide-answer p {
+        margin: 0 0 0.7rem;
+        color: var(--text);
+    }
+
+    .guide-answer p:last-child {
+        margin-bottom: 0;
+    }
+
+    .guide-answer strong {
+        color: var(--text);
+        font-weight: 850;
+    }
+
+    .guide-answer .guide-bullets {
+        margin: 0.2rem 0 0.9rem;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.5rem;
+    }
+
+    .guide-answer .guide-bullets li {
+        position: relative;
+        padding: 0.55rem 0.8rem 0.55rem 1.9rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    .guide-answer .guide-bullets li::before {
+        content: "";
+        position: absolute;
+        top: 1.05rem;
+        left: 0.85rem;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+
+    .guide-answer .lamp-bullets li {
+        padding-left: 2.4rem;
+    }
+
+    .guide-answer .lamp-bullets li::before {
+        display: none;
+    }
+
+    .guide-answer .lamp-dot {
+        position: absolute;
+        top: 50%;
+        left: 0.85rem;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 2px solid color-mix(in srgb, var(--text) 15%, transparent);
+    }
+
+    .lamp-dot.lamp-red { background: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.55); }
+    .lamp-dot.lamp-yellow { background: #f5c518; box-shadow: 0 0 10px rgba(245, 197, 24, 0.55); }
+    .lamp-dot.lamp-green { background: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.55); }
+    .lamp-dot.lamp-blue { background: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.6); }
+
+    .guide-formula {
+        display: inline-block;
+        margin: 0 0 0.7rem;
+        padding: 0.45rem 0.75rem;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--primary) 10%, var(--surface-soft));
+        border: 1px dashed color-mix(in srgb, var(--primary) 40%, var(--border));
+        color: var(--text);
+        font-weight: 750;
+    }
+
+    html[data-theme="dark"] .guide-accordion-item {
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="dark"] .guide-accordion-button,
+    html[data-theme="dark"] .guide-answer {
+        background: var(--surface) !important;
+    }
+
+    html[data-theme="dark"] .guide-accordion-button:not(.collapsed) {
+        background: color-mix(in srgb, var(--primary) 18%, var(--surface)) !important;
+    }
+
+    html[data-theme="dark"] .guide-answer {
+        background: color-mix(in srgb, var(--surface) 90%, var(--primary) 8%);
+    }
+
+    html[data-theme="dark"] .guide-answer .guide-bullets li {
+        background: color-mix(in srgb, var(--surface) 80%, var(--primary) 10%);
+    }
+
+    @@media (max-width: 640px) {
+        .guide-accordion-button {
+            padding: 0.85rem 0.9rem !important;
+            font-size: 0.96rem;
+            gap: 0.6rem;
+        }
+
+        .guide-q-number {
+            min-width: 34px;
+            height: 34px;
+            font-size: 0.78rem;
+        }
+
+        .guide-q-chevron {
+            width: 28px;
+            height: 28px;
+        }
+
+        .guide-answer {
+            padding: 0.9rem 1rem 1.1rem !important;
+            font-size: 0.94rem;
+        }
+    }
+</style>

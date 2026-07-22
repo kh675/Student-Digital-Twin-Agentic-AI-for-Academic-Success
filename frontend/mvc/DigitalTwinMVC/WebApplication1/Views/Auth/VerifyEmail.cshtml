@@ -1,0 +1,68 @@
+@model DigitalTwinMVC.Models.VerifyEmailViewModel
+
+@{
+    ViewData["Title"] = "Verify Email";
+    ViewData["FullBleedAuth"] = true;
+    ViewData["HideFooter"] = true;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-stage" aria-label="Verify your account">
+    <div class="auth-split">
+        <div class="auth-info">
+            <span class="auth-info-eyebrow">One last step</span>
+            <h2>Secure your Digital Twin account.</h2>
+            <p>We sent a verification code to your email. Enter the code below to activate your account and continue to your dashboard.</p>
+            <ul class="auth-info-points">
+                <li>Codes are time-limited for your safety</li>
+                <li>Didn't get one? You can request a new code</li>
+                <li>Make sure to check your spam or promotions folder</li>
+            </ul>
+        </div>
+        <div class="auth-glass-wrap">
+            <div class="auth-glass-card">
+                <h1 class="auth-title">Verify Your Account</h1>
+                <p class="auth-subtitle">Enter the verification code sent to your email to continue.</p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                }
+
+                <form asp-action="VerifyEmail" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Code" class="form-label">Verification code</label>
+                        <input asp-for="Code" class="form-control otp-code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" />
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-2" type="submit">Verify and Login</button>
+                </form>
+
+                <div class="auth-divider">didn't get it?</div>
+
+                <form asp-action="ResendVerification" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@Model.Email" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button class="btn google-btn w-100" type="submit">Resend code</button>
+                </form>
+
+                <div class="auth-links" style="justify-content:center;">
+                    <a asp-action="Login">Back to login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
